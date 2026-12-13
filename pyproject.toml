@@ -1,0 +1,9 @@
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.pyrefly]
+search-path = ["C:/Users/ACER/.venvs/sgt-venv/odoo-stubs"]
+
+[tool.pyright]
+extraPaths = ["C:/Users/ACER/.venvs/sgt-venv/odoo-stubs"]
