@@ -23,6 +23,7 @@ Giai đoạn 1 của cổng thương mại B2B Saigon Trade:
         "security/ir.model.access.csv",
         "views/res_partner_views.xml",
         "views/product_template_views.xml",
+        "views/b2b_inquiry_views.xml",
         "views/b2b_menus.xml",
         "views/website_templates.xml",
         "data/b2b_category_tag_data.xml",

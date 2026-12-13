@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="b2b_inquiry_list_view" model="ir.ui.view">
+        <field name="name">b2b.inquiry.list</field>
+        <field name="model">b2b.inquiry</field>
+        <field name="arch" type="xml">
+            <list string="Yêu cầu báo giá &amp; Tư vấn" default_order="create_date desc">
+                <field name="create_date" string="Ngày gửi" />
+                <field name="name" />
+                <field name="contact_info" />
+                <field name="inquiry_type" widget="badge"
+                    decoration-success="inquiry_type == 'sell'"
+                    decoration-info="inquiry_type == 'buy'"
+                    decoration-warning="inquiry_type == 'transport'" />
+                <field name="product_id" optional="show" />
+                <field name="state" widget="badge"
+                    decoration-danger="state == 'new'"
+                    decoration-warning="state == 'in_progress'"
+                    decoration-success="state == 'done'" />
+            </list>
+        </field>
+    </record>
+
+    <record id="b2b_inquiry_form_view" model="ir.ui.view">
+        <field name="name">b2b.inquiry.form</field>
+        <field name="model">b2b.inquiry</field>
+        <field name="arch" type="xml">
+            <form string="Yêu cầu báo giá &amp; Tư vấn">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="contact_info" />
+                            <field name="inquiry_type" />
+                        </group>
+                        <group>
+                            <field name="product_id" />
+                            <field name="create_date" readonly="1" />
+                        </group>
+                    </group>
+                    <group string="Nội dung chi tiết">
+                        <field name="message" nolabel="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="b2b_inquiry_search_view" model="ir.ui.view">
+        <field name="name">b2b.inquiry.search</field>
+        <field name="model">b2b.inquiry</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm yêu cầu B2B">
+                <field name="name" />
+                <field name="contact_info" />
+                <field name="product_id" />
+                <filter string="Mới" name="state_new" domain="[('state', '=', 'new')]" />
+                <filter string="Đang xử lý" name="state_progress"
+                    domain="[('state', '=', 'in_progress')]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_b2b_inquiries" model="ir.actions.act_window">
+        <field name="name">Yêu cầu báo giá &amp; Tư vấn</field>
+        <field name="res_model">b2b.inquiry</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="b2b_inquiry_search_view" />
+    </record>
+</odoo>

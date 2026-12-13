@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.orm.types import DomainType
 from odoo.tools.translate import _, html_translate
 
 
@@ -102,4 +103,50 @@ class ProductTemplate(models.Model):
         trade_type = options.get("trade_type")
         if trade_type in self.VALID_TRADE_TYPES:
             res["base_domain"].append([("trade_type", "=", trade_type)])
+        country_id = options.get("country_id")
+        if country_id:
+            res["base_domain"].append([("origin_country_id", "=", country_id)])
         return res
+
+    @api.model
+    def _get_b2b_homepage_data(self, website=None):
+        """Return trade counts and featured sell/buy/transport listings for homepage."""  # noqa
+
+        domain: DomainType = (
+            list(website.sale_product_domain())
+            if website
+            else [("sale_ok", "=", True), ("is_published", "=", True)]
+        )
+        counts = {trade_type: 0 for trade_type in self.VALID_TRADE_TYPES}
+        grouped = self._read_group(
+            domain=domain + [("trade_type", "in", self.VALID_TRADE_TYPES)],
+            groupby=["trade_type"],
+            aggregates=["__count"],
+        )
+        for trade_type, count in grouped:
+            if trade_type in counts:
+                counts[trade_type] = count
+        counts["all"] = sum(counts.values())
+
+        sell_products = self.search(
+            domain + [("trade_type", "=", "sell")],
+            order="create_date desc, id desc",
+            limit=5,
+        )
+        buy_transport_products = self.search(
+            domain + [("trade_type", "in", ("buy", "transport"))],
+            order="create_date desc, id desc",
+            limit=12,
+        ).sorted(
+            key=lambda p: (
+                0 if "Đơn hàng gấp" in p.product_tag_ids.mapped("name") else 1,
+                -(p.id or 0),
+            )
+        )[
+            :5
+        ]
+        return {
+            "counts": counts,
+            "sell_products": sell_products,
+            "buy_transport_products": buy_transport_products,
+        }
