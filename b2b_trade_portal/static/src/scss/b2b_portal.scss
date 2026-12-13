@@ -1,0 +1,445 @@
+// Saigon Trade B2B Portal — Brand-Kit Design System
+// Colors from brand-kit/BRAND.md & brand.json
+$b2b-crimson: #b81e20;
+$b2b-crimson-dark: #840305;
+$b2b-navy: #1f425d;
+$b2b-white: #ffffff;
+$b2b-surface: #f7f7f7;
+$b2b-input-bg: #f8f8f8;
+$b2b-ink: #222222;
+$b2b-muted: #666666;
+$b2b-border: #ebebeb;
+
+.b2b_portal_wrapper {
+    font-family: sans-serif;
+    color: $b2b-ink;
+}
+
+.b2b_container {
+    max-width: 1290px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+// Tier 1: Saigon Crimson Header Bar
+.b2b_header_top {
+    background-color: $b2b-crimson;
+    color: $b2b-white;
+    padding: 12px 0;
+
+    .b2b_header_inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .b2b_brand_logo {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+
+        img {
+            max-height: 48px;
+            width: auto;
+            display: block;
+        }
+    }
+
+    .b2b_search_form {
+        flex: 1 1 420px;
+        max-width: 620px;
+        display: flex;
+        align-items: center;
+        background-color: $b2b-input-bg;
+        border-radius: 3px;
+        overflow: hidden;
+
+        input.b2b_search_input {
+            flex: 1;
+            height: 44px;
+            border: none;
+            background: transparent;
+            padding: 0 16px;
+            font-size: 15px;
+            color: $b2b-ink;
+
+            &:focus {
+                outline: none;
+            }
+        }
+
+        button.b2b_search_btn {
+            height: 44px;
+            padding: 0 20px;
+            border: none;
+            background-color: $b2b-crimson-dark;
+            color: $b2b-white;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 0 3px 3px 0;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+
+            &:hover {
+                background-color: darken($b2b-crimson-dark, 5%);
+            }
+        }
+    }
+
+    .b2b_header_hotline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        color: $b2b-white;
+        background-color: $b2b-crimson-dark;
+        padding: 8px 14px;
+        border-radius: 3px;
+        white-space: nowrap;
+    }
+}
+
+// Tier 2: Maritime Navy Navigation Bar
+.b2b_header_nav {
+    background-color: $b2b-navy;
+    color: $b2b-white;
+    border-bottom: 2px solid darken($b2b-navy, 6%);
+
+    .b2b_nav_inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .b2b_trade_tabs {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+    }
+
+    .b2b_trade_tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        color: rgba($b2b-white, 0.9);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        border-bottom: 3px solid transparent;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover {
+            background-color: rgba($b2b-white, 0.08);
+            color: $b2b-white;
+        }
+
+        &.active {
+            background-color: rgba($b2b-white, 0.12);
+            color: $b2b-white;
+            border-bottom-color: $b2b-crimson;
+        }
+
+        .b2b_tab_count {
+            display: inline-block;
+            padding: 2px 7px;
+            font-size: 12px;
+            font-weight: 700;
+            background-color: rgba($b2b-white, 0.18);
+            color: $b2b-white;
+            border-radius: 3px;
+        }
+    }
+
+    .b2b_category_pills {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 0;
+        flex-wrap: wrap;
+
+        .b2b_cat_link {
+            padding: 5px 10px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba($b2b-white, 0.85);
+            text-decoration: none;
+            border-radius: 3px;
+            border: 1px solid rgba($b2b-white, 0.2);
+            transition: all 0.15s ease;
+
+            &:hover,
+            &.active {
+                background-color: $b2b-white;
+                color: $b2b-navy;
+                border-color: $b2b-white;
+            }
+        }
+    }
+}
+
+// Quick-filter Sub-toolbar
+.b2b_quick_filter_bar {
+    background-color: $b2b-surface;
+    border-bottom: 1px solid $b2b-border;
+    padding: 10px 0;
+    margin-bottom: 18px;
+
+    .b2b_quick_filter_inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .b2b_filter_group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .b2b_tag_btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: $b2b-ink;
+        background-color: $b2b-white;
+        border: 1px solid $b2b-border;
+        border-radius: 3px;
+        text-decoration: none;
+        transition: all 0.15s ease;
+
+        &:hover {
+            border-color: $b2b-navy;
+            color: $b2b-navy;
+        }
+
+        &.active {
+            background-color: $b2b-navy;
+            color: $b2b-white;
+            border-color: $b2b-navy;
+        }
+
+        &.b2b_tag_urgent {
+            border-color: rgba($b2b-crimson, 0.4);
+            color: $b2b-crimson;
+
+            &:hover,
+            &.active {
+                background-color: $b2b-crimson;
+                color: $b2b-white;
+                border-color: $b2b-crimson;
+            }
+        }
+    }
+}
+
+// 5-Column Responsive B2B Product Grid
+#o_wsale_products_grid.b2b_grid_5col {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    @media (min-width: 1200px) {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    }
+
+    > .oe_product {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}
+
+// B2B Product Card Styling
+#o_wsale_products_grid.b2b_grid_5col .oe_product_cart {
+    background-color: $b2b-white;
+    border: 1px solid $b2b-border;
+    border-radius: 5px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+        box-shadow: 0px 16px 32px 0px rgba(51, 51, 51, 0.06);
+        transform: translateY(-2px);
+    }
+
+    .oe_product_image {
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        border-radius: 3px;
+        background-color: $b2b-surface;
+        margin-bottom: 10px;
+
+        img.oe_product_image_img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .b2b_card_badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 2;
+        background-color: $b2b-crimson;
+        color: $b2b-white;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 3px;
+        line-height: 1.2;
+    }
+
+    .b2b_card_meta_top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 6px;
+        font-size: 12px;
+        color: $b2b-muted;
+
+        .b2b_company_name {
+            font-weight: 600;
+            color: $b2b-navy;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .b2b_country_info {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+
+            img.b2b_country_flag {
+                width: 16px;
+                height: 12px;
+                object-fit: cover;
+                border-radius: 2px;
+                border: 1px solid $b2b-border;
+            }
+        }
+    }
+
+    .o_wsale_products_item_title {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 8px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 2.8em;
+
+        a {
+            color: $b2b-ink;
+            &:hover {
+                color: $b2b-crimson;
+            }
+        }
+    }
+
+    .b2b_card_footer {
+        margin-top: auto;
+        padding-top: 8px;
+        border-top: 1px solid $b2b-border;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        .b2b_card_stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: $b2b-muted;
+        }
+
+        .b2b_card_status_row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+
+            .b2b_contact_label {
+                font-size: 14px;
+                font-weight: 700;
+                color: $b2b-crimson;
+            }
+
+            .b2b_stock_badge {
+                font-size: 11px;
+                font-weight: 600;
+                padding: 2px 6px;
+                border-radius: 3px;
+                background-color: $b2b-surface;
+                color: $b2b-navy;
+                border: 1px solid $b2b-border;
+            }
+        }
+    }
+}
+
+// Product Detail B2B Metadata Box
+.b2b_detail_summary_card {
+    background-color: $b2b-surface;
+    border: 1px solid $b2b-border;
+    border-radius: 5px;
+    padding: 16px;
+    margin: 14px 0;
+
+    .b2b_detail_row {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-bottom: 1px solid $b2b-border;
+        font-size: 14px;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .b2b_detail_label {
+            color: $b2b-muted;
+            font-weight: 600;
+        }
+
+        .b2b_detail_value {
+            color: $b2b-ink;
+            font-weight: 600;
+            text-align: right;
+        }
+    }
+}
+
+.b2b_detail_contact_label {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 700;
+    color: $b2b-crimson;
+    margin-bottom: 10px;
+}

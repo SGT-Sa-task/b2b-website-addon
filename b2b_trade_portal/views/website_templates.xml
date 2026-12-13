@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 1. Hide Shopping Cart Icon in Header -->
+    <template id="b2b_header_cart_link_hide" inherit_id="website_sale.header_cart_link" name="B2B Hide Cart Link">
+        <xpath expr="//li[contains(@t-attf-class, 'o_wsale_my_cart')]" position="attributes">
+            <attribute name="t-attf-class">o_wsale_my_cart d-none #{_item_class}</attribute>
+        </xpath>
+    </template>
+
+    <!-- 2. B2B 2-Tier Header, Quick-Filter Toolbar & 5-Column Shop Grid -->
+    <template id="b2b_products_shop_page" inherit_id="website_sale.products" name="B2B Products Shop Page">
+        <xpath expr="//div[@id='oe_structure_website_sale_products_1']" position="after">
+            <t t-set="counts" t-value="b2b_trade_counts or {'sell': 0, 'buy': 0, 'transport': 0, 'all': 0}"/>
+            <t t-set="b2b_tags" t-value="all_tags or request.env['product.tag'].search([('visible_to_customers', '=', True)], order='sequence, id')"/>
+            <t t-set="active_tag_ids" t-value="tags or [int(t) for t in (request.params.get('tags') or '').split(',') if t.isdigit()]"/>
+
+            <div class="b2b_portal_wrapper">
+                <!-- Tier 1: Saigon Crimson Header -->
+                <div class="b2b_header_top">
+                    <div class="b2b_container b2b_header_inner">
+                        <a href="/shop" class="b2b_brand_logo" title="Saigon Trade B2B">
+                            <img src="/b2b_trade_portal/static/src/img/logos/header-logo.webp" alt="SAIGON TRADE"/>
+                        </a>
+                        <form action="/shop" method="get" class="b2b_search_form">
+                            <input t-if="current_trade_type" type="hidden" name="trade_type" t-att-value="current_trade_type"/>
+                            <input type="text"
+                                   name="search"
+                                   class="b2b_search_input"
+                                   t-att-value="search or ''"
+                                   placeholder="Tìm kiếm sản phẩm, dịch vụ vận tải, nhà cung cấp..."/>
+                            <button type="submit" class="b2b_search_btn">
+                                <i class="fa fa-search me-1"/> Tìm kiếm
+                            </button>
+                        </form>
+                        <div class="b2b_header_hotline">
+                            <i class="fa fa-phone"/>
+                            <span>Hotline: 0939 632 525</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 2: Maritime Navy Navigation & Counters -->
+                <div class="b2b_header_nav">
+                    <div class="b2b_container b2b_nav_inner">
+                        <nav class="b2b_trade_tabs" aria-label="Loại tin giao dịch B2B">
+                            <a t-att-href="keep('/shop', trade_type=0)"
+                               t-attf-class="b2b_trade_tab #{'active' if not current_trade_type else ''}">
+                                <span>Tất cả</span>
+                                <span class="b2b_tab_count" t-out="counts.get('all', 0)"/>
+                            </a>
+                            <a t-att-href="keep('/shop', trade_type='sell')"
+                               t-attf-class="b2b_trade_tab #{'active' if current_trade_type == 'sell' else ''}">
+                                <span>Cần bán</span>
+                                <span class="b2b_tab_count" t-out="counts.get('sell', 0)"/>
+                            </a>
+                            <a t-att-href="keep('/shop', trade_type='buy')"
+                               t-attf-class="b2b_trade_tab #{'active' if current_trade_type == 'buy' else ''}">
+                                <span>Cần mua</span>
+                                <span class="b2b_tab_count" t-out="counts.get('buy', 0)"/>
+                            </a>
+                            <a t-att-href="keep('/shop', trade_type='transport')"
+                               t-attf-class="b2b_trade_tab #{'active' if current_trade_type == 'transport' else ''}">
+                                <span>Vận tải</span>
+                                <span class="b2b_tab_count" t-out="counts.get('transport', 0)"/>
+                            </a>
+                        </nav>
+
+                        <div class="b2b_category_pills" t-if="categories">
+                            <a t-att-href="keep('/shop')"
+                               t-attf-class="b2b_cat_link #{'active' if not category else ''}">
+                                Ngành hàng
+                            </a>
+                            <t t-foreach="categories" t-as="cat">
+                                <a t-att-href="keep('/shop/category/' + slug(cat))"
+                                   t-attf-class="b2b_cat_link #{'active' if category and category.id == cat.id else ''}"
+                                   t-out="cat.name"/>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick-Filter Sub-Toolbar -->
+                <div class="b2b_quick_filter_bar" t-if="b2b_tags">
+                    <div class="b2b_container b2b_quick_filter_inner">
+                        <div class="b2b_filter_group">
+                            <t t-foreach="b2b_tags.filtered(lambda t: t.name != 'Đơn hàng gấp')" t-as="tag">
+                                <t t-set="is_active_tag" t-value="tag.id in active_tag_ids"/>
+                                <a t-att-href="keep('/shop', tags=0 if is_active_tag else tag.id)"
+                                   t-attf-class="b2b_tag_btn #{'active' if is_active_tag else ''}">
+                                    <span t-out="tag.name"/>
+                                </a>
+                            </t>
+                        </div>
+                        <div class="b2b_filter_group">
+                            <t t-foreach="b2b_tags.filtered(lambda t: t.name == 'Đơn hàng gấp')" t-as="urgent_tag">
+                                <t t-set="is_active_urgent" t-value="urgent_tag.id in active_tag_ids"/>
+                                <a t-att-href="keep('/shop', tags=0 if is_active_urgent else urgent_tag.id)"
+                                   t-attf-class="b2b_tag_btn b2b_tag_urgent #{'active' if is_active_urgent else ''}">
+                                    <i class="fa fa-bolt"/>
+                                    <span t-out="urgent_tag.name"/>
+                                </a>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+
+        <!-- Apply 5-Column Responsive Grid -->
+        <xpath expr="//section[@id='o_wsale_products_grid']" position="attributes">
+            <attribute name="t-attf-class" add="b2b_grid_5col" separator=" "/>
+        </xpath>
+    </template>
+
+    <!-- 3. B2B Product Card (Square 1:1 Thumbnail, Meta Top, Badge, View Count, Static "Liên hệ") -->
+    <template id="b2b_products_item_card" inherit_id="website_sale.products_item" name="B2B Product Card">
+        <!-- Use image_512 for fast 1:1 thumbnails -->
+        <xpath expr="//span[@t-field='primary_image_holder.image_1920']" position="attributes">
+            <attribute name="t-options">{'widget': 'image', 'preview_image': 'image_512', 'class': 'oe_product_image_img h-100 w-100'}</attribute>
+        </xpath>
+
+        <!-- Badge Label at Top-Right of Image -->
+        <xpath expr="//div[contains(@t-attf-class, 'oe_product_image')]" position="inside">
+            <span t-if="product.badge_label" class="b2b_card_badge" t-out="product.badge_label"/>
+        </xpath>
+
+        <!-- Company & Country Meta Above Product Title -->
+        <xpath expr="//h2[hasclass('o_wsale_products_item_title')]" position="before">
+            <t t-set="b2b_company" t-value="product.sudo().company_partner_id"/>
+            <div class="b2b_card_meta_top" t-if="b2b_company or product.origin_country_id">
+                <span class="b2b_company_name"
+                      t-if="b2b_company"
+                      t-out="b2b_company.name"/>
+                <span class="b2b_country_info" t-if="product.origin_country_id">
+                    <img t-if="product.origin_country_id.image_url"
+                         t-att-src="product.origin_country_id.image_url"
+                         t-att-alt="product.origin_country_id.name"
+                         class="b2b_country_flag"/>
+                    <span t-out="product.origin_country_id.code"/>
+                </span>
+            </div>
+        </xpath>
+
+        <!-- Replace Price & Cart Buttons with B2B Stats + Static "Liên hệ" -->
+        <xpath expr="//div[hasclass('o_wsale_product_sub')]" position="replace">
+            <div class="b2b_card_footer">
+                <div class="b2b_card_stats">
+                    <span t-if="product.create_date" t-out="product.create_date.strftime('%d/%m/%Y')"/>
+                    <span>
+                        <i class="fa fa-eye me-1"/>
+                        <t t-out="product.view_count or 0"/>
+                    </span>
+                </div>
+                <div class="b2b_card_status_row">
+                    <span class="b2b_contact_label">Liên hệ</span>
+                    <span t-if="product.is_storable" class="b2b_stock_badge">
+                        <t t-if="product.b2b_free_qty &gt; 0">Sẵn hàng</t>
+                        <t t-else="">Đặt trước</t>
+                    </span>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- 4. Product Detail: Hide Price & Add to Cart (No Contact Button) -->
+    <template id="b2b_product_price_hide" inherit_id="website_sale.product_price" name="B2B Hide Product Price">
+        <xpath expr="//div[@name='product_price']" position="replace">
+            <div class="b2b_detail_contact_label">Liên hệ</div>
+        </xpath>
+    </template>
+
+    <template id="b2b_cta_wrapper_hide" inherit_id="website_sale.cta_wrapper" name="B2B Hide Add to Cart CTA">
+        <xpath expr="//div[@id='o_wsale_cta_wrapper']" position="attributes">
+            <attribute name="t-att-class">'d-none'</attribute>
+        </xpath>
+    </template>
+
+    <!-- 5. Product Detail: B2B Summary Metadata & Custom Detail HTML -->
+    <template id="b2b_product_title_meta" inherit_id="website_sale.product_title" name="B2B Product Detail Summary">
+        <xpath expr="//h1" position="after">
+            <t t-set="b2b_detail_company" t-value="product.sudo().company_partner_id"/>
+            <div class="b2b_detail_summary_card" t-if="product.trade_type or b2b_detail_company or product.origin_country_id or product.supply_capacity">
+                <div class="b2b_detail_row" t-if="b2b_detail_company">
+                    <span class="b2b_detail_label">Đơn vị đăng tin</span>
+                    <span class="b2b_detail_value" t-out="b2b_detail_company.name"/>
+                </div>
+                <div class="b2b_detail_row" t-if="product.origin_country_id">
+                    <span class="b2b_detail_label">Quốc gia / Thị trường</span>
+                    <span class="b2b_detail_value">
+                        <img t-if="product.origin_country_id.image_url"
+                             t-att-src="product.origin_country_id.image_url"
+                             t-att-alt="product.origin_country_id.name"
+                             style="width: 18px; height: 13px; object-fit: cover; margin-right: 6px;"/>
+                        <t t-out="product.origin_country_id.name"/>
+                    </span>
+                </div>
+                <div class="b2b_detail_row" t-if="product.supply_capacity">
+                    <span class="b2b_detail_label">Năng lực cung ứng</span>
+                    <span class="b2b_detail_value" t-out="product.supply_capacity"/>
+                </div>
+                <div class="b2b_detail_row" t-if="product.is_storable">
+                    <span class="b2b_detail_label">Tồn kho khả dụng</span>
+                    <span class="b2b_detail_value">
+                        <t t-out="'%.0f' % product.b2b_free_qty"/> <t t-out="product.uom_id.name"/>
+                    </span>
+                </div>
+                <div class="b2b_detail_row">
+                    <span class="b2b_detail_label">Lượt xem</span>
+                    <span class="b2b_detail_value">
+                        <i class="fa fa-eye me-1"/>
+                        <t t-out="product.view_count or 0"/>
+                    </span>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="b2b_product_full_description" inherit_id="website_sale.product" name="B2B Product Custom Detail HTML">
+        <xpath expr="//div[@id='product_full_description']" position="inside">
+            <div t-if="product.custom_detail_html" class="b2b_container my-4">
+                <div t-field="product.custom_detail_html"/>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>
