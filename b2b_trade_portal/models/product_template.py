@@ -1,7 +1,6 @@
 from odoo import api, fields, models
-from odoo.tools.translate import _
 from odoo.exceptions import ValidationError
-from odoo.tools.translate import html_translate
+from odoo.tools.translate import _, html_translate
 
 
 class ProductTemplate(models.Model):
@@ -75,13 +74,17 @@ class ProductTemplate(models.Model):
         digits="Product Unit",
     )
 
-    @api.depends("product_variant_ids.qty_available", "product_variant_ids.free_qty")
+    @api.depends(
+        "product_variant_ids.qty_available", "product_variant_ids.free_qty"
+    )  # noqa
     def _compute_b2b_stock_quantities(self):
         for template in self:
             template.b2b_qty_available = sum(
                 template.product_variant_ids.mapped("qty_available")
             )
-            template.b2b_free_qty = sum(template.product_variant_ids.mapped("free_qty"))
+            template.b2b_free_qty = sum(
+                template.product_variant_ids.mapped("free_qty")
+            )  # noqa
 
     @api.constrains("view_count")
     def _check_view_count(self):
@@ -89,7 +92,7 @@ class ProductTemplate(models.Model):
             if record.view_count < 0:
                 raise ValidationError(
                     _(
-                        "Lượt xem của sản phẩm '%(product_name)s' không được nhỏ hơn 0.",
+                        "Lượt xem của sản phẩm '%(product_name)s' không được nhỏ hơn 0.",  # noqa
                         product_name=record.name or "",
                     )
                 )
