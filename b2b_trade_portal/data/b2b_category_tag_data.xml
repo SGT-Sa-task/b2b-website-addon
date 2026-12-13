@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- 5 B2B Product Categories (product.public.category) -->
+    <record id="public_categ_b2b_nong_san" model="product.public.category">
+        <field name="name">Nông sản</field>
+        <field name="sequence">10</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-left.webp"/>
+    </record>
+
+    <record id="public_categ_b2b_vat_lieu_xay_dung" model="product.public.category">
+        <field name="name">Vật liệu xây dựng</field>
+        <field name="sequence">20</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-port-ship.webp"/>
+    </record>
+
+    <record id="public_categ_b2b_bao_bi" model="product.public.category">
+        <field name="name">Bao bì</field>
+        <field name="sequence">30</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-right.webp"/>
+    </record>
+
+    <record id="public_categ_b2b_det_may" model="product.public.category">
+        <field name="name">Dệt may</field>
+        <field name="sequence">40</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/news-featured.webp"/>
+    </record>
+
+    <record id="public_categ_b2b_logistics" model="product.public.category">
+        <field name="name">Logistics &amp; Xuất nhập khẩu</field>
+        <field name="sequence">50</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp"/>
+    </record>
+
+    <!-- 3 Quick-Filter Product Tags (product.tag) -->
+    <record id="product_tag_b2b_large_order" model="product.tag">
+        <field name="name">Đơn hàng lớn</field>
+        <field name="sequence">10</field>
+        <field name="color">#b81e20</field>
+        <field name="visible_to_customers" eval="True"/>
+    </record>
+
+    <record id="product_tag_b2b_small_order" model="product.tag">
+        <field name="name">Đơn hàng nhỏ</field>
+        <field name="sequence">20</field>
+        <field name="color">#1f425d</field>
+        <field name="visible_to_customers" eval="True"/>
+    </record>
+
+    <record id="product_tag_b2b_urgent_order" model="product.tag">
+        <field name="name">Đơn hàng gấp</field>
+        <field name="sequence">30</field>
+        <field name="color">#840305</field>
+        <field name="visible_to_customers" eval="True"/>
+    </record>
+
+</odoo>

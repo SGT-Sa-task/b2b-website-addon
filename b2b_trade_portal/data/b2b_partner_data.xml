@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- 1. Công ty TNHH Sài Gòn Trade -->
+    <record id="partner_b2b_saigon_trade" model="res.partner">
+        <field name="name">Công ty TNHH Sài Gòn Trade</field>
+        <field name="is_b2b_company" eval="True"/>
+        <field name="is_company" eval="True"/>
+        <field name="company_type">company</field>
+        <field name="is_published" eval="True"/>
+        <field name="street">37 Tôn Đức Thắng, Phường Bến Nghé, Quận 1</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">+84 939 632 525</field>
+        <field name="email">info@saigontrade.vn</field>
+        <field name="website">https://saigontrade.vn</field>
+        <field name="vat">0318419089</field>
+        <field name="industry_id" ref="base.res_partner_industry_H"/>
+        <field name="b2b_industry">Thương mại quốc tế &amp; Logistics XNK</field>
+        <field name="b2b_founded_year">2018</field>
+        <field name="b2b_company_size">51_200</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/logos/footer-logo.webp"/>
+        <field name="b2b_cover_image" type="base64" file="b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp"/>
+        <field name="b2b_intro_html" type="html">
+            <div style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <div style="background-color: #f7f7f7; border-left: 4px solid #b81e20; padding: 20px 24px; border-radius: 5px; margin-bottom: 20px;">
+                    <h2 style="color: #b81e20; margin: 0 0 8px 0; font-size: 22px; text-transform: uppercase;">Công ty TNHH Sài Gòn Trade</h2>
+                    <p style="margin: 0; color: #1f425d; font-weight: 700;">Giải pháp thâm nhập và mở rộng thị trường tại Việt Nam</p>
+                </div>
+                <p style="margin-bottom: 16px;">
+                    <strong>Sài Gòn Trade</strong> (MST: 0318419089) đồng hành cùng các doanh nghiệp sản xuất, nhà xuất nhập khẩu trong và ngoài lãnh thổ để thâm nhập và mở rộng hệ thống phân phối tại Việt Nam và khu vực ASEAN. Chúng tôi kết nối trực tiếp mạng lưới đại lý, nhà phân phối cấp vùng với năng lực vận tải đa phương thức và thủ tục hải quan trọn gói.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+                    <div style="flex: 1 1 240px; background-color: #ffffff; border: 1px solid #ebebeb; border-radius: 5px; padding: 16px;">
+                        <h3 style="color: #1f425d; font-size: 16px; margin-top: 0;">Hệ thống phân phối &amp; Đối tác B2B</h3>
+                        <p style="color: #666666; margin: 0;">Ứng dụng dữ liệu lớn (Big Data) sàng lọc đại lý mục tiêu, giúp doanh nghiệp tiết kiệm đến 75% chi phí triển khai kênh phân phối mới.</p>
+                    </div>
+                    <div style="flex: 1 1 240px; background-color: #ffffff; border: 1px solid #ebebeb; border-radius: 5px; padding: 16px;">
+                        <h3 style="color: #1f425d; font-size: 16px; margin-top: 0;">Hạ tầng kho bãi &amp; Cảng biển</h3>
+                        <p style="color: #666666; margin: 0;">Mạng lưới 6 chi nhánh tại TP. Hồ Chí Minh (Quận 1, Quận 7, Tân Phú, Thủ Đức) và Long An, kết nối trực tiếp cảng Cát Lái và Cái Mép.</p>
+                    </div>
+                </div>
+                <div style="background-color: #f7f7f7; padding: 16px; border-radius: 5px;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-port-ship.webp" alt="Hoạt động logistics cảng biển Sài Gòn Trade" style="max-width: 100%; height: auto; border: 6px solid #ffffff; border-radius: 3px; margin-bottom: 10px;"/>
+                    <p style="margin: 0; color: #666666; font-size: 14px;">Hoạt động điều phối container đường biển và thông quan hàng hóa B2B tại cảng cửa ngõ phía Nam.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 2. Công ty CP Nông sản Xuất khẩu Mekong -->
+    <record id="partner_b2b_mekong_agri" model="res.partner">
+        <field name="name">Công ty CP Nông sản Xuất khẩu Mekong</field>
+        <field name="is_b2b_company" eval="True"/>
+        <field name="is_company" eval="True"/>
+        <field name="company_type">company</field>
+        <field name="is_published" eval="True"/>
+        <field name="street">Lô A2-08, KCN Trà Nóc II, Quận Ô Môn</field>
+        <field name="city">TP. Cần Thơ</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">+84 292 384 6868</field>
+        <field name="email">export@mekongagri.vn</field>
+        <field name="website">https://mekongagri.vn</field>
+        <field name="industry_id" ref="base.res_partner_industry_A"/>
+        <field name="b2b_industry">Nông sản &amp; Nguyên liệu thực phẩm</field>
+        <field name="b2b_founded_year">2014</field>
+        <field name="b2b_company_size">201_500</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/logos/icon-192.webp"/>
+        <field name="b2b_cover_image" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-left.webp"/>
+        <field name="b2b_intro_html" type="html">
+            <div style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <div style="background-color: #f7f7f7; border-left: 4px solid #b81e20; padding: 20px 24px; border-radius: 5px; margin-bottom: 20px;">
+                    <h2 style="color: #b81e20; margin: 0 0 8px 0; font-size: 22px; text-transform: uppercase;">Công ty CP Nông sản Xuất khẩu Mekong</h2>
+                    <p style="margin: 0; color: #1f425d; font-weight: 700;">Chuỗi cung ứng nông sản sạch đạt chuẩn xuất khẩu toàn cầu</p>
+                </div>
+                <p style="margin-bottom: 16px;">
+                    Thành lập năm 2014 tại trung tâm Đồng bằng sông Cửu Long, <strong>Mekong Agri</strong> vận hành vùng nguyên liệu liên kết hơn 4.500 ha cùng 2 nhà máy xay xát, tách màu và sấy lạnh công suất 120.000 tấn/năm. Chúng tôi là đối tác cung ứng chiến lược cho các tập đoàn thực phẩm và nhà nhập khẩu tại Nhật Bản, EU, Singapore và Trung Đông.
+                </p>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background-color: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 14px; text-align: left;">Năng lực cốt lõi</th>
+                            <th style="padding: 10px 14px; text-align: left;">Tiêu chuẩn &amp; Quy mô</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background-color: #ffffff;">
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">Chứng nhận chất lượng</td>
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">ISO 22000:2018, HACCP, GlobalGAP, Halal, FDA</td>
+                        </tr>
+                        <tr style="background-color: #f7f7f7;">
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">Kho ngoại quan &amp; Bến sà lan</td>
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">Sức chứa 35.000 tấn tại Cần Thơ, kết nối trực tiếp cảng Cát Lái</td>
+                        </tr>
+                        <tr style="background-color: #ffffff;">
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">Điều kiện thương mại</td>
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">FOB, CIF, CNF theo hợp đồng dài hạn hoặc lô hàng B/L</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="background-color: #f7f7f7; padding: 16px; border-radius: 5px;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-left.webp" alt="Vùng nguyên liệu và trung tâm giao nhận Mekong Agri" style="max-width: 100%; height: auto; border: 6px solid #ffffff; border-radius: 3px; margin-bottom: 10px;"/>
+                    <p style="margin: 0; color: #666666; font-size: 14px;">Kiểm soát chất lượng và đóng bao chuẩn xuất khẩu trước khi hạ bãi container.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 3. Công ty TNHH Bao bì & Vật tư Đông Nam -->
+    <record id="partner_b2b_dong_nam_pack" model="res.partner">
+        <field name="name">Công ty TNHH Bao bì &amp; Vật tư Đông Nam</field>
+        <field name="is_b2b_company" eval="True"/>
+        <field name="is_company" eval="True"/>
+        <field name="company_type">company</field>
+        <field name="is_published" eval="True"/>
+        <field name="street">Đường số 6, KCN VSIP II, TP. Thủ Dầu Một</field>
+        <field name="city">Tỉnh Bình Dương</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">+84 274 363 9595</field>
+        <field name="email">sales@dongnampack.vn</field>
+        <field name="website">https://dongnampack.vn</field>
+        <field name="industry_id" ref="base.res_partner_industry_C"/>
+        <field name="b2b_industry">Bao bì công nghiệp &amp; Đóng gói xuất khẩu</field>
+        <field name="b2b_founded_year">2016</field>
+        <field name="b2b_company_size">51_200</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/logos/apple-touch-icon.webp"/>
+        <field name="b2b_cover_image" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-right.webp"/>
+        <field name="b2b_intro_html" type="html">
+            <div style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <div style="background-color: #f7f7f7; border-left: 4px solid #b81e20; padding: 20px 24px; border-radius: 5px; margin-bottom: 20px;">
+                    <h2 style="color: #b81e20; margin: 0 0 8px 0; font-size: 22px; text-transform: uppercase;">Công ty TNHH Bao bì &amp; Vật tư Đông Nam</h2>
+                    <p style="margin: 0; color: #1f425d; font-weight: 700;">Giải pháp bao bì công nghiệp &amp; vật tư đóng gói container chuẩn xuất khẩu</p>
+                </div>
+                <p style="margin-bottom: 16px;">
+                    <strong>Bao bì &amp; Vật tư Đông Nam</strong> sở hữu dây chuyền sóng carton tự động khổ 2.500mm và xưởng dệt bao PP/FIBC tại KCN VSIP II, Bình Dương. Chúng tôi chuyên gia công và cung ứng giải pháp đóng gói chịu lực, chống ẩm cho các nhà máy thủy sản, nông sản, đồ gỗ và linh kiện công nghiệp.
+                </p>
+                <ul style="background-color: #ffffff; border: 1px solid #ebebeb; border-radius: 5px; padding: 16px 24px 16px 36px; margin-bottom: 20px;">
+                    <li style="margin-bottom: 8px;">Chứng nhận hệ thống quản lý chất lượng <strong>ISO 9001:2015</strong> và chứng chỉ rừng bền vững <strong>FSC</strong>.</li>
+                    <li style="margin-bottom: 8px;">Vật tư đóng gói đạt chuẩn kiểm dịch xuất khẩu <strong>ISPM 15</strong> và tiêu chuẩn an toàn tiếp xúc thực phẩm.</li>
+                    <li style="margin-bottom: 0;">Đáp ứng linh hoạt từ đơn hàng thử nghiệm quy mô vừa đến hợp đồng sản xuất định kỳ theo tháng.</li>
+                </ul>
+                <div style="background-color: #f7f7f7; padding: 16px; border-radius: 5px;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-right.webp" alt="Kho thành phẩm bao bì công nghiệp Đông Nam" style="max-width: 100%; height: auto; border: 6px solid #ffffff; border-radius: 3px; margin-bottom: 10px;"/>
+                    <p style="margin: 0; color: #666666; font-size: 14px;">Quy trình kiểm tra độ nén cạnh ECT và chuẩn hóa kiện hàng xuất kho Bình Dương.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 4. Tổng công ty VLXD & Dệt may Cửu Long -->
+    <record id="partner_b2b_cuu_long_build" model="res.partner">
+        <field name="name">Tổng công ty VLXD &amp; Dệt may Cửu Long</field>
+        <field name="is_b2b_company" eval="True"/>
+        <field name="is_company" eval="True"/>
+        <field name="company_type">company</field>
+        <field name="is_published" eval="True"/>
+        <field name="street">Km 18, Quốc lộ 1A, KCN Long Hậu, Huyện Cần Giuộc</field>
+        <field name="city">Tỉnh Long An</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">+84 272 387 5252</field>
+        <field name="email">trade@cuulongcorp.vn</field>
+        <field name="website">https://cuulongcorp.vn</field>
+        <field name="industry_id" ref="base.res_partner_industry_F"/>
+        <field name="b2b_industry">Vật liệu xây dựng &amp; Dệt may công nghiệp</field>
+        <field name="b2b_founded_year">2010</field>
+        <field name="b2b_company_size">500_plus</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/logos/header-logo.webp"/>
+        <field name="b2b_cover_image" type="base64" file="b2b_trade_portal/static/src/img/imagery/news-featured.webp"/>
+        <field name="b2b_intro_html" type="html">
+            <div style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <div style="background-color: #f7f7f7; border-left: 4px solid #b81e20; padding: 20px 24px; border-radius: 5px; margin-bottom: 20px;">
+                    <h2 style="color: #b81e20; margin: 0 0 8px 0; font-size: 22px; text-transform: uppercase;">Tổng công ty VLXD &amp; Dệt may Cửu Long</h2>
+                    <p style="margin: 0; color: #1f425d; font-weight: 700;">Nhà cung ứng vật liệu xây dựng &amp; nguyên phụ liệu dệt may quy mô công nghiệp</p>
+                </div>
+                <p style="margin-bottom: 16px;">
+                    Với hơn 15 năm kinh nghiệm sản xuất và thương mại B2B, <strong>Tổng công ty Cửu Long</strong> vận hành tổ hợp bãi thép – kho vật liệu xây dựng tại Long An cùng nhà máy dệt sợi công nghiệp công suất lớn. Chúng tôi cung ứng trực tiếp cho tổng thầu hạ tầng, chủ đầu tư khu công nghiệp và các doanh nghiệp may mặc xuất khẩu OEM/FOB.
+                </p>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background-color: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 14px; text-align: left;">Mảng kinh doanh</th>
+                            <th style="padding: 10px 14px; text-align: left;">Năng lực giao nhận &amp; Tiêu chuẩn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background-color: #ffffff;">
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">Vật liệu xây dựng</td>
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">Thép cuộn HRC/CRC, xi măng ASTM C150, vật liệu hoàn thiện dự án</td>
+                        </tr>
+                        <tr style="background-color: #f7f7f7;">
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">Dệt may công nghiệp</td>
+                            <td style="padding: 10px 14px; border-top: 1px solid #ebebeb;">Vải dệt thoi TC/CVC, vải kaki bảo hộ đạt chuẩn OEKO-TEX Standard 100</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="background-color: #f7f7f7; padding: 16px; border-radius: 5px;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/news-featured.webp" alt="Hoạt động thương mại và giao nhận hàng hóa Cửu Long" style="max-width: 100%; height: auto; border: 6px solid #ffffff; border-radius: 3px; margin-bottom: 10px;"/>
+                    <p style="margin: 0; color: #666666; font-size: 14px;">Hội nghị kết nối chuỗi cung ứng và kiểm định lô hàng xuất nhập khẩu tại khu vực phía Nam.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+</odoo>

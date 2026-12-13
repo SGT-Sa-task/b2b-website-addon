@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_b2b" model="ir.ui.view">
+        <field name="name">res.partner.form.b2b</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_b2b_products"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-cubes"
+                        invisible="not is_b2b_company">
+                    <field name="b2b_product_count" widget="statinfo" string="Tin B2B"/>
+                </button>
+            </div>
+            <field name="category_id" position="after">
+                <field name="is_b2b_company"/>
+            </field>
+            <xpath expr="//notebook" position="inside">
+                <page string="Sàn B2B" name="b2b_portal" invisible="not is_b2b_company">
+                    <group>
+                        <group string="Thông tin doanh nghiệp B2B" name="b2b_company_info">
+                            <field name="b2b_industry"/>
+                            <field name="industry_id" options="{'no_create': True}"/>
+                            <field name="b2b_founded_year"/>
+                            <field name="b2b_company_size"/>
+                            <field name="is_published" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Ảnh bìa doanh nghiệp" name="b2b_cover">
+                            <field name="b2b_cover_image"
+                                   widget="image"
+                                   options="{'convert_to_webp': True}"/>
+                        </group>
+                    </group>
+                    <group string="Giới thiệu công ty (Website)" name="b2b_intro">
+                        <field name="b2b_intro_html" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Tin đăng B2B của công ty" name="b2b_products">
+                        <field name="b2b_product_ids" nolabel="1" colspan="2" readonly="1">
+                            <list string="Tin đăng B2B">
+                                <field name="name"/>
+                                <field name="trade_type"/>
+                                <field name="badge_label"/>
+                                <field name="supply_capacity"/>
+                                <field name="b2b_qty_available" readonly="1"/>
+                                <field name="b2b_free_qty" readonly="1"/>
+                                <field name="qty_available"
+                                       readonly="1"
+                                       groups="stock.group_stock_user"
+                                       optional="hide"/>
+                                <field name="is_published"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_list_b2b_inherit" model="ir.ui.view">
+        <field name="name">res.partner.list.b2b.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <field name="country_id" position="after">
+                <field name="is_b2b_company" optional="show"/>
+                <field name="b2b_industry" optional="hide"/>
+                <field name="b2b_founded_year" optional="hide"/>
+                <field name="b2b_company_size" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_b2b" model="ir.ui.view">
+        <field name="name">res.partner.select.b2b</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <filter name="type_company" position="after">
+                <filter string="Công ty B2B"
+                        name="b2b_companies"
+                        domain="[('is_b2b_company', '=', True)]"/>
+            </filter>
+            <group name="group_by" position="inside">
+                <filter string="Quy mô công ty"
+                        name="group_b2b_company_size"
+                        context="{'group_by': 'b2b_company_size'}"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="b2b_partner_list_view" model="ir.ui.view">
+        <field name="name">res.partner.b2b.list</field>
+        <field name="model">res.partner</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list string="Doanh nghiệp B2B" sample="1">
+                <field name="avatar_128"
+                       widget="image"
+                       options="{'size': [24, 24], 'img_class': 'o_avatar rounded'}"
+                       width="30"
+                       nolabel="1"/>
+                <field name="name"/>
+                <field name="b2b_industry"/>
+                <field name="industry_id" optional="show"/>
+                <field name="b2b_founded_year"/>
+                <field name="b2b_company_size"/>
+                <field name="country_id"/>
+                <field name="b2b_product_count"/>
+                <field name="is_published"/>
+                <field name="is_b2b_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+</odoo>

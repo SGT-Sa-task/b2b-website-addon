@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_b2b_res_partner_user,b2b.res.partner.user,base.model_res_partner,group_b2b_trade_user,1,0,0,0
+access_b2b_res_partner_manager,b2b.res.partner.manager,base.model_res_partner,group_b2b_trade_manager,1,1,1,0
+access_b2b_product_template_user,b2b.product.template.user,product.model_product_template,group_b2b_trade_user,1,0,0,0
+access_b2b_product_template_manager,b2b.product.template.manager,product.model_product_template,group_b2b_trade_manager,1,1,1,1
+access_b2b_product_public_category_user,b2b.product.public.category.user,website_sale.model_product_public_category,group_b2b_trade_user,1,0,0,0
+access_b2b_product_public_category_manager,b2b.product.public.category.manager,website_sale.model_product_public_category,group_b2b_trade_manager,1,1,1,1
+access_b2b_product_tag_user,b2b.product.tag.user,product.model_product_tag,group_b2b_trade_user,1,0,0,0
+access_b2b_product_tag_manager,b2b.product.tag.manager,product.model_product_tag,group_b2b_trade_manager,1,1,1,1

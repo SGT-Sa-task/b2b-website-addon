@@ -1,0 +1,966 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- =================================================================== -->
+    <!-- COMPANY 1: Công ty TNHH Sài Gòn Trade (2 Sell, 1 Buy)               -->
+    <!-- =================================================================== -->
+
+    <!-- 1. SELL | B/L | Storable qty=120.0 -->
+    <record id="product_b2b_sg_rice_st25" model="product.template">
+        <field name="name">Gạo thơm ST25 xuất khẩu bao 25kg – Lô hàng Cảng Cát Lái</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">sell</field>
+        <field name="company_partner_id" ref="partner_b2b_saigon_trade"/>
+        <field name="post_source">system</field>
+        <field name="badge_label">B/L</field>
+        <field name="view_count">428</field>
+        <field name="supply_capacity">200 tấn/tháng (FCL 20ft/40ft)</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_nong_san'), ref('public_categ_b2b_logistics')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="qty_available" eval="120.0"/>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="list_price">18500000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-port-ship.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Lô gạo thơm đặc sản ST25 vụ mới thu hoạch tại Sóc Trăng, được xay xát, tách màu quang học và lưu kho ngoại quan gần cảng Cát Lái bởi <strong>Công ty TNHH Sài Gòn Trade</strong>. Sản phẩm có sẵn bộ chứng từ vận đơn (B/L), kiểm dịch thực vật và chứng nhận xuất xứ C/O Form E/D/AJCEP, sẵn sàng giao FOB TP.HCM hoặc CIF theo yêu cầu nhà nhập khẩu.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Hạng mục</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số tiêu chuẩn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Tỷ lệ tấm &amp; độ ẩm</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Tấm tối đa 5%, độ ẩm &lt;= 14,0%, hạt dài &gt;= 7,2 mm</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Quy cách đóng gói</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Bao PP dệt / BOPP 25kg hoặc 50kg (25 tấn/container 20ft)</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Điều kiện giao hàng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">FOB Cảng Cát Lái / CIF Singapore, Nhật Bản, EU</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Thanh toán</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">L/C trả ngay hoặc T/T 30% đặt cọc, 70% sau bản scan B/L</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Năng lực cung ứng ổn định <strong>200 tấn/tháng</strong>, tồn kho sẵn sàng xuất ngay 120 tấn. Nhà máy đạt chứng nhận HACCP, ISO 22000:2018 và được cấp mã số xuất khẩu chính ngạch sang Trung Quốc, Singapore và Liên minh châu Âu.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-port-ship.webp" alt="Tàu container xếp dỡ gạo ST25 tại cảng" style="max-width: 360px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Hình ảnh thực tế hoạt động tập kết container và tàu hàng xuất khẩu tại cảng Cát Lái, TP. Hồ Chí Minh.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 2. SELL | Hot | Storable qty=5000.0 -->
+    <record id="product_b2b_sg_carton_5ply" model="product.template">
+        <field name="name">Thùng carton 5 lớp sóng BC xuất khẩu – Quy cách FCL</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">sell</field>
+        <field name="company_partner_id" ref="partner_b2b_saigon_trade"/>
+        <field name="post_source">system</field>
+        <field name="badge_label">Hot</field>
+        <field name="view_count">315</field>
+        <field name="supply_capacity">15.000 thùng/tuần</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_bao_bi')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order'), ref('product_tag_b2b_urgent_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="qty_available" eval="5000.0"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">28500</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-right.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Thùng carton 5 lớp sóng BC chuyên dụng cho hàng thủy sản, nông sản và linh kiện công nghiệp đi đường biển dài ngày. Giấy mặt Kraft chống thấm ẩm giúp giữ nguyên độ cứng thành thùng trong môi trường container lạnh hoặc độ ẩm cao.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Hạng mục</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số tiêu chuẩn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Kích thước &amp; kết cấu</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">600 x 400 x 400 mm, 5 lớp sóng BC, độ bục 14 kgf/cm²</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Đóng gói giao nhận</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Bó 20 thùng/kiện, quấn màng PE trên pallet gỗ khử trùng ISPM 15</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Điều kiện giao hàng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">EXW Kho Thủ Đức hoặc giao tận nhà máy TP.HCM – Bình Dương</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Đáp ứng tiến độ gấp <strong>15.000 thùng/tuần</strong>, tồn kho sẵn 5.000 thùng tiêu chuẩn. Đạt chứng nhận FSC về nguồn giấy bền vững và kiểm định độ nén thùng (ECT/BCT) theo chuẩn ASTM D642.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-right.webp" alt="Kiểm tra chất lượng lô thùng carton xuất khẩu" style="max-width: 320px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Kiểm tra quy cách đóng kiện và đai nẹp xuất kho trước khi bàn giao đơn vị vận tải.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 3. BUY | No badge -->
+    <record id="product_b2b_sg_buy_pallet_jp" model="product.template">
+        <field name="name">Cần nhập pallet nhựa nguyên sinh tải trọng nặng chuẩn xuất khẩu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">buy</field>
+        <field name="company_partner_id" ref="partner_b2b_saigon_trade"/>
+        <field name="post_source">member</field>
+        <field name="view_count">194</field>
+        <field name="supply_capacity">2.000 chiếc/đơn hàng (2 container 40HQ)</field>
+        <field name="origin_country_id" ref="base.jp"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_logistics'), ref('public_categ_b2b_bao_bi')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order'), ref('product_tag_b2b_urgent_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">420000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p><strong>Công ty TNHH Sài Gòn Trade</strong> cần tìm nhà sản xuất hoặc nhà nhập khẩu pallet nhựa HDPE nguyên sinh (ưu tiên công nghệ ép Nhật Bản) để phục vụ hệ thống kho lạnh và chuỗi logistics cảng biển tại TP.HCM và Long An.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Yêu cầu kỹ thuật</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Chỉ tiêu bắt buộc</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Kích thước chuẩn</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">1200 x 1000 x 150 mm (4 hướng nâng xe nâng &amp; xe tay)</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Tải trọng yêu cầu</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Tải tĩnh &gt;= 4.000 kg, tải động &gt;= 1.500 kg, chịu nhiệt -20°C</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Địa điểm nhận hàng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">CIF Cảng Cát Lái hoặc giao kho KCN Long Hậu (Long An)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Nhà cung cấp cần đáp ứng sản lượng <strong>2.000 chiếc/đơn</strong> trong vòng 15 ngày kể từ khi chốt hợp đồng, kèm chứng nhận vật liệu HDPE nguyên sinh, kết quả test tải trọng và hóa đơn GTGT/CO-CQ đầy đủ.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp" alt="Tuyến vận tải container phục vụ nhập khẩu pallet" style="max-width: 360px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Ưu tiên các lô hàng có lịch tàu cập cảng Cát Lái hoặc giao nhận trực tiếp qua tuyến vận tải container.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- =================================================================== -->
+    <!-- COMPANY 2: Công ty CP Nông sản Xuất khẩu Mekong (2 Sell, 1 Buy)     -->
+    <!-- =================================================================== -->
+
+    <!-- 4. SELL | B/L | Storable qty=80.0 -->
+    <record id="product_b2b_mk_cashew_w320" model="product.template">
+        <field name="name">Hạt điều nhân trắng W320 đóng thùng thiếc hút chân không</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">sell</field>
+        <field name="company_partner_id" ref="partner_b2b_mekong_agri"/>
+        <field name="post_source">system</field>
+        <field name="badge_label">B/L</field>
+        <field name="view_count">512</field>
+        <field name="supply_capacity">50 tấn/tháng (tối thiểu 1 container 20ft)</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_nong_san')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="qty_available" eval="80.0"/>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="list_price">158000000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-left.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Hạt điều nhân trắng nguyên hạt cỡ W320 (300–320 hạt/lb) chế biến theo tiêu chuẩn AFI (Association of Food Industries) tại nhà máy <strong>Mekong Agri</strong>. Lô hàng được bắn màu laser, khử trùng tự nhiên không hóa chất và bơm khí nitơ bảo quản độ giòn trắng đồng đều.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Chỉ tiêu</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số quy chuẩn AFI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Độ ẩm &amp; tỷ lệ vỡ</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Độ ẩm tối đa 5,0%, hạt vỡ &lt;= 5%, không sâu mọt</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Quy cách đóng gói</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Túi PE hút chân không 22,68 kg (50 lbs) hoặc 2 x 11,34 kg/thùng carton</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Giao hàng &amp; chứng từ</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">FOB Cảng Cát Lái / CIF Rotterdam, Hamburg, New York kèm B/L &amp; SGS</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Sản lượng xuất khẩu đạt <strong>50 tấn/tháng</strong>, kho lạnh hiện có sẵn 80 tấn thành phẩm. Nhà máy sở hữu đầy đủ chứng chỉ BRCGS, HACCP, Halal, Kosher và mã FDA xuất khẩu thị trường Mỹ.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-left.webp" alt="Lô hàng điều W320 đóng gói chuẩn xuất khẩu" style="max-width: 280px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Quy trình kiểm tra độ ẩm và đóng thùng hút chân không trước khi niêm phong container.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 5. SELL | B/L | Non-storable -->
+    <record id="product_b2b_mk_coffee_robusta" model="product.template">
+        <field name="name">Cà phê nhân Robusta sàng 18 Grade 1 – Hàng giao ngay kho Cát Lái</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">sell</field>
+        <field name="company_partner_id" ref="partner_b2b_mekong_agri"/>
+        <field name="post_source">member</field>
+        <field name="badge_label">B/L</field>
+        <field name="view_count">289</field>
+        <field name="supply_capacity">150 tấn/tháng</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_nong_san')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order'), ref('product_tag_b2b_urgent_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="list_price">112000000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/news-featured.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Cà phê nhân xô và nhân sạch Robusta sàng 18 Grade 1 thu hoạch từ vùng nguyên liệu Đắk Lắk – Lâm Đồng, được gia công đánh bóng và phân loại tại nhà máy liên kết của <strong>Mekong Agri</strong>. Hương vị đậm, hậu vị ngọt tự nhiên, phù hợp cho nhà rang xay công nghiệp và thương mại xuất khẩu.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Mức tiêu chuẩn Grade 1</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Kích cỡ sàng &amp; độ ẩm</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Trên sàng 18 (&gt;= 90%), độ ẩm &lt;= 12,5%, đen vỡ &lt;= 2%</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Đóng gói</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Bao đay 60kg (19,2 tấn/cont 20ft) hoặc bao Jumbo 1.000kg</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Điều kiện giao hàng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">FOB Cảng Cát Lái / Giao thẳng kho bên mua tại khu vực miền Nam</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Cung ứng đều đặn <strong>150 tấn/tháng</strong> quanh năm, có hỗ trợ truy xuất vùng trồng đáp ứng quy định EUDR châu Âu, chứng thư giám định trọng lượng/chất lượng Cafecontrol và vận đơn B/L sạch.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/news-featured.webp" alt="Hoạt động xuất khẩu cà phê nhân Robusta" style="max-width: 340px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Tài liệu kiểm nghiệm mẫu thử và hồ sơ lô hàng cà phê giao ngay tại cụm cảng TP.HCM.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 6. BUY | No badge -->
+    <record id="product_b2b_mk_buy_vacuum_bag" model="product.template">
+        <field name="name">Cần mua túi hút chân không PA/PE 25kg cho đóng gói hạt nông sản</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">buy</field>
+        <field name="company_partner_id" ref="partner_b2b_mekong_agri"/>
+        <field name="post_source">member</field>
+        <field name="view_count">147</field>
+        <field name="supply_capacity">10 tấn/quý (đơn thử nghiệm từ 500 kg)</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_bao_bi'), ref('public_categ_b2b_nong_san')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_small_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="list_price">68000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-right.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p><strong>Mekong Agri</strong> cần tìm nhà sản xuất bao bì màng ghép PA/PE đạt chuẩn tiếp xúc trực tiếp thực phẩm để đóng gói hạt điều, đậu và gạo cao cấp xuất khẩu. Chấp nhận đơn hàng thử nghiệm quy mô nhỏ 500 kg trước khi ký hợp đồng năm.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số yêu cầu</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Chi tiết kỹ thuật</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Cấu trúc màng &amp; độ dày</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">PA/PE tỷ lệ PA &gt;= 25%, độ dày 130–150 micron, không xì khí sau hút chân không</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Kích thước túi</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">550 x 850 mm, hàn 3 biên chắc chắn, chịu lực kéo đứt cao</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Giao nhận</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Giao tại nhà máy KCN Trà Nóc II, TP. Cần Thơ</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Nhu cầu dự kiến <strong>10 tấn/quý</strong>. Nhà cung cấp cần có giấy chứng nhận vệ sinh an toàn thực phẩm (ATTP / FDA / ISO 22000 cho bao bì) và mẫu test độ thẩm thấu oxy.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-right.webp" alt="Quy cách đóng gói túi hút chân không nông sản" style="max-width: 280px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Nhà cung cấp vui lòng gửi kèm 10 túi mẫu để QC nhà máy Cần Thơ chạy thử trên máy hút chân không công nghiệp.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- =================================================================== -->
+    <!-- COMPANY 3: Công ty TNHH Bao bì & Vật tư Đông Nam (1 Sell, 2 Buy)    -->
+    <!-- =================================================================== -->
+
+    <!-- 7. SELL | Hot | Non-storable -->
+    <record id="product_b2b_dn_jumbo_fibc" model="product.template">
+        <field name="name">Bao Jumbo FIBC 1000kg chống ẩm tráng PE – Giao hàng cảng Hải Phòng &amp; HCM</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">sell</field>
+        <field name="company_partner_id" ref="partner_b2b_dong_nam_pack"/>
+        <field name="post_source">system</field>
+        <field name="badge_label">Hot</field>
+        <field name="view_count">376</field>
+        <field name="supply_capacity">30.000 bao/tháng</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_bao_bi')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order'), ref('product_tag_b2b_small_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">145000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-right.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Bao Jumbo FIBC tải trọng 1.000 kg dệt từ sợi PP nguyên sinh chống tia UV, có lớp tráng keo PP chống ẩm và túi lồng PE bên trong. Sản phẩm của <strong>Bao bì Đông Nam</strong> phù hợp đựng xi măng, khoáng sản, hạt nhựa, phân bón và nông sản xuất khẩu đường biển.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Quy cách tiêu chuẩn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Kích thước &amp; quai nâng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">90 x 90 x 120 cm, 4 quai nâng chữ U chịu lực, ống nạp &amp; ống xả đáy</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Hệ số an toàn</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">SWL 1.000 kg – SF 5:1 (hoặc 6:1 theo đơn đặt hàng riêng)</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Đóng gói &amp; giao hàng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Ép kiện 50 bao/pallet; giao tận nơi Bình Dương, TP.HCM, Hải Phòng</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Công suất nhà máy <strong>30.000 bao/tháng</strong>, hỗ trợ đơn hàng nhỏ từ 200 bao với quy cách tiêu chuẩn và sản xuất OEM in logo 2–4 màu. Đạt chuẩn ISO 9001:2015 và kiểm định kéo đứt theo tiêu chuẩn ISO 21898.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-right.webp" alt="Kiện bao Jumbo FIBC chuẩn bị xuất xưởng" style="max-width: 280px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Bao thành phẩm được ép kiện thủy lực gọn gàng giúp tối ưu chi phí vận chuyển đường bộ và container.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 8. BUY | B/L -->
+    <record id="product_b2b_dn_buy_kraft_de" model="product.template">
+        <field name="name">Cần nhập giấy cuộn Kraft định lượng 175–250 gsm tiêu chuẩn châu Âu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">buy</field>
+        <field name="company_partner_id" ref="partner_b2b_dong_nam_pack"/>
+        <field name="post_source">system</field>
+        <field name="badge_label">B/L</field>
+        <field name="view_count">261</field>
+        <field name="supply_capacity">100 tấn/tháng (hợp đồng dài hạn 12 tháng)</field>
+        <field name="origin_country_id" ref="base.de"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_bao_bi')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="list_price">21500000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-port-ship.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p><strong>Bao bì Đông Nam</strong> tìm kiếm đối tác cung ứng giấy cuộn Kraft nguyên sinh (Kraftliner) xuất xứ Đức hoặc Bắc Âu định lượng 175–250 gsm phục vụ dây chuyền sóng carton chịu lực xuất khẩu.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số yêu cầu</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Tiêu chuẩn kỹ thuật</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Khổ cuộn &amp; định lượng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Khổ 1.400 – 1.800 mm, định lượng 175 / 200 / 250 gsm, độ ẩm 7–9%</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Đóng gói cuộn</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Bọc giấy chống ẩm đầu cuộn, lõi 76 mm nguyên vẹn không móp méo</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Điều kiện giao hàng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">CIF Cảng Cát Lái / Cảng Cái Mép, thanh toán L/C 60 ngày hoặc T/T</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Sản lượng thu mua ổn định <strong>100 tấn/tháng</strong> theo hợp đồng nguyên tắc 12 tháng. Yêu cầu chứng nhận FSC, bảng test chỉ số Ring Crush (RCT) &amp; Bursting Strength cùng bộ chứng từ B/L hợp lệ.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-port-ship.webp" alt="Nhập khẩu giấy cuộn Kraft qua cảng biển" style="max-width: 340px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Ưu tiên lô hàng giao container 40HQ đóng nêm gỗ cố định cuộn chống xô lệch trong hành trình đường biển.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 9. BUY | No badge -->
+    <record id="product_b2b_dn_buy_pp_resin" model="product.template">
+        <field name="name">Cần mua hạt nhựa PP nguyên sinh T3034 phục vụ kéo sợi dệt bao</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">buy</field>
+        <field name="company_partner_id" ref="partner_b2b_dong_nam_pack"/>
+        <field name="post_source">member</field>
+        <field name="view_count">183</field>
+        <field name="supply_capacity">40 tấn/đơn (giao gấp trong 10 ngày)</field>
+        <field name="origin_country_id" ref="base.sg"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_bao_bi'), ref('public_categ_b2b_logistics')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_urgent_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="list_price">29800000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Cần nhập gấp 40 tấn hạt nhựa PP Homopolymer nguyên sinh mã kéo sợi (Yarn Grade T3034 hoặc tương đương) giao nhanh tại khu vực TP.HCM hoặc Bình Dương cho kế hoạch sản xuất quý.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Hạng mục</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số yêu cầu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Chỉ số chảy (MFI)</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">3,0 – 4,0 g/10 phút (230°C / 2,16 kg), độ tinh khiết 100% nguyên sinh</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Đóng gói</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Bao 25kg đóng pallet (1,25 tấn/pallet) hoặc bao Jumbo 1.000 kg</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Địa điểm giao hàng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Giao kho KCN VSIP II (Bình Dương) hoặc nhận tại kho ngoại quan Cát Lái</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Yêu cầu giao trong <strong>10 ngày</strong> kể từ ngày ký đơn hàng, kèm COA (Certificate of Analysis) theo từng số lô sản xuất và C/O Form D (ASEAN) hoặc hóa đơn tài chính hợp lệ.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp" alt="Nguồn cung hạt nhựa nhập khẩu từ Singapore" style="max-width: 360px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Ưu tiên hàng có sẵn tại cảng trung chuyển Singapore hoặc đã thông quan tại kho TP.HCM.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- =================================================================== -->
+    <!-- COMPANY 4: Tổng công ty VLXD & Dệt may Cửu Long (1 Sell, 2 Buy)     -->
+    <!-- =================================================================== -->
+
+    <!-- 10. SELL | B/L | Storable qty=350.0 -->
+    <record id="product_b2b_cl_cement_pcb40" model="product.template">
+        <field name="name">Xi măng poóc lăng hỗn hợp PCB40 bao 50kg &amp; Jumbo xuất khẩu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">sell</field>
+        <field name="company_partner_id" ref="partner_b2b_cuu_long_build"/>
+        <field name="post_source">system</field>
+        <field name="badge_label">B/L</field>
+        <field name="view_count">640</field>
+        <field name="supply_capacity">5.000 tấn/tháng (xếp tàu rời hoặc container)</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_vat_lieu_xay_dung')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="qty_available" eval="350.0"/>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="list_price">1620000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-port-ship.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Xi măng poóc lăng hỗn hợp PCB40 cường độ nén cao, độ mịn ổn định, thích hợp cho kết cấu bê tông cốt thép công nghiệp, cảng biển và dự án hạ tầng. Sản phẩm do <strong>Tổng công ty Cửu Long</strong> phân phối trực tiếp từ nhà máy và cảng xuất hàng Long An – Hiệp Phước.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Tiêu chuẩn TCVN 6260:2020</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Cường độ nén (28 ngày)</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">&gt;= 40,0 MPa (3 ngày đạt &gt;= 18,0 MPa)</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Đóng gói</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Bao KPK 50kg (có sling nâng) hoặc bao Jumbo 1.500 kg chống ẩm</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Điều kiện giao hàng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">FOB Cảng Hiệp Phước / Giao xà lan công trình khu vực ĐBSCL &amp; Đông Nam Bộ</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Năng lực cung ứng <strong>5.000 tấn/tháng</strong>, tồn kho sẵn sàng điều phối 350 tấn tại bến thủy KCN Long Hậu. Đầy đủ chứng nhận hợp quy QCVN 16:2023/BXD, TCVN 6260:2020, ASTM C150 và vận đơn B/L xuất khẩu.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-port-ship.webp" alt="Bốc xếp xi măng xuất khẩu tại cảng" style="max-width: 340px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Hoạt động bốc xếp hàng rời và container tại cầu cảng kết nối trực tiếp tuyến vận tải biển.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 11. BUY | No badge -->
+    <record id="product_b2b_cl_buy_cotton_yarn" model="product.template">
+        <field name="name">Cần mua sợi Cotton Compact Ne 30/1 &amp; 40/1 phục vụ dệt thoi xuất khẩu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">buy</field>
+        <field name="company_partner_id" ref="partner_b2b_cuu_long_build"/>
+        <field name="post_source">member</field>
+        <field name="view_count">218</field>
+        <field name="supply_capacity">2 container 40ft/tháng (tối thiểu 15 tấn/lô)</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_det_may')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="list_price">74500000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/news-featured.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Phân xưởng dệt may của <strong>Tổng công ty Cửu Long</strong> có nhu cầu thu mua định kỳ hàng tháng sợi 100% Cotton Compact chải kỹ (Combed Compact) chỉ số Ne 30/1 và Ne 40/1 phục vụ sản xuất vải kaki và poplin xuất khẩu sang Nhật Bản.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Hạng mục</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số Uster yêu cầu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Thành phần &amp; chỉ số</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">100% Cotton Mỹ/Úc chải kỹ Compact, Ne 30/1 &amp; Ne 40/1 (IPI thấp)</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Đóng gói</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Ống côn giấy 1,89 kg, đóng bao PP hoặc thùng carton pallet theo lô đồng nhất</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Giao nhận</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Giao tận xưởng dệt tại KCN Long Hậu, Tỉnh Long An</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Sản lượng nhập dự kiến <strong>2 container 40ft/tháng</strong> (tương đương 38–42 tấn/tháng). Nhà cung cấp cần cung cấp bảng báo cáo chất lượng Uster Statistics, chứng nhận OEKO-TEX Standard 100 và BCI/USDA cotton origin.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/news-featured.webp" alt="Hoạt động thương mại ngành dệt may xuất khẩu" style="max-width: 340px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Nhà máy sợi gửi kèm 1 thùng mẫu (24 côn) và báo cáo Uster mới nhất để chạy kiểm tra độ bền đứt trên máy dệt khí nén.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 12. BUY | No badge -->
+    <record id="product_b2b_cl_buy_steel_rebar" model="product.template">
+        <field name="name">Cần mua thép cuộn cán nóng &amp; phụ kiện giàn giáo chuẩn JIS</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">buy</field>
+        <field name="company_partner_id" ref="partner_b2b_cuu_long_build"/>
+        <field name="post_source">system</field>
+        <field name="view_count">275</field>
+        <field name="supply_capacity">80 tấn/lô thử nghiệm – giao kho Long An</field>
+        <field name="origin_country_id" ref="base.jp"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_vat_lieu_xay_dung')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_small_order'), ref('product_tag_b2b_urgent_order')])]"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_ton"/>
+        <field name="list_price">15900000</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p><strong>Tổng công ty Cửu Long</strong> tìm nguồn cung ứng thép cuộn cán nóng SS400 và phụ kiện khóa giàn giáo đồng bộ đạt tiêu chuẩn công nghiệp Nhật Bản JIS G3101 để phục vụ thi công dự án mở rộng nhà xưởng tại Long An.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – đóng gói – điều kiện giao hàng</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Hạng mục</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Yêu cầu kỹ thuật</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Mác thép &amp; quy cách</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Thép cuộn D6 / D8 &amp; thép tấm cuộn SS400 dày 3,0–6,0 mm chuẩn JIS</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Đóng gói</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Cuộn đai thép chắc chắn có tem mác nhà máy, không gỉ sét rỗ bề mặt</td>
+                        </tr>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Giao hàng &amp; tiến độ</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Giao tại tổng kho Long Hậu trong 14 ngày; thanh toán chuyển khoản theo cân thực tế</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Lô đặt hàng đầu tiên <strong>80 tấn</strong>, mở rộng hợp đồng dài hạn nếu đạt tiến độ. Yêu cầu cung cấp Mill Test Certificate (MTC) gốc của nhà sản xuất và chứng chỉ kiểm định cơ lý.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp" alt="Tuyến tàu hàng vật liệu thép nhập khẩu từ Nhật Bản" style="max-width: 360px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Hàng hóa nhập khẩu từ Nhật Bản hoặc phân phối chính hãng tại kho cảng TP.HCM có đầy đủ CO/CQ.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- =================================================================== -->
+    <!-- TRANSPORT SERVICES (4 Transport records, 1 per company)             -->
+    <!-- =================================================================== -->
+
+    <!-- 13. TRANSPORT | B/L | Saigon Trade -->
+    <record id="product_b2b_sg_transport_fcl" model="product.template">
+        <field name="name">Dịch vụ vận chuyển container FCL tuyến Cát Lái – Singapore</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">transport</field>
+        <field name="company_partner_id" ref="partner_b2b_saigon_trade"/>
+        <field name="post_source">system</field>
+        <field name="badge_label">B/L</field>
+        <field name="view_count">315</field>
+        <field name="supply_capacity">30 container/tuần (20ft/40ft HC)</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_logistics')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order')])]"/>
+        <field name="type">service</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">0</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Dịch vụ vận tải đường biển nguyên container (FCL) tuyến thẳng từ Cảng Cát Lái (TP.HCM) đi Cảng Singapore do <strong>Công ty TNHH Sài Gòn Trade</strong> điều phối, hỗ trợ trọn gói thủ tục hải quan xuất khẩu và phát hành vận đơn (B/L).</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – tuyến vận chuyển</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Hạng mục</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số dịch vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Loại container</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">20ft DC, 40ft DC, 40ft HC</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Thời gian hành trình</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">2 – 3 ngày (lịch tàu 3 chuyến/tuần)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Cam kết giữ chỗ ổn định <strong>30 container/tuần</strong> kể cả mùa cao điểm, hỗ trợ bảo hiểm hàng hóa quốc tế và theo dõi hành trình 24/7.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/hero-container-ship.webp" alt="Tàu container vận chuyển tuyến Cát Lái Singapore" style="max-width: 360px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Hoạt động xếp dỡ container FCL tại cảng Cát Lái, TP. Hồ Chí Minh.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 14. TRANSPORT | Gấp | Mekong Agri -->
+    <record id="product_b2b_mk_transport_reefer" model="product.template">
+        <field name="name">Dịch vụ vận tải container lạnh nông sản ĐBSCL – TP.HCM</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">transport</field>
+        <field name="company_partner_id" ref="partner_b2b_mekong_agri"/>
+        <field name="post_source">system</field>
+        <field name="badge_label">Gấp</field>
+        <field name="view_count">240</field>
+        <field name="supply_capacity">15 xe đầu kéo lạnh/ngày</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_nong_san'), ref('public_categ_b2b_logistics')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_urgent_order')])]"/>
+        <field name="type">service</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">0</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-left.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Đội xe đầu kéo container lạnh chuyên chở nông sản, trái cây tươi từ các tỉnh Đồng bằng sông Cửu Long lên cảng Cát Lái và sân bay Tân Sơn Nhất với hệ thống giám sát nhiệt độ liên tục.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – dải nhiệt độ</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Hạng mục</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số dịch vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Dải nhiệt độ</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">-18°C đến +15°C (có bộ ghi dữ liệu nhiệt độ)</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Tải trọng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Container lạnh 20ft / 40ft RF</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Đáp ứng <strong>15 chuyến/ngày</strong>, điều xe nhanh trong 4 giờ sau khi xác nhận booking.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-left.webp" alt="Vận tải lạnh nông sản xuất khẩu" style="max-width: 360px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Quy trình vận chuyển lạnh đảm bảo độ tươi nông sản xuất khẩu.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 15. TRANSPORT | Mới | Dong Nam Pack -->
+    <record id="product_b2b_dn_transport_air" model="product.template">
+        <field name="name">Dịch vụ chuyển phát hàng mẫu Air Cargo đi EU / Mỹ</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">transport</field>
+        <field name="company_partner_id" ref="partner_b2b_dong_nam_pack"/>
+        <field name="post_source">system</field>
+        <field name="badge_label">Mới</field>
+        <field name="view_count">182</field>
+        <field name="supply_capacity">5 tấn hàng không/tuần</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_logistics')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_small_order')])]"/>
+        <field name="type">service</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">0</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-right.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Dịch vụ gom hàng lẻ và vận chuyển đường hàng không (Air Cargo) chuyên tuyến đi Châu Âu và Hoa Kỳ, phù hợp cho hàng mẫu, phụ kiện dệt may và lô hàng gấp.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – thời gian bay</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Hạng mục</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số dịch vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Khối lượng tối thiểu</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Từ 45 kg/lô trở lên</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Thời gian giao hàng</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">3 – 5 ngày làm việc (Airport-to-Airport / Door-to-Door)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Tải bay ổn định <strong>5 tấn/tuần</strong> qua các hãng hàng không quốc tế đối tác tại Sân bay Tân Sơn Nhất.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-right.webp" alt="Dịch vụ vận chuyển hàng không Air Cargo" style="max-width: 360px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Đóng gói tiêu chuẩn hàng không quốc tế tại kho Tân Bình.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- 16. TRANSPORT | Cuu Long Build -->
+    <record id="product_b2b_cl_transport_bulk" model="product.template">
+        <field name="name">Dịch vụ sà lan &amp; xe ben vận chuyển vật liệu xây dựng</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="trade_type">transport</field>
+        <field name="company_partner_id" ref="partner_b2b_cuu_long_build"/>
+        <field name="post_source">system</field>
+        <field name="view_count">195</field>
+        <field name="supply_capacity">1.500 tấn/ngày</field>
+        <field name="origin_country_id" ref="base.vn"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_categ_b2b_vat_lieu_xay_dung'), ref('public_categ_b2b_logistics')])]"/>
+        <field name="product_tag_ids" eval="[(6, 0, [ref('product_tag_b2b_large_order')])]"/>
+        <field name="type">service</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">0</field>
+        <field name="image_1920" type="base64" file="b2b_trade_portal/static/src/img/imagery/about-port-ship.webp"/>
+        <field name="custom_detail_html" type="html">
+            <div class="b2b-product-detail" style="font-family: sans-serif; color: #222222; line-height: 1.6;">
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px;">1. Mô tả tổng quan</h3>
+                <p>Dịch vụ vận chuyển hàng rời, xi măng, thép cuộn, cát đá xây dựng bằng sà lan tải trọng lớn kết hợp đội xe ben giao tận công trình khu vực Đông Nam Bộ và ĐBSCL.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">2. Thông số quy cách – phương tiện</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #ebebeb;">
+                    <thead>
+                        <tr style="background: #1f425d; color: #ffffff;">
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Hạng mục</th>
+                            <th style="padding: 10px 12px; text-align: left; border: 1px solid #ebebeb;">Thông số dịch vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #ffffff;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Sà lan đường thủy</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">Tải trọng 500 – 1.500 tấn</td>
+                        </tr>
+                        <tr style="background: #f7f7f7;">
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;"><strong>Xe tải / Xe ben</strong></td>
+                            <td style="padding: 9px 12px; border: 1px solid #ebebeb;">15 – 30 tấn có phủ bạt chống bụi</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">3. Năng lực cung ứng &amp; Chứng chỉ</h3>
+                <p>Năng lực vận chuyển đạt <strong>1.500 tấn/ngày</strong>, đầy đủ giấy phép vận tải đường thủy nội địa và bảo hiểm hàng hóa công trình.</p>
+
+                <h3 style="color: #b81e20; border-bottom: 2px solid #ebebeb; padding-bottom: 6px; margin-top: 20px;">4. Ghi chú hình ảnh lô hàng</h3>
+                <div style="background: #f7f7f7; padding: 14px; border-radius: 5px; border: 1px solid #ebebeb;">
+                    <img src="/b2b_trade_portal/static/src/img/imagery/about-port-ship.webp" alt="Vận chuyển vật liệu xây dựng bằng đường thủy" style="max-width: 360px; border-radius: 5px; border: 4px solid #ffffff; display: block; margin-bottom: 8px;"/>
+                    <p style="margin: 0; font-size: 14px; color: #666666;">Bốc xếp hàng rời và vật liệu xây dựng tại cảng sông Long An.</p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+</odoo>

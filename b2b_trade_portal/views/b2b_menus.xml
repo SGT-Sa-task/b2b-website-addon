@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_b2b_companies" model="ir.actions.act_window">
+        <field name="name">Doanh nghiệp B2B</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('is_b2b_company', '=', True)]</field>
+        <field name="context">{
+            'default_is_b2b_company': True,
+            'default_is_company': True,
+            'default_company_type': 'company',
+            'list_view_ref': 'b2b_trade_portal.b2b_partner_list_view',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo hồ sơ doanh nghiệp B2B mới
+            </p>
+            <p>
+                Quản lý danh sách công ty và nhà cung cấp tham gia sàn giao dịch B2B.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_b2b_products_all" model="ir.actions.act_window">
+        <field name="name">Tất cả tin B2B</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('trade_type', 'in', ('sell', 'buy', 'transport'))]</field>
+        <field name="context">{
+            'default_trade_type': 'sell',
+            'list_view_ref': 'b2b_trade_portal.b2b_product_template_list_view',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo tin giao dịch B2B mới
+            </p>
+            <p>
+                Quản lý toàn bộ tin Cần bán, Cần mua và Vận tải trên sàn thương mại B2B.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_b2b_products_sell" model="ir.actions.act_window">
+        <field name="name">Tin Cần bán</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('trade_type', '=', 'sell')]</field>
+        <field name="context">{
+            'default_trade_type': 'sell',
+            'default_is_storable': True,
+            'list_view_ref': 'b2b_trade_portal.b2b_product_template_list_view',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo tin Cần bán mới
+            </p>
+            <p>
+                Đăng tin chào bán sản phẩm và cập nhật năng lực cung ứng cho doanh nghiệp.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_b2b_products_buy" model="ir.actions.act_window">
+        <field name="name">Tin Cần mua</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('trade_type', '=', 'buy')]</field>
+        <field name="context">{
+            'default_trade_type': 'buy',
+            'list_view_ref': 'b2b_trade_portal.b2b_product_template_list_view',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo tin Cần mua mới
+            </p>
+            <p>
+                Đăng nhu cầu tìm mua hàng hóa và số lượng yêu cầu từ đối tác B2B.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_b2b_products_transport" model="ir.actions.act_window">
+        <field name="name">Tin Vận tải</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('trade_type', '=', 'transport')]</field>
+        <field name="context">{
+            'default_trade_type': 'transport',
+            'list_view_ref': 'b2b_trade_portal.b2b_product_template_list_view',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo tin Vận tải mới
+            </p>
+            <p>
+                Đăng dịch vụ vận tải, logistics và cước tàu container cho đối tác B2B.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_b2b_trade_root"
+              name="Sàn B2B"
+              web_icon="b2b_trade_portal,static/description/icon.png"
+              groups="group_b2b_trade_user"
+              sequence="55"/>
+
+    <menuitem id="menu_b2b_companies"
+              name="Doanh nghiệp B2B"
+              parent="menu_b2b_trade_root"
+              action="action_b2b_companies"
+              sequence="10"/>
+
+    <menuitem id="menu_b2b_posts"
+              name="Tin giao dịch B2B"
+              parent="menu_b2b_trade_root"
+              sequence="20"/>
+
+    <menuitem id="menu_b2b_posts_all"
+              name="Tất cả tin B2B"
+              parent="menu_b2b_posts"
+              action="action_b2b_products_all"
+              sequence="10"/>
+
+    <menuitem id="menu_b2b_posts_sell"
+              name="Tin Cần bán"
+              parent="menu_b2b_posts"
+              action="action_b2b_products_sell"
+              sequence="20"/>
+
+    <menuitem id="menu_b2b_posts_buy"
+              name="Tin Cần mua"
+              parent="menu_b2b_posts"
+              action="action_b2b_products_buy"
+              sequence="30"/>
+
+    <menuitem id="menu_b2b_posts_transport"
+              name="Tin Vận tải"
+              parent="menu_b2b_posts"
+              action="action_b2b_products_transport"
+              sequence="40"/>
+
+    <menuitem id="menu_b2b_config"
+              name="Cấu hình B2B"
+              parent="menu_b2b_trade_root"
+              groups="group_b2b_trade_manager"
+              sequence="90"/>
+
+    <menuitem id="menu_b2b_public_categories"
+              name="Danh mục B2B"
+              parent="menu_b2b_config"
+              action="website_sale.product_public_category_action"
+              sequence="10"/>
+
+    <menuitem id="menu_b2b_product_tags"
+              name="Thẻ lọc nhanh"
+              parent="menu_b2b_config"
+              action="product.product_tag_action"
+              sequence="20"/>
+</odoo>

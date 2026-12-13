@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_b2b" model="ir.ui.view">
+        <field name="name">product.template.form.b2b</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Sàn B2B" name="b2b_trade">
+                    <group>
+                        <group string="Thông tin giao dịch B2B" name="b2b_trade_info">
+                            <field name="trade_type"/>
+                            <field name="company_partner_id"/>
+                            <field name="post_source"/>
+                            <field name="badge_label"/>
+                            <field name="supply_capacity"/>
+                            <field name="origin_country_id"/>
+                            <field name="view_count"/>
+                        </group>
+                        <group string="Phân loại Website &amp; Tồn kho" name="b2b_classification_stock">
+                            <field name="is_published" widget="boolean_toggle"/>
+                            <field name="public_categ_ids" widget="many2many_tags"/>
+                            <field name="product_tag_ids" widget="many2many_tags"/>
+                            <field name="is_storable" invisible="type != 'consu'"/>
+                            <field name="b2b_qty_available" readonly="1"/>
+                            <field name="b2b_free_qty" readonly="1"/>
+                            <field name="qty_available"
+                                   readonly="1"
+                                   groups="stock.group_stock_user"
+                                   invisible="1"/>
+                            <field name="uom_id" groups="uom.group_uom"/>
+                        </group>
+                    </group>
+                    <group string="Chi tiết bài đăng B2B (Website)" name="b2b_custom_detail">
+                        <field name="custom_detail_html" nolabel="1" colspan="2"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_list_view_b2b_inherit" model="ir.ui.view">
+        <field name="name">product.template.list.b2b.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="trade_type" optional="show"/>
+                <field name="company_partner_id" optional="show"/>
+                <field name="badge_label" optional="show"/>
+                <field name="supply_capacity" optional="hide"/>
+                <field name="post_source" optional="hide"/>
+                <field name="origin_country_id" optional="hide"/>
+                <field name="view_count" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="b2b_product_template_list_view" model="ir.ui.view">
+        <field name="name">product.template.b2b.list</field>
+        <field name="model">product.template</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list string="Tin giao dịch B2B" sample="1">
+                <field name="is_favorite" widget="boolean_favorite" nolabel="1"/>
+                <field name="name"/>
+                <field name="trade_type"
+                       widget="badge"
+                       decoration-success="trade_type == 'sell'"
+                       decoration-info="trade_type == 'buy'"
+                       decoration-warning="trade_type == 'transport'"/>
+                <field name="company_partner_id"/>
+                <field name="public_categ_ids" widget="many2many_tags"/>
+                <field name="product_tag_ids" widget="many2many_tags"/>
+                <field name="badge_label"/>
+                <field name="supply_capacity"/>
+                <field name="origin_country_id"/>
+                <field name="b2b_qty_available" readonly="1"/>
+                <field name="b2b_free_qty" readonly="1"/>
+                <field name="qty_available"
+                       readonly="1"
+                       groups="stock.group_stock_user"
+                       optional="hide"/>
+                <field name="uom_id" groups="uom.group_uom"/>
+                <field name="post_source"/>
+                <field name="view_count"/>
+                <field name="is_published" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_template_search_view_b2b" model="ir.ui.view">
+        <field name="name">product.template.search.b2b</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <field name="product_tag_ids" position="after">
+                <field name="company_partner_id"/>
+                <field name="public_categ_ids"/>
+                <field name="origin_country_id"/>
+            </field>
+            <filter name="filter_to_sell" position="after">
+                <separator/>
+                <filter string="Tin sàn B2B"
+                        name="b2b_all"
+                        domain="[('trade_type', 'in', ('sell', 'buy', 'transport'))]"/>
+                <filter string="Cần bán"
+                        name="b2b_sell"
+                        domain="[('trade_type', '=', 'sell')]"/>
+                <filter string="Cần mua"
+                        name="b2b_buy"
+                        domain="[('trade_type', '=', 'buy')]"/>
+                <filter string="Vận tải"
+                        name="b2b_transport"
+                        domain="[('trade_type', '=', 'transport')]"/>
+                <filter string="Có nhãn nổi bật"
+                        name="b2b_has_badge"
+                        domain="[('badge_label', '!=', False)]"/>
+            </filter>
+            <filter name="group_by_categ_id" position="after">
+                <filter string="Loại tin B2B"
+                        name="group_by_trade_type"
+                        context="{'group_by': 'trade_type'}"/>
+                <filter string="Công ty đăng tin"
+                        name="group_by_company_partner_id"
+                        context="{'group_by': 'company_partner_id'}"/>
+                <filter string="Nguồn tin"
+                        name="group_by_post_source"
+                        context="{'group_by': 'post_source'}"/>
+                <filter string="Xuất xứ / Quốc gia"
+                        name="group_by_origin_country_id"
+                        context="{'group_by': 'origin_country_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>
