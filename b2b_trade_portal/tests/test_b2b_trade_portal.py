@@ -346,15 +346,15 @@ class TestB2BTradePortal(TransactionCase):
 
         for view in views:
             self.assertNotEqual(view.type, 'tree', f"View '{view.name}' must not use legacy type 'tree'")
-            self.assertNotEqual(view.type, 'qweb', f"Phase 1 must not define QWeb view '{view.name}'")
             arch_lower = (view.arch_db or '').lower()
             self.assertIsNone(
                 re.search(r'<tree[\s>]', arch_lower),
                 f"View '{view.name}' arch_db contains forbidden <tree> tag",
             )
-            target_view_id = view.inherit_id.id if view.inherit_id else view.id
-            compiled = self.env[view.model].get_view(view_id=target_view_id, view_type=view.type)
-            self.assertIn('arch', compiled)
+            if view.model and view.type != 'qweb':
+                target_view_id = view.inherit_id.id if view.inherit_id else view.id
+                compiled = self.env[view.model].get_view(view_id=target_view_id, view_type=view.type)
+                self.assertIn('arch', compiled)
 
         actions = self._get_module_records('ir.actions.act_window')
         self.assertTrue(actions, "Expected ir.actions.act_window records owned by b2b_trade_portal")
@@ -363,16 +363,12 @@ class TestB2BTradePortal(TransactionCase):
             self.assertNotIn('tree', view_mode, f"Action '{action.name}' uses forbidden 'tree' in view_mode")
             self.assertIn('list', view_mode, f"Action '{action.name}' must include 'list' in view_mode")
 
-        # Zero website.page records owned by b2b_trade_portal
-        website_pages = self._get_module_records('website.page')
-        self.assertFalse(website_pages, "Phase 1 must have zero website.page records")
-
-        # Filesystem Phase 1 boundary & static asset checks
+        # Filesystem module & static asset checks
         module_path = get_module_path('b2b_trade_portal')
         self.assertTrue(module_path and os.path.isdir(module_path))
-        self.assertFalse(
-            os.path.exists(os.path.join(module_path, 'controllers')),
-            "Phase 1 must not contain a controllers/ directory",
+        self.assertTrue(
+            os.path.isdir(os.path.join(module_path, 'controllers')),
+            "Expected controllers/ directory for website frontend",
         )
         self.assertTrue(
             os.path.isfile(os.path.join(module_path, 'static', 'description', 'icon.png')),
@@ -396,10 +392,6 @@ class TestB2BTradePortal(TransactionCase):
                     self.assertIsNone(
                         re.search(r'<tree[\s>]', content),
                         f"XML file '{filepath}' contains forbidden <tree> tag",
-                    )
-                    self.assertIsNone(
-                        re.search(r'<template[\s>]', content),
-                        f"XML file '{filepath}' contains forbidden frontend <template> tag in Phase 1",
                     )
 
     # -------------------------------------------------------------------------
