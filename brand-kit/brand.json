@@ -1,0 +1,163 @@
+{
+  "name": "SAIGON TRADE",
+  "tagline": "Giải pháp thâm nhập và mở rộng thị trường tại Việt Nam",
+  "description": "CÔNG TY TNHH SÀI GÒN TRADE đồng hành cùng các tổ chức trong và ngoài lãnh thổ để thâm nhập và mở rộng hoạt động kinh doanh tại thị trường Việt Nam thông qua phát triển hệ thống phân phối, kết nối đại lý/nhà phân phối, và hỗ trợ logistics.",
+  "sourceUrl": "https://saigontrade.vn/",
+  "logo": {
+    "primary": "logos/header-logo.webp",
+    "alternates": [
+      "logos/footer-logo.webp",
+      "logos/icon-192.webp",
+      "logos/apple-touch-icon.webp"
+    ],
+    "notes": "No inline SVG logos on site; header-logo.webp (200x61) is the primary horizontal lockup displayed on the #b81e20 header bar, while footer-logo.webp (401x400) is the square emblem used in the footer and app icons."
+  },
+  "colors": [
+    {
+      "role": "background",
+      "hex": "#ffffff",
+      "oklch": "oklch(100% 0 0)",
+      "name": "Pure White",
+      "usage": "Primary page, card, and hero-adjacent section background"
+    },
+    {
+      "role": "surface",
+      "hex": "#f7f7f7",
+      "oklch": "oklch(97.6% 0 0)",
+      "name": "Soft Alabaster",
+      "usage": "Alternating section backgrounds (#f7f7f7), form inputs (#f8f8f8), and footer/contact panels (#f3f3f3 / #efefef)"
+    },
+    {
+      "role": "foreground",
+      "hex": "#222222",
+      "oklch": "oklch(25.2% 0 0)",
+      "name": "Charcoal Ink",
+      "usage": "Primary body copy (--fs-color-base)"
+    },
+    {
+      "role": "muted",
+      "hex": "#666666",
+      "oklch": "oklch(51% 0 0)",
+      "name": "Slate Grey",
+      "usage": "Secondary card descriptions and supporting copy"
+    },
+    {
+      "role": "border",
+      "hex": "#ebebeb",
+      "oklch": "oklch(94% 0 0)",
+      "name": "Light Hairline",
+      "usage": "Dividers, borders, and floating image frames"
+    },
+    {
+      "role": "accent",
+      "hex": "#b81e20",
+      "oklch": "oklch(48.3% 0.175 24.4)",
+      "name": "Saigon Crimson",
+      "usage": "Primary brand color (--primary-color): header bar, section headings, primary CTA buttons; dark variant #840305 for header CTA"
+    },
+    {
+      "role": "accent-secondary",
+      "hex": "#1f425d",
+      "oklch": "oklch(37.2% 0.068 242.5)",
+      "name": "Maritime Navy",
+      "usage": "Links (--fs-experimental-link-color) and hero banner scrim overlay (rgba(31, 66, 93, 0.6))"
+    }
+  ],
+  "typography": {
+    "display": {
+      "family": "sans-serif",
+      "fallbacks": ["system-ui", "Arial", "sans-serif"],
+      "weights": [400, 500, 700],
+      "notes": "Measured via getComputedStyle: font-family resolves to 'sans-serif' across all elements (no custom Google Font or @font-face text font loaded; only icon fonts fl-icons/Flaticon). Hero H3 is 64px weight 400 (line-height 76.8px); section H2s are 40px uppercase (default h2 25.6px weight 700)."
+    },
+    "body": {
+      "family": "sans-serif",
+      "fallbacks": ["system-ui", "Arial", "sans-serif"],
+      "weights": [400, 500, 700],
+      "notes": "Measured via getComputedStyle(body): font-size 16px, line-height 25.6px (1.6), font-weight 400; buttons 13.192px weight 700; footer nav links 17px weight 500."
+    }
+  },
+  "voice": {
+    "adjectives": ["professional", "authoritative", "practical", "locally-grounded", "partnership-focused"],
+    "tone": "Confident, B2B-oriented Vietnamese business prose emphasizing tangible market-entry results, cost efficiency, and deep local distribution expertise.",
+    "messagingPillars": [
+      "Thâm nhập & mở rộng thị trường Việt Nam (Market entry & expansion)",
+      "Phát triển hệ thống phân phối & kết nối đại lý (Distribution network & dealer connection)",
+      "Hiệu quả chi phí & dữ liệu lớn (Cost efficiency up to 75% & Big Data targeting)",
+      "Hỗ trợ logistics và am hiểu thị trường địa phương (Logistics & deep local insight)"
+    ],
+    "vocabulary": {
+      "use": [
+        "đồng hành",
+        "thâm nhập thị trường",
+        "hệ thống phân phối",
+        "nhà phân phối",
+        "đại lý",
+        "giải pháp",
+        "hiệu quả",
+        "tiên phong",
+        "chuyên nghiệp",
+        "NHẬN TƯ VẤN"
+      ],
+      "avoid": [
+        "overly casual slang",
+        "unsubstantiated hype",
+        "consumer-retail jargon"
+      ]
+    }
+  },
+  "imagery": {
+    "style": "Commercial maritime logistics, container shipping, port operations, and corporate B2B photography paired with clean red outline icons.",
+    "subjects": [
+      "Container ships and ocean freight",
+      "Seaport cranes and cargo terminals",
+      "Distribution and logistics operations",
+      "Corporate news & market updates"
+    ],
+    "treatment": "Full-bleed hero photography with a 60% Maritime Navy (#1f425d) overlay; content photos framed with crisp white (#ffffff) or light grey (#ebebeb) borders and soft elevation shadows.",
+    "avoid": [
+      "Cartoonish clip-art",
+      "Unrelated consumer lifestyle stock photos",
+      "Neon or purple-gradient overlays"
+    ],
+    "samples": [
+      {
+        "file": "imagery/hero-container-ship.webp",
+        "kind": "hero",
+        "caption": "Homepage full-width container ship hero background (1425x720)"
+      },
+      {
+        "file": "imagery/about-port-ship.webp",
+        "kind": "about",
+        "caption": "About section main port & cargo vessel photograph (400x500)"
+      },
+      {
+        "file": "imagery/about-left.webp",
+        "kind": "accent",
+        "caption": "About section floating accent photo left (189x189)"
+      },
+      {
+        "file": "imagery/about-right.webp",
+        "kind": "accent",
+        "caption": "About section floating accent photo right (211x211)"
+      },
+      {
+        "file": "imagery/news-featured.webp",
+        "kind": "editorial",
+        "caption": "Latest news featured article thumbnail (400x300)"
+      }
+    ]
+  },
+  "layout": {
+    "radius": "3px (buttons & inputs), 5px (feature cards)",
+    "borderWeight": "0px (buttons/cards), 6px-10px (floating photo frames)",
+    "spacing": "1290px max-width container; 30px 35px card padding; 20px 30px blog card text padding",
+    "postureRules": [
+      "Primary CTA buttons use subtle 3px border-radius in Saigon Crimson (#b81e20) or dark crimson (#840305)",
+      "Alternating full-width white (#ffffff) and soft alabaster (#f7f7f7) section bands",
+      "Generous 1290px max-width content container with multi-column card grids",
+      "Soft ambient elevation shadows on feature cards (0px 16px 32px rgba(51,51,51,0.06)) and news cards (0px 0px 50px #0000001a)",
+      "Section headers pair an 18px eyebrow H3 with a 40px uppercase H2"
+    ]
+  }
+}
