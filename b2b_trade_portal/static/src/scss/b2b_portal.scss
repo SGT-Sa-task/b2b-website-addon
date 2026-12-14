@@ -1097,3 +1097,263 @@ footer.b2b_site_footer {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* ============================================================
+   PARTNER PROFILE SHOWCASE (BANNER + 2 TABS + PRODUCT SUB-TABS)
+   ============================================================ */
+.b2b_partner_showcase {
+    background-color: $b2b-white;
+    border: 1px solid $b2b-border;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.b2b_partner_banner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+    background-color: $b2b-white;
+}
+
+.b2b_partner_logo_wrap {
+    flex: 0 0 132px;
+    width: 132px;
+    height: 88px;
+    border: 1px solid $b2b-border;
+    border-radius: 5px;
+    background-color: $b2b-input-bg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.b2b_partner_logo_img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.b2b_partner_logo_placeholder {
+    font-size: 32px;
+    color: $b2b-muted;
+}
+
+.b2b_partner_banner_info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.b2b_partner_banner_name {
+    font-size: 22px;
+    font-weight: 700;
+    color: $b2b-text;
+    margin: 0 0 8px;
+
+    a:hover {
+        color: $b2b-crimson !important;
+    }
+}
+
+.b2b_partner_banner_meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    font-size: 13px;
+    color: $b2b-text;
+}
+
+.b2b_partner_meta_item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.b2b_partner_nav {
+    background-color: $b2b-navy;
+    border: none;
+    padding: 0 16px;
+    gap: 4px;
+
+    .nav-link {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 12px 18px;
+        border: none;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+        background: transparent;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+            color: $b2b-white;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        &.active {
+            color: $b2b-white;
+            background-color: rgba(255, 255, 255, 0.12);
+            border-bottom-color: $b2b-crimson;
+        }
+    }
+}
+
+.b2b_partner_tab_content {
+    padding: 24px;
+}
+
+.b2b_capability_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    background-color: $b2b-surface;
+    border: 1px solid $b2b-border;
+    border-radius: 5px;
+    padding: 18px 20px;
+}
+
+.b2b_capability_item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.b2b_capability_label {
+    font-size: 12px;
+    font-weight: 600;
+    color: $b2b-muted;
+    text-transform: uppercase;
+}
+
+.b2b_capability_val {
+    font-size: 14px;
+    font-weight: 600;
+    color: $b2b-text;
+}
+
+.b2b_cert_badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.b2b_cert_badge {
+    display: inline-block;
+    background-color: $b2b-white;
+    border: 1px solid $b2b-border;
+    color: $b2b-navy;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+
+.b2b_subtab_heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: $b2b-text;
+    letter-spacing: 0.4px;
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1 1 0;
+        height: 1px;
+        background-color: $b2b-border;
+    }
+}
+
+.b2b_product_subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    border-bottom: 1px solid $b2b-border;
+    margin-bottom: 20px;
+
+    .nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        color: $b2b-muted;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-radius: 0;
+        white-space: nowrap;
+
+        &:hover {
+            color: $b2b-text;
+        }
+
+        &.active {
+            color: $b2b-crimson;
+            border-bottom-color: $b2b-crimson;
+        }
+    }
+}
+
+.b2b_subtab_current_dot {
+    font-size: 10px;
+    font-weight: 700;
+    background-color: rgba($b2b-navy, 0.1);
+    color: $b2b-navy;
+    padding: 1px 6px;
+    border-radius: 3px;
+}
+
+.b2b_subtab_img_wrap {
+    border: 1px solid $b2b-border;
+    border-radius: 5px;
+    background-color: $b2b-input-bg;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.b2b_subtab_img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.b2b_subtab_title {
+    font-size: 20px;
+    font-weight: 700;
+    color: $b2b-text;
+    margin: 0;
+}
+
+.b2b_subtab_desc {
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+@media (max-width: 767.98px) {
+    .b2b_partner_banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .b2b_capability_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .b2b_product_subtabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+}

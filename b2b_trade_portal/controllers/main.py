@@ -1,18 +1,64 @@
-from werkzeug.exceptions import Forbidden
-
-from odoo.http import request, route
-from odoo.tools.translate import _
+import re
 
 from odoo.addons.website.controllers.main import Website
 from odoo.addons.website_sale.controllers.cart import Cart
 from odoo.addons.website_sale.controllers.main import WebsiteSale
+from odoo.http import request, route
+from odoo.tools.translate import _
+from werkzeug.exceptions import Forbidden
 
 VALID_TRADE_TYPES = ("sell", "buy", "transport")
 MAX_SESSION_VIEWED_IDS = 100
 
 
+def _increment_b2b_view_count(product):
+    """Increment product view_count once per session for published products."""
+    if not product or not product.exists():
+        return
+    viewed_ids = list(request.session.get("b2b_viewed_product_ids") or [])
+    if product.id in viewed_ids:
+        return
+    product_sudo = product.sudo()
+    product_sudo.write({"view_count": (product_sudo.view_count or 0) + 1})
+    viewed_ids.append(product.id)
+    request.session["b2b_viewed_product_ids"] = viewed_ids[-MAX_SESSION_VIEWED_IDS:]
+
+
+def _build_partner_showcase_values(
+    partner, current_product=None, default_tab="intro"
+):  # noqa: E501
+    """Build safe public values for a B2B partner showcase block."""
+    if not partner or not partner.exists() or not partner.active:
+        return {
+            "b2b_partner": request.env["res.partner"],
+            "partner_products": request.env["product.template"],
+            "showcase_current_product_id": (
+                current_product.id if current_product else False
+            ),
+        }
+    domain = list(request.website.sale_product_domain()) + [
+        ("company_partner_id", "=", partner.id),
+    ]
+    partner_products = (
+        request.env["product.template"]
+        .sudo()
+        .search(
+            domain,
+            order="create_date desc, id desc",
+        )
+    )
+    return {
+        "b2b_partner": partner.sudo(),
+        "partner_products": partner_products,
+        "showcase_current_product_id": (
+            current_product.id if current_product else False
+        ),
+        "default_active_tab": default_tab,
+    }
+
+
 class B2BWebsiteSale(WebsiteSale):
-    """Extend WebsiteSale for B2B trade_type filtering, counters, and view tracking."""
+    """Extend WebsiteSale for B2B trade_type filtering, counters, and view tracking."""  # noqa
 
     def _get_valid_trade_type(self, value):
         if value in VALID_TRADE_TYPES:
@@ -30,7 +76,7 @@ class B2BWebsiteSale(WebsiteSale):
         return "grid" if value == "grid" else "list"
 
     def _get_b2b_countries(self):
-        """Return countries present on published B2B products for sidebar filter."""
+        """Return countries present on published B2B products for sidebar filter."""  # noqa: E501
         domain = list(request.website.sale_product_domain()) + [
             ("origin_country_id", "!=", False),
         ]
@@ -46,7 +92,7 @@ class B2BWebsiteSale(WebsiteSale):
         ]
 
     def _get_b2b_trade_counts(self):
-        """Return published product counts per trade_type using a single grouped query."""
+        """Return published product counts per trade_type using a single grouped query."""  # noqa: E501
         counts = {trade_type: 0 for trade_type in VALID_TRADE_TYPES}
         domain = list(request.website.sale_product_domain()) + [
             ("trade_type", "in", VALID_TRADE_TYPES),
@@ -129,20 +175,8 @@ class B2BWebsiteSale(WebsiteSale):
         )
         return extra
 
-    def _increment_b2b_view_count(self, product):
-        """Increment product view_count once per session for published products."""
-        if not product or not product.exists():
-            return
-        viewed_ids = list(request.session.get("b2b_viewed_product_ids") or [])
-        if product.id in viewed_ids:
-            return
-        product_sudo = product.sudo()
-        product_sudo.write({"view_count": (product_sudo.view_count or 0) + 1})
-        viewed_ids.append(product.id)
-        request.session["b2b_viewed_product_ids"] = viewed_ids[-MAX_SESSION_VIEWED_IDS:]
-
     def _prepare_product_values(self, product, category, **kwargs):
-        self._increment_b2b_view_count(product)
+        _increment_b2b_view_count(product)
         values = super()._prepare_product_values(product, category, **kwargs)
         domain = list(request.website.sale_product_domain()) + [
             ("id", "!=", product.id),
@@ -218,6 +252,81 @@ class B2BWebsite(Website):
                 "active_page": "home",
             },
         )
+
+    @route(
+        "/partner/<string:partner_slug>",
+        type="http",
+        auth="public",
+        website=True,
+        sitemap=False,
+    )
+    def partner_detail(self, partner_slug, **kw):
+        match = re.search(r"(?:^|-)(\d+)$", (partner_slug or "").strip())
+        if not match:
+            return request.not_found()
+        partner_sudo = request.env["res.partner"].sudo().browse(int(match.group(1)))
+        if (
+            not partner_sudo.exists()
+            or not partner_sudo.active
+            or not partner_sudo.is_b2b_company
+        ):
+            return request.not_found()
+        home_data = (
+            request.env["product.template"]
+            .sudo()
+            ._get_b2b_homepage_data(request.website)
+        )
+        values = {
+            "b2b_trade_counts": home_data["counts"],
+            "active_page": "shop",
+        }
+        values.update(_build_partner_showcase_values(partner_sudo, default_tab="intro"))
+        return request.render("b2b_trade_portal.b2b_partner_detail_page", values)
+
+    @route(
+        "/sell/<string:product_slug>",
+        type="http",
+        auth="public",
+        website=True,
+        sitemap=False,
+    )
+    def sell_detail(self, product_slug, **kw):
+        match = re.search(r"(?:^|-)(\d+)$", (product_slug or "").strip())
+        if not match:
+            return request.not_found()
+        product_sudo = (
+            request.env["product.template"].sudo().browse(int(match.group(1)))
+        )
+        if (
+            not product_sudo.exists()
+            or not product_sudo.website_published
+            or product_sudo.trade_type != "sell"
+        ):
+            return request.not_found()
+        partner_sudo = product_sudo.company_partner_id
+        if not partner_sudo or not partner_sudo.active:
+            return request.redirect(f"/shop/{product_sudo.id}")
+        _increment_b2b_view_count(product_sudo)
+        home_data = (
+            request.env["product.template"]
+            .sudo()
+            ._get_b2b_homepage_data(request.website)
+        )
+        values = {
+            "product": product_sudo,
+            "b2b_trade_counts": home_data["counts"],
+            "active_page": "shop",
+            "current_trade_type": "sell",
+            "is_sell_page": True,
+        }
+        values.update(
+            _build_partner_showcase_values(
+                partner_sudo,
+                current_product=product_sudo,
+                default_tab="products",
+            )
+        )
+        return request.render("b2b_trade_portal.b2b_sell_detail_page", values)
 
 
 class B2BCart(Cart):
