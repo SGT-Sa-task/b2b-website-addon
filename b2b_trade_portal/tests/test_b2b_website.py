@@ -20,6 +20,15 @@ class TestB2BWebsite(HttpCase):
             'is_b2b_company': True,
             'is_company': True,
             'company_type': 'company',
+            'country_id': cls.vn_country.id,
+            'email': 'secret-partner@example.com',
+            'phone': '+84999888777',
+            'b2b_founded_year': 2016,
+            'b2b_main_products': 'Gạo & Nông sản',
+            'b2b_company_size': '51_200',
+            'b2b_export_markets': 'EU, Nhật Bản',
+            'b2b_certificates': 'ISO 22000, HACCP',
+            'b2b_intro_html': '<p>Nhà máy chế biến đạt chuẩn xuất khẩu.</p>',
         })
         cls.sell_product = cls.ProductTemplate.create({
             'name': 'HTTP Test Sell Rice',
@@ -172,3 +181,58 @@ class TestB2BWebsite(HttpCase):
         payload = res_add.json()
         self.assertIn('error', payload)
         self.assertEqual(payload['error']['data']['name'], 'werkzeug.exceptions.Forbidden')
+
+    def test_06_partner_showcase_on_sell_and_partner_page(self):
+        """Verify dedicated /sell/<product> 2-tab showcase without /shop detail block."""
+        shop_sell = self.url_open('/shop?trade_type=sell')
+        self.assertEqual(shop_sell.status_code, 200)
+        self.assertIn(f'/sell/', shop_sell.text)
+
+        initial_views = self.sell_product.view_count
+        res_sell = self.url_open(f'/sell/{self.sell_product.id}')
+        self.assertEqual(res_sell.status_code, 200)
+        sell_html = res_sell.text
+        self.assertIn('b2b_partner_showcase', sell_html)
+        self.assertNotIn('b2b_detail_sticky_card', sell_html)
+        self.assertNotIn('id="product_detail_main"', sell_html)
+        self.assertIn('Giới thiệu công ty đối tác', sell_html)
+        self.assertIn('Sản phẩm của công ty', sell_html)
+        self.assertIn('Gạo &amp; Nông sản', sell_html)
+        self.assertIn('EU, Nhật Bản', sell_html)
+        self.assertIn('ISO 22000', sell_html)
+        self.assertIn('HACCP', sell_html)
+        self.assertIn('Nhà máy chế biến đạt chuẩn xuất khẩu.', sell_html)
+        self.assertIn('b2b_product_subtabs', sell_html)
+        self.assertIn(self.sell_product.name, sell_html)
+        self.assertIn(self.buy_product.name, sell_html)
+        self.assertNotIn('secret-partner@example.com', sell_html)
+        self.assertNotIn('+84999888777', sell_html)
+
+        self.sell_product.invalidate_recordset(['view_count'])
+        self.assertEqual(self.sell_product.view_count, initial_views + 1)
+        res_sell_again = self.url_open(f'/sell/{self.sell_product.id}')
+        self.assertEqual(res_sell_again.status_code, 200)
+        self.sell_product.invalidate_recordset(['view_count'])
+        self.assertEqual(self.sell_product.view_count, initial_views + 1)
+
+        res_partner = self.url_open(f'/partner/{self.company.id}')
+        self.assertEqual(res_partner.status_code, 200)
+        partner_html = res_partner.text
+        self.assertIn('b2b_partner_showcase', partner_html)
+        self.assertIn('HTTP Test B2B Co', partner_html)
+        self.assertIn('b2b_product_subtabs', partner_html)
+        self.assertIn(self.sell_product.name, partner_html)
+        self.assertNotIn('secret-partner@example.com', partner_html)
+        self.assertNotIn('+84999888777', partner_html)
+
+        orphan_sell = self.ProductTemplate.create({
+            'name': 'HTTP Test Orphan Sell',
+            'trade_type': 'sell',
+            'is_published': True,
+            'sale_ok': True,
+        })
+        res_orphan_redirect = self.url_open(f'/sell/{orphan_sell.id}', allow_redirects=False)
+        self.assertIn(res_orphan_redirect.status_code, (302, 303))
+        res_orphan = self.url_open(f'/shop/{orphan_sell.id}')
+        self.assertEqual(res_orphan.status_code, 200)
+        self.assertNotIn('b2b_partner_showcase', res_orphan.text)
