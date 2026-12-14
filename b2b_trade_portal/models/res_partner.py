@@ -22,6 +22,17 @@ class ResPartner(models.Model):
         translate=True,
         index=True,
     )
+    b2b_main_products = fields.Char(
+        string='Sản phẩm chính',
+        translate=True,
+    )
+    b2b_export_markets = fields.Char(
+        string='Thị trường xuất khẩu chính',
+        translate=True,
+    )
+    b2b_certificates = fields.Char(
+        string='Chứng chỉ chất lượng',
+    )
     b2b_founded_year = fields.Integer(
         string='Năm thành lập',
         tracking=True,

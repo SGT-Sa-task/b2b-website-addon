@@ -22,9 +22,12 @@
                     <group>
                         <group string="Thông tin doanh nghiệp B2B" name="b2b_company_info">
                             <field name="b2b_industry"/>
+                            <field name="b2b_main_products"/>
                             <field name="industry_id" options="{'no_create': True}"/>
                             <field name="b2b_founded_year"/>
                             <field name="b2b_company_size"/>
+                            <field name="b2b_export_markets"/>
+                            <field name="b2b_certificates"/>
                             <field name="is_published" widget="boolean_toggle"/>
                         </group>
                         <group string="Ảnh bìa doanh nghiệp" name="b2b_cover">
