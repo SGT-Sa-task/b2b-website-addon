@@ -1,0 +1,141 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* b2b_website
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 16:00+0000\n"
+"PO-Revision-Date: 2026-12-16 16:00+0000\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "Trang chủ"
+msgstr "Home"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "Sản phẩm"
+msgstr "Products"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "Ngành hàng"
+msgstr "Categories"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "Nổi bật"
+msgstr "Highlights"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "Khuyến mãi"
+msgstr "Promotions"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "NHẬN TƯ VẤN"
+msgstr "GET CONSULTATION"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_hero_search
+msgid "Giải pháp thâm nhập & mở rộng thị trường B2B"
+msgstr "Vietnam B2B Market Entry & Expansion Solutions"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_hero_search
+msgid "Tìm kiếm"
+msgstr "Search"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_hero_search
+msgid "Gợi ý tìm kiếm:"
+msgstr "Search Suggestions:"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_category_grid
+msgid "Phân loại ngành hàng"
+msgstr "Browse by Categories"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_product_showcase
+msgid "Sản phẩm B2B tiêu biểu"
+msgstr "Featured B2B Products"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_product_showcase
+msgid "Xem tất cả sản phẩm"
+msgstr "View all products"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_highlight_groups
+msgid "TOP TRENDING"
+msgstr "TOP TRENDING"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_highlight_groups
+msgid "GIÁ TỐT NHẤT"
+msgstr "BEST OFFER"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_highlight_groups
+msgid "SẢN PHẨM MỚI"
+msgstr "NEW PRODUCTS"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_promo_carousel
+msgid "Chương trình khuyến mãi B2B"
+msgstr "B2B Promotion Programs"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_category_grid
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_highlight_groups
+#: model_terms:ir.ui.view,arch_db:b2b_website.s_b2b_promo_carousel
+msgid "Xem tất cả"
+msgstr "See All"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "Sản phẩm cần bán"
+msgstr "Products for Sale"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "Sản phẩm cần mua"
+msgstr "Buy Requests (RFQ)"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "Doanh nghiệp"
+msgstr "Companies"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_shared_header
+msgid "Liên hệ"
+msgstr "Contact"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_sell_detail_page
+msgid "Bảng thông số"
+msgstr "Technical Specifications"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_sell_detail_page
+msgid "Nhận báo giá nhanh"
+msgstr "Quick Quote Request"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_buy_detail_page
+msgid "Gửi chào giá ngay"
+msgstr "Submit Quotation"
+
+#. module: b2b_website
+#: model_terms:ir.ui.view,arch_db:b2b_website.b2b_company_detail_page
+msgid "YÊU CẦU BÁO GIÁ"
+msgstr "REQUEST FOR QUOTATION"

@@ -1,0 +1,367 @@
+/* Saigon Trade B2B Website - Header & Footer Layout */
+
+.b2b_site_header {
+    background-color: var(--b2b-accent);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--b2b-font-sans);
+
+    > *:not(.b2b_header_bar) {
+        display: none !important;
+    }
+
+    .b2b_header_bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 70px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .b2b_brand_logo {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+
+        img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+    }
+
+    .b2b_header_nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: opacity 0.15s ease;
+
+            &:hover {
+                opacity: 0.82;
+            }
+        }
+    }
+
+    .b2b_header_actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+    }
+
+    .b2b_header_phone {
+        align-items: center;
+        gap: 4px;
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover {
+            color: #ffffff;
+            opacity: 0.85;
+            text-decoration: none;
+        }
+    }
+
+    .b2b_header_cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        padding: 0 16px;
+        background-color: var(--b2b-accent-dark);
+        color: #ffffff !important;
+        border-radius: var(--b2b-radius-btn);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        text-decoration: none;
+
+        &:hover {
+            background-color: #6b0204;
+            text-decoration: none;
+        }
+    }
+}
+
+.b2b_site_footer {
+    background-color: var(--b2b-footer-bg);
+    color: var(--b2b-fg);
+    border-top: 1px solid var(--b2b-border);
+    font-family: var(--b2b-font-sans);
+
+    > *:not(.b2b_footer_wrap) {
+        display: none !important;
+    }
+
+    .b2b_footer_wrap {
+        padding-top: 44px;
+        padding-bottom: 24px;
+    }
+
+    .b2b_footer_grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.2fr;
+        gap: 32px;
+    }
+
+    .b2b_footer_emblem {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        border-radius: var(--b2b-radius-card);
+        background-color: #ffffff;
+        padding: 4px;
+        border: 1px solid var(--b2b-border);
+    }
+
+    .b2b_footer_title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--b2b-accent);
+    }
+
+    .b2b_footer_heading {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--b2b-fg);
+        margin-bottom: 12px;
+        text-transform: uppercase;
+    }
+
+    .b2b_footer_links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            margin-bottom: 8px;
+            font-size: 14.5px;
+            color: var(--b2b-muted);
+        }
+
+        a {
+            color: var(--b2b-footer-link);
+            font-weight: 500;
+            text-decoration: none;
+
+            &:hover {
+                color: var(--b2b-accent);
+            }
+        }
+    }
+
+    .b2b_footer_bottom {
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid var(--b2b-border);
+        font-size: 13px;
+        color: var(--b2b-muted);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .b2b_site_header .b2b_header_nav {
+        display: none;
+    }
+
+    .b2b_site_footer .b2b_footer_grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+/* Shared B2B Portal Cards, Badges, Breadcrumbs & Modals */
+.b2b_page_shell {
+    background-color: var(--b2b-surface);
+    padding-top: 24px;
+    padding-bottom: 56px;
+    font-family: var(--b2b-font-sans);
+    color: var(--b2b-fg);
+}
+
+.b2b_breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--b2b-muted);
+    margin-bottom: 20px;
+
+    a {
+        color: var(--b2b-navy);
+        text-decoration: none;
+        font-weight: 500;
+
+        &:hover {
+            color: var(--b2b-accent);
+        }
+    }
+}
+
+.b2b_card_box {
+    background-color: var(--b2b-bg);
+    border: 1px solid var(--b2b-border);
+    border-radius: var(--b2b-radius-card);
+    box-shadow: var(--b2b-shadow-card);
+}
+
+.b2b_badge_sell {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background-color: rgba(184, 30, 32, 0.1);
+    color: var(--b2b-accent);
+}
+
+.b2b_badge_buy {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background-color: rgba(31, 66, 93, 0.12);
+    color: var(--b2b-navy);
+}
+
+.b2b_badge_verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #eaf5ee;
+    color: #146c43;
+}
+
+.b2b_badge_valid {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #eaf5ee;
+    color: #146c43;
+}
+
+.b2b_badge_expired {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.b2b_input {
+    background-color: var(--b2b-input-bg);
+    border: 1px solid var(--b2b-border);
+    border-radius: var(--b2b-radius-btn);
+    font-size: 14px;
+    color: var(--b2b-fg);
+
+    &:focus {
+        background-color: #ffffff;
+        border-color: var(--b2b-navy);
+        box-shadow: 0 0 0 2px rgba(31, 66, 93, 0.12);
+    }
+}
+
+.b2b_btn_navy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--b2b-navy);
+    border: 1px solid var(--b2b-navy);
+    color: #ffffff !important;
+    border-radius: var(--b2b-radius-btn);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 18px;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #163248;
+        border-color: #163248;
+        color: #ffffff !important;
+        text-decoration: none;
+    }
+}
+
+.b2b_btn_outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #ffffff;
+    border: 1px solid var(--b2b-border);
+    color: var(--b2b-fg);
+    border-radius: var(--b2b-radius-btn);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--b2b-navy);
+        color: var(--b2b-navy);
+        text-decoration: none;
+    }
+}
+
+.b2b_modal_content {
+    border: 0;
+    border-radius: var(--b2b-radius-card);
+    overflow: hidden;
+}
+
+.b2b_modal_header {
+    background-color: var(--b2b-accent);
+    color: #ffffff;
+    border-bottom: 0;
+}
+
+.b2b_consultant_card {
+    padding: 16px;
+
+    .b2b_consultant_avatars {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 10px 0;
+
+        img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+    }
+}

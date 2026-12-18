@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="b2b_buy_list_page" name="B2B Buy Requests List">
+        <t t-call="website.layout">
+            <div class="b2b_page_shell">
+                <div class="b2b_container">
+                    <nav class="b2b_breadcrumb" aria-label="Breadcrumb">
+                        <a href="/">Trang chủ</a>
+                        <i class="fa fa-angle-right" />
+                        <span>Sản phẩm cần mua</span>
+                    </nav>
+
+                    <div class="b2b_card_box p-4 mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div>
+                                <h1 class="h3 fw-bold mb-1">Nhu cầu mua hàng B2B (RFQ)</h1>
+                                <p class="text-muted small mb-0">
+                                    Có <strong><t t-out="total_count" /></strong> đơn hàng cần mua
+                                    từ doanh nghiệp Việt Nam
+                                </p>
+                            </div>
+                            <form action="/san-pham-can-mua" method="get"
+                                class="d-flex flex-wrap gap-2">
+                                <t t-if="selected_category">
+                                    <input type="hidden" name="category"
+                                        t-att-value="selected_category.id" />
+                                </t>
+                                <input type="search" name="search" t-att-value="search"
+                                    class="form-control b2b_input"
+                                    style="min-width: 240px;"
+                                    placeholder="Tìm thiết bị, mã RFQ, khu vực..." />
+                                <select name="state_filter" class="form-select b2b_input"
+                                    style="width: auto;">
+                                    <option value="open" t-att-selected="'selected' if state_filter == 'open' else None">Đang mở chào giá</option>
+                                    <option value="all" t-att-selected="'selected' if state_filter == 'all' else None">Tất cả</option>
+                                </select>
+                                <button type="submit" class="b2b_btn_primary">
+                                    <i class="fa fa-search" />Tìm
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="b2b_sell_list_layout">
+                        <aside class="b2b_card_box p-3">
+                            <div class="fw-bold mb-2">Ngành hàng thu mua</div>
+                            <ul class="b2b_filter_cat_list">
+                                <li>
+                                    <a t-attf-href="/san-pham-can-mua?search={{ search or '' }}&amp;state_filter={{ state_filter }}"
+                                        t-attf-class="{{ 'active' if not selected_category else '' }}">
+                                        Tất cả ngành hàng
+                                    </a>
+                                </li>
+                                <t t-foreach="categories" t-as="cat">
+                                    <li>
+                                        <a t-attf-href="/san-pham-can-mua?category={{ cat.id }}&amp;search={{ search or '' }}&amp;state_filter={{ state_filter }}"
+                                            t-attf-class="{{ 'active' if selected_category and selected_category.id == cat.id else '' }}">
+                                            <i t-attf-class="fa {{ cat.b2b_icon_class or 'fa-cube' }} me-2" />
+                                            <t t-out="cat.name" />
+                                        </a>
+                                    </li>
+                                </t>
+                            </ul>
+                        </aside>
+
+                        <div>
+                            <t t-if="buy_requests">
+                                <div class="d-grid gap-3">
+                                    <t t-foreach="buy_requests" t-as="req">
+                                        <t t-set="accepting" t-value="req._is_accepting_offers()" />
+                                        <a t-att-href="req.website_url or ('/san-pham-can-mua/%s' % req.id)"
+                                            class="b2b_buy_row_card b2b_card_box p-3">
+                                            <div class="b2b_buy_row_thumb">
+                                                <img t-att-src="('/web/image/b2b.buy.request/%s/image_main' % req.id) if req.image_main else '/b2b_website/static/src/img/imagery/about-port-ship.webp'"
+                                                    t-att-alt="req.name" loading="lazy" />
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                                    <span class="b2b_badge_buy">Cần mua</span>
+                                                    <span class="small text-muted fw-semibold">
+                                                        <t t-out="req.code" />
+                                                    </span>
+                                                    <span t-attf-class="{{ 'b2b_badge_valid' if accepting else 'b2b_badge_expired' }}">
+                                                        <t t-if="accepting">Đang tiếp nhận chào giá</t>
+                                                        <t t-else="">Đã đóng / Hết hạn</t>
+                                                    </span>
+                                                </div>
+                                                <h2 class="h6 fw-bold mb-2">
+                                                    <t t-out="req.name" />
+                                                </h2>
+                                                <div class="d-flex flex-wrap gap-4 small text-muted">
+                                                    <span>
+                                                        Số lượng:
+                                                        <strong class="text-dark">
+                                                            <t t-out="int(req.quantity_needed) if float(req.quantity_needed).is_integer() else req.quantity_needed" />
+                                                            <t t-out="req.unit_label" />
+                                                        </strong>
+                                                    </span>
+                                                    <t t-if="req.delivery_location">
+                                                        <span>
+                                                            <i class="fa fa-map-marker me-1" />
+                                                            <t t-out="req.delivery_location" />
+                                                        </span>
+                                                    </t>
+                                                    <t t-if="req.date_expiry">
+                                                        <span>
+                                                            Hạn: <t t-out="req.date_expiry.strftime('%d/%m/%Y')" />
+                                                        </span>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                            <div class="b2b_buy_row_cta">
+                                                <span class="b2b_btn_primary btn-sm">Xem &amp; Chào giá</span>
+                                            </div>
+                                        </a>
+                                    </t>
+                                </div>
+                                <div class="mt-4 d-flex justify-content-center">
+                                    <t t-call="website.pager" />
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="b2b_card_box p-5 text-center">
+                                    <p class="mb-2 fw-semibold">
+                                        Chưa có yêu cầu mua hàng nào phù hợp bộ lọc.
+                                    </p>
+                                    <a href="/san-pham-can-mua?state_filter=all"
+                                        class="b2b_btn_outline">
+                                        Xem tất cả tin cần mua
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

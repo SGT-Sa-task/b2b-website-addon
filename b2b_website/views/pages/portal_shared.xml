@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Reusable Consultant Support Card (Sidebar Screen 2 & Screen 3) -->
+    <template id="b2b_consultant_box" name="B2B Consultant Support Box">
+        <div class="b2b_card_box b2b_consultant_card mt-3">
+            <h3 class="h6 fw-bold mb-1">Đội ngũ tư vấn hỗ trợ ngay</h3>
+            <div class="b2b_consultant_avatars">
+                <t t-if="consultants">
+                    <t t-foreach="consultants" t-as="consultant">
+                        <img t-att-src="'/web/image/res.users/%s/avatar_128' % consultant.id"
+                            t-att-alt="consultant.name"
+                            t-att-title="consultant.name" />
+                    </t>
+                </t>
+                <t t-else="">
+                    <img src="/b2b_website/static/src/img/logos/icon-192.webp"
+                        alt="Chuyên viên Saigon Trade" />
+                </t>
+            </div>
+            <p class="small text-muted mb-3">
+                <t t-out="support_caption or 'Hỗ trợ xác minh nhà cung cấp &amp; thương lượng giá sỉ'" />
+            </p>
+            <button type="button"
+                class="b2b_btn_outline w-100"
+                data-bs-toggle="modal"
+                data-bs-target="#b2bConsultModal">
+                <i class="fa fa-comments-o" />Nhận tư vấn SGT
+            </button>
+        </div>
+    </template>
+
+</odoo>

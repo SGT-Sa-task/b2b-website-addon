@@ -1,0 +1,241 @@
+/* Sell List & Sell Detail Pages (Brand Kit) */
+
+.b2b_sell_list_layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.b2b_filter_cat_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        margin-bottom: 4px;
+    }
+
+    a {
+        display: block;
+        padding: 7px 10px;
+        border-radius: var(--b2b-radius-btn);
+        color: var(--b2b-fg);
+        font-size: 13.5px;
+        text-decoration: none;
+
+        &:hover,
+        &.active {
+            background-color: rgba(184, 30, 32, 0.08);
+            color: var(--b2b-accent);
+            font-weight: 600;
+        }
+    }
+}
+
+.b2b_chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--b2b-border);
+    background-color: #ffffff;
+    color: var(--b2b-fg);
+    font-size: 12.5px;
+    text-decoration: none;
+
+    &.active,
+    &:hover {
+        border-color: var(--b2b-accent);
+        background-color: var(--b2b-accent);
+        color: #ffffff;
+        text-decoration: none;
+    }
+}
+
+.b2b_sell_cards_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.b2b_sell_card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--b2b-fg);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--b2b-shadow-hover);
+        text-decoration: none;
+        color: var(--b2b-fg);
+    }
+}
+
+.b2b_sell_card_img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: #f4f5f7;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.b2b_sell_discount_tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--b2b-accent);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--b2b-radius-btn);
+}
+
+.b2b_sell_card_body {
+    padding: 16px;
+}
+
+.b2b_sell_card_title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.b2b_sell_card_price {
+    color: var(--b2b-accent);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* Detail 3-Column Layout */
+.b2b_detail_3col {
+    display: grid;
+    grid-template-columns: 360px 1fr 330px;
+    gap: 24px;
+    align-items: start;
+}
+
+.b2b_gallery_main_stage {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--b2b-radius-card);
+    background-color: #f4f5f7;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.b2b_gallery_thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.b2b_thumb_btn {
+    width: 64px;
+    height: 52px;
+    padding: 0;
+    border-radius: var(--b2b-radius-btn);
+    border: 2px solid var(--b2b-border);
+    overflow: hidden;
+    background: #ffffff;
+    cursor: pointer;
+
+    &.active {
+        border-color: var(--b2b-accent);
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.b2b_price_highlight_box {
+    background-color: var(--b2b-surface);
+    border: 1px solid var(--b2b-border);
+    border-radius: var(--b2b-radius-card);
+}
+
+.b2b_price_range_val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--b2b-accent);
+}
+
+.b2b_meta_kv_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.b2b_meta_kv_item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    background-color: #fafafa;
+    border: 1px solid var(--b2b-border);
+    border-radius: var(--b2b-radius-btn);
+}
+
+.b2b_spec_table thead th {
+    background-color: var(--b2b-surface);
+    font-size: 13.5px;
+    color: var(--b2b-navy);
+}
+
+.b2b_sidebar_company_logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border: 1px solid var(--b2b-border);
+    border-radius: var(--b2b-radius-card);
+    padding: 4px;
+    background-color: #ffffff;
+}
+
+@media (max-width: 1199.98px) {
+    .b2b_detail_3col {
+        grid-template-columns: 320px 1fr;
+    }
+
+    .b2b_sell_sidebar {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .b2b_sell_list_layout,
+    .b2b_detail_3col {
+        grid-template-columns: 1fr;
+    }
+
+    .b2b_sell_cards_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .b2b_meta_kv_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .b2b_sell_cards_grid {
+        grid-template-columns: 1fr;
+    }
+}

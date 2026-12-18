@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="rule_b2b_buy_request_public_read" model="ir.rule">
+        <field name="name">B2B Buy Request: Public Read Published Non-Draft</field>
+        <field name="model_id" ref="model_b2b_buy_request" />
+        <field name="domain_force">[('is_published', '=', True), ('state', '!=', 'draft')]</field>
+        <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="rule_b2b_company_content_public_read" model="ir.rule">
+        <field name="name">B2B Company Content: Public Read Active</field>
+        <field name="model_id" ref="model_b2b_company_content" />
+        <field name="domain_force">[('active', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="rule_b2b_promo_banner_public_read" model="ir.rule">
+        <field name="name">B2B Promo Banner: Public Read Active</field>
+        <field name="model_id" ref="model_b2b_promo_banner" />
+        <field name="domain_force">[('active', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_public')), (4, ref('base.group_portal'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+</odoo>

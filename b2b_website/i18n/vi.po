@@ -1,0 +1,99 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* b2b_website
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 16:00+0000\n"
+"PO-Revision-Date: 2026-12-16 16:00+0000\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: b2b_website
+#: model:ir.model.fields,field_description:b2b_website.field_b2b_promo_banner__name
+msgid "Title"
+msgstr "Tiêu đề"
+
+#. module: b2b_website
+#: model:ir.model.fields,field_description:b2b_website.field_b2b_promo_banner__subtitle
+msgid "Subtitle"
+msgstr "Mô tả phụ"
+
+#. module: b2b_website
+#: model:ir.model.fields,field_description:b2b_website.field_b2b_promo_banner__target_url
+msgid "Target URL"
+msgstr "Đường dẫn đích"
+
+#. module: b2b_website
+#: model:ir.model.fields,field_description:b2b_website.field_b2b_search_keyword__name
+msgid "Keyword"
+msgstr "Từ khóa"
+
+#. module: b2b_website
+#: model:ir.model.fields,field_description:b2b_website.field_product_template__b2b_highlight_group
+msgid "B2B Highlight Group"
+msgstr "Nhóm nổi bật B2B"
+
+#. module: b2b_website
+#: model:ir.model.fields,field_description:b2b_website.field_product_template__b2b_discount_percent
+msgid "B2B Discount (%)"
+msgstr "Giảm giá B2B (%)"
+
+#. module: b2b_website
+#: model:ir.model.fields,field_description:b2b_website.field_product_template__b2b_moq
+msgid "Minimum Order Quantity (MOQ)"
+msgstr "Số lượng đặt tối thiểu (MOQ)"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_website_root
+msgid "B2B Portal"
+msgstr "Cổng giao thương B2B"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_sell_products
+msgid "Sell Products"
+msgstr "Sản phẩm cần bán"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_buy_requests
+msgid "Buy Requests (RFQ)"
+msgstr "Tin cần mua (RFQ)"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_companies
+msgid "B2B Companies"
+msgstr "Doanh nghiệp B2B"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_company_contents
+msgid "Company Content"
+msgstr "Catalog / Video / Tin tức"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_inquiries
+msgid "Inquiries & Quotes"
+msgstr "Yêu cầu báo giá & Tư vấn"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_buy_offers
+msgid "Supplier Offers"
+msgstr "Chào giá nhà cung cấp"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_categories
+msgid "B2B Categories"
+msgstr "Danh mục ngành hàng"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_promo_banners
+msgid "Promotion Banners"
+msgstr "Banner khuyến mãi"
+
+#. module: b2b_website
+#: model:ir.ui.menu,name:b2b_website.menu_b2b_search_keywords
+msgid "Search Suggestions"
+msgstr "Từ khóa gợi ý"

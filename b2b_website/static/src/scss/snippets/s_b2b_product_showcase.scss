@@ -1,0 +1,233 @@
+/* Snippet: s_b2b_product_showcase (DirectIndustry Style 1 & Style 2 + Brand Kit) */
+
+.s_b2b_product_showcase {
+    background-color: var(--b2b-surface);
+
+    /* Default: Style 1 - 6-column vertical spec cards */
+    .b2b_product_grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+    }
+
+    .b2b_prod_card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--b2b-bg);
+        border: 1px solid var(--b2b-border);
+        border-radius: var(--b2b-radius-card);
+        overflow: hidden;
+        color: var(--b2b-fg);
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: var(--b2b-accent);
+            box-shadow: var(--b2b-shadow-hover);
+            text-decoration: none;
+        }
+    }
+
+    .b2b_prod_media {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        background-color: #ffffff;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--b2b-border);
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    .b2b_prod_badges {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        z-index: 2;
+    }
+
+    .b2b_badge_new {
+        display: inline-block;
+        padding: 2px 7px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #ffffff;
+        background-color: var(--b2b-accent);
+        border-radius: var(--b2b-radius-btn);
+    }
+
+    .b2b_badge_video {
+        display: inline-block;
+        padding: 2px 7px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #ffffff;
+        background-color: var(--b2b-navy);
+        border-radius: var(--b2b-radius-btn);
+    }
+
+    .b2b_prod_body {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 6px;
+    }
+
+    .b2b_prod_brand {
+        height: 22px;
+        display: flex;
+        align-items: center;
+
+        img {
+            max-height: 20px;
+            max-width: 100px;
+            object-fit: contain;
+        }
+    }
+
+    .b2b_prod_supplier_text {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--b2b-navy);
+        text-transform: uppercase;
+    }
+
+    .b2b_prod_title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--b2b-fg);
+        line-height: 1.35;
+        text-transform: uppercase;
+    }
+
+    .b2b_prod_code {
+        font-size: 12px;
+        color: var(--b2b-muted);
+    }
+
+    .b2b_prod_specs {
+        list-style: none;
+        margin: 4px 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+
+        li {
+            font-size: 12px;
+            color: var(--b2b-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            i {
+                color: var(--b2b-navy);
+                font-size: 11px;
+            }
+        }
+    }
+
+    .b2b_prod_summary_text {
+        display: none;
+        font-size: 13.5px;
+        color: var(--b2b-muted);
+        line-height: 1.5;
+    }
+
+    .b2b_prod_cta_wrap {
+        display: none;
+        margin-top: auto;
+        padding-top: 8px;
+    }
+
+    /* Style 2: 3-column horizontal split cards */
+    &.b2b_showcase_style_2 {
+        .b2b_product_grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .b2b_prod_card {
+            flex-direction: row;
+            align-items: stretch;
+            min-height: 210px;
+        }
+
+        .b2b_prod_media {
+            flex: 0 0 44%;
+            aspect-ratio: auto;
+            border-bottom: none;
+            border-right: 1px solid var(--b2b-border);
+        }
+
+        .b2b_prod_body {
+            padding: 18px;
+            gap: 8px;
+        }
+
+        .b2b_prod_brand,
+        .b2b_prod_code,
+        .b2b_prod_specs {
+            display: none;
+        }
+
+        .b2b_prod_summary_text {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .b2b_prod_cta_wrap {
+            display: block;
+        }
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .s_b2b_product_showcase {
+        .b2b_product_grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        &.b2b_showcase_style_2 .b2b_product_grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .s_b2b_product_showcase {
+        .b2b_product_grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        &.b2b_showcase_style_2 {
+            .b2b_product_grid {
+                grid-template-columns: 1fr;
+            }
+
+            .b2b_prod_card {
+                flex-direction: column;
+            }
+
+            .b2b_prod_media {
+                border-right: none;
+                border-bottom: 1px solid var(--b2b-border);
+                aspect-ratio: 16 / 10;
+            }
+        }
+    }
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_template_form_b2b_view" model="ir.ui.view">
+        <field name="name">product.template.form.b2b.portal</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="B2B Portal" name="b2b_portal">
+                    <group>
+                        <group string="Publishing &amp; Classification">
+                            <field name="b2b_is_sell_listing" />
+                            <field name="is_published" />
+                            <field name="b2b_website_sequence" />
+                            <field name="b2b_primary_category_id" />
+                            <field name="b2b_category_ids" widget="many2many_tags" />
+                            <field name="b2b_trade_scope" />
+                            <field name="b2b_date_published" />
+                            <field name="b2b_date_expiry" />
+                            <field name="website_url" readonly="1" />
+                        </group>
+                        <group string="Homepage &amp; Pricing">
+                            <field name="b2b_is_featured_hero" />
+                            <field name="b2b_hero_tagline" invisible="not b2b_is_featured_hero" />
+                            <field name="b2b_highlight_group" />
+                            <field name="b2b_discount_percent" />
+                            <field name="b2b_price_min" />
+                            <field name="b2b_price_max" />
+                            <field name="b2b_price_note" />
+                            <field name="b2b_has_video" />
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Supplier &amp; Trade Terms">
+                            <field name="b2b_company_id" />
+                            <field name="b2b_supplier_name" />
+                            <field name="b2b_moq" placeholder="e.g. 500 Mét" />
+                            <field name="b2b_unit_label" placeholder="e.g. /Mét" />
+                            <field name="b2b_quote_unit_options"
+                                placeholder="e.g. Mét, Cây (6m), Tấn" />
+                            <field name="b2b_spec_summary"
+                                placeholder="e.g. ISO 9001, HDPE PE100, PN16" />
+                        </group>
+                        <group string="Brand Logo">
+                            <field name="b2b_brand_logo" widget="image" class="oe_avatar" />
+                        </group>
+                    </group>
+                    <group string="B2B Product Description">
+                        <field name="b2b_description_html" nolabel="1" />
+                    </group>
+                    <group string="Technical Specifications Table">
+                        <field name="b2b_spec_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="name" />
+                                <field name="value" />
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Gallery Images">
+                        <field name="b2b_image_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="name" />
+                                <field name="image_1920" widget="image" class="oe_avatar" />
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_b2b_sell_products" model="ir.actions.act_window">
+        <field name="name">B2B Sell Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('sale_ok', '=', True)]</field>
+        <field name="context">{'default_sale_ok': True, 'default_b2b_is_sell_listing': True, 'default_is_published': True}</field>
+    </record>
+
+</odoo>

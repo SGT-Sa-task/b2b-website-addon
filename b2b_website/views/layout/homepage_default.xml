@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Default B2B Homepage composing the 5 modular Snippets -->
+    <template id="b2b_homepage_default" inherit_id="website.homepage"
+        name="B2B Saigon Trade Homepage">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure oe_empty">
+                <t t-snippet-call="b2b_website.s_b2b_hero_search" />
+                <t t-snippet-call="b2b_website.s_b2b_category_grid" />
+                <t t-snippet-call="b2b_website.s_b2b_product_showcase" />
+                <t t-snippet-call="b2b_website.s_b2b_highlight_groups" />
+                <t t-snippet-call="b2b_website.s_b2b_promo_carousel" />
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

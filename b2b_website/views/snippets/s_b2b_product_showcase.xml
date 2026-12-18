@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="s_b2b_product_showcase" name="B2B Product Showcase">
+        <section id="b2b_products" class="s_b2b_product_showcase py-5"
+            data-name="B2B Product Showcase" data-limit="12">
+            <div class="b2b_container">
+                <div class="b2b_section_header">
+                    <h2 class="b2b_section_title">Sản phẩm B2B tiêu biểu</h2>
+                    <a href="/san-pham-can-ban" class="b2b_see_all_link">
+                        Xem tất cả sản phẩm <i class="fa fa-angle-right" />
+                    </a>
+                </div>
+                <div class="b2b_product_grid o_not_editable">
+                    <div class="small text-muted">Đang tải danh sách sản phẩm...</div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

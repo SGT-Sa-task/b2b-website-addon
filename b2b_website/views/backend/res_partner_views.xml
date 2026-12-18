@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_partner_form_b2b_view" model="ir.ui.view">
+        <field name="name">res.partner.form.b2b.company</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="B2B Company Profile" name="b2b_company_profile"
+                    invisible="not is_company and not is_b2b_company">
+                    <group>
+                        <group string="Portal Status &amp; Identity">
+                            <field name="is_b2b_company" />
+                            <field name="b2b_is_published" />
+                            <field name="b2b_verified" />
+                            <field name="b2b_member_code" placeholder="SGT-0312847591" />
+                            <field name="b2b_industry" />
+                            <field name="b2b_slogan" />
+                            <field name="b2b_website_url" readonly="1" />
+                        </group>
+                        <group string="Scale &amp; Metrics">
+                            <field name="b2b_founded_year" />
+                            <field name="b2b_joined_year" />
+                            <field name="b2b_sgt_tenure_years" readonly="1" />
+                            <field name="b2b_company_size" />
+                            <field name="b2b_response_rate" />
+                            <field name="b2b_follower_count" />
+                            <field name="b2b_product_count" readonly="1" />
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Cover Banner">
+                            <field name="b2b_cover_image" widget="image" />
+                        </group>
+                        <group string="Factory &amp; Warehouse Photo">
+                            <field name="b2b_factory_image" widget="image" />
+                        </group>
+                    </group>
+                    <group string="Factory &amp; Logistics Capacity">
+                        <field name="b2b_factory_capacity_html" nolabel="1" />
+                    </group>
+                    <group string="Company Introduction">
+                        <field name="b2b_intro_html" nolabel="1" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_b2b_companies" model="ir.actions.act_window">
+        <field name="name">B2B Companies</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('is_b2b_company', '=', True)]</field>
+        <field name="context">{'default_is_company': True, 'default_company_type': 'company', 'default_is_b2b_company': True, 'default_b2b_is_published': True}</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inject Saigon Trade Brand Kit Header & Footer into website.layout -->
+    <template id="b2b_website_layout" inherit_id="website.layout"
+        name="B2B Website Brand Layout">
+        <xpath expr="//header" position="attributes">
+            <attribute name="t-attf-class" add="b2b_site_header" separator=" " />
+        </xpath>
+        <xpath expr="//header" position="inside">
+            <t t-call="b2b_website.b2b_shared_header" />
+        </xpath>
+        <xpath expr="//footer" position="attributes">
+            <attribute name="t-attf-class" add="b2b_site_footer" separator=" " />
+        </xpath>
+        <xpath expr="//footer" position="inside">
+            <t t-call="b2b_website.b2b_shared_footer" />
+        </xpath>
+    </template>
+
+    <template id="b2b_shared_header" name="B2B Shared Brand Header">
+        <div class="b2b_container b2b_header_bar">
+            <a href="/" class="b2b_brand_logo" title="Saigon Trade B2B">
+                <img src="/b2b_website/static/src/img/logos/header-logo.webp"
+                    alt="SAIGON TRADE" />
+            </a>
+            <ul class="b2b_header_nav">
+                <li>
+                    <a href="/">Trang chủ</a>
+                </li>
+                <li>
+                    <a href="/san-pham-can-ban">Sản phẩm cần bán</a>
+                </li>
+                <li>
+                    <a href="/san-pham-can-mua">Sản phẩm cần mua</a>
+                </li>
+                <li>
+                    <a href="/doanh-nghiep">Doanh nghiệp</a>
+                </li>
+                <li>
+                    <a href="/#b2b_promotions">Khuyến mãi</a>
+                </li>
+                <li>
+                    <a href="#b2b_footer">Liên hệ</a>
+                </li>
+            </ul>
+            <div class="b2b_header_actions">
+                <a href="tel:+84939632525" class="b2b_header_phone d-none d-xl-inline-flex">
+                    <i class="fa fa-phone me-1" />0939 632 525
+                </a>
+                <button type="button"
+                    class="b2b_header_cta border-0 js_b2b_open_consult_modal"
+                    data-bs-toggle="modal"
+                    data-bs-target="#b2bConsultModal">
+                    NHẬN TƯ VẤN
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <template id="b2b_shared_footer" name="B2B Shared Brand Footer">
+        <div id="b2b_footer" class="b2b_footer_wrap">
+            <div class="b2b_container">
+                <div class="b2b_footer_grid">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <img src="/b2b_website/static/src/img/logos/footer-logo.webp"
+                                alt="Saigon Trade" class="b2b_footer_emblem" />
+                            <div>
+                                <div class="b2b_footer_title">CÔNG TY TNHH SÀI GÒN TRADE</div>
+                                <div class="small text-muted">MST: 0318419089</div>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            Giải pháp thâm nhập và mở rộng thị trường tại Việt Nam — Phát triển hệ
+                            thống phân phối, kết nối đại lý và hỗ trợ logistics.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="b2b_footer_heading">Giao thương B2B</div>
+                        <ul class="b2b_footer_links">
+                            <li>
+                                <a href="/">Trang chủ</a>
+                            </li>
+                            <li>
+                                <a href="/san-pham-can-ban">Sản phẩm cần bán</a>
+                            </li>
+                            <li>
+                                <a href="/san-pham-can-mua">Sản phẩm cần mua (RFQ)</a>
+                            </li>
+                            <li>
+                                <a href="/doanh-nghiep">Danh bạ doanh nghiệp</a>
+                            </li>
+                            <li>
+                                <a href="/#b2b_promotions">Chương trình khuyến mãi</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="b2b_footer_heading">Liên hệ</div>
+                        <ul class="b2b_footer_links">
+                            <li>
+                                <i class="fa fa-map-marker me-2" />37 Tôn Đức Thắng, Bến Nghé, Quận
+                                1, TP. Hồ Chí Minh
+                            </li>
+                            <li>
+                                <i class="fa fa-phone me-2" />Hotline:
+                                <a href="tel:+84939632525">
+                                    <strong>+84 939 632 525</strong>
+                                </a>
+                            </li>
+                            <li>
+                                <i class="fa fa-envelope-o me-2" />Email:
+                                <a href="mailto:info@saigontrade.vn">info@saigontrade.vn</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="b2b_footer_bottom d-flex justify-content-between flex-wrap gap-2">
+                    <span>© 2026 SAIGON TRADE. All rights reserved.</span>
+                    <span>TP. Hồ Chí Minh, Việt Nam</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Consultation Modal (NHẬN TƯ VẤN) -->
+        <div class="modal fade" id="b2bConsultModal" tabindex="-1"
+            aria-labelledby="b2bConsultModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content b2b_modal_content">
+                    <div class="modal-header b2b_modal_header">
+                        <div>
+                            <h5 class="modal-title fw-bold" id="b2bConsultModalLabel">
+                                Nhận tư vấn giao thương B2B
+                            </h5>
+                            <div class="small opacity-75">
+                                Đội ngũ Saigon Trade sẽ liên hệ hỗ trợ kết nối nguồn hàng và đối tác
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white"
+                            data-bs-dismiss="modal" aria-label="Đóng" />
+                    </div>
+                    <form class="js_b2b_inquiry_form" data-inquiry-type="consult">
+                        <div class="modal-body p-4">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">
+                                    Họ và tên <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" name="contact_name" required="required"
+                                    class="form-control b2b_input"
+                                    placeholder="Nhập họ và tên của bạn" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Tên doanh nghiệp</label>
+                                <input type="text" name="company_name"
+                                    class="form-control b2b_input"
+                                    placeholder="Tên công ty / đơn vị" />
+                            </div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Số điện thoại</label>
+                                    <input type="tel" name="phone"
+                                        class="form-control b2b_input"
+                                        placeholder="09xx xxx xxx" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Email</label>
+                                    <input type="email" name="email"
+                                        class="form-control b2b_input"
+                                        placeholder="ten@congty.vn" />
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label fw-semibold small">Nội dung cần tư vấn</label>
+                                <textarea name="message" rows="3"
+                                    class="form-control b2b_input"
+                                    placeholder="Mô tả nhu cầu tìm nguồn hàng, chào bán hoặc kết nối đối tác..." />
+                            </div>
+                            <div class="js_b2b_form_feedback mt-2" />
+                        </div>
+                        <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                            <button type="button" class="btn btn-light"
+                                data-bs-dismiss="modal">Đóng</button>
+                            <button type="submit" class="b2b_btn_primary">
+                                <i class="fa fa-paper-plane" />Gửi yêu cầu tư vấn
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </template>
+
+</odoo>

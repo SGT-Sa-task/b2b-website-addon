@@ -1,0 +1,114 @@
+/* Company Directory & 5-Tab Profile Pages (Brand Kit) */
+
+.b2b_company_cards_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.b2b_company_dir_card {
+    display: block;
+    text-decoration: none;
+    color: var(--b2b-fg);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--b2b-shadow-hover);
+        color: var(--b2b-fg);
+        text-decoration: none;
+    }
+}
+
+.b2b_company_cover {
+    position: relative;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.b2b_company_cover_scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(31, 66, 93, 0.55), rgba(31, 66, 93, 0.1));
+}
+
+.b2b_company_header_flex {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.b2b_company_avatar_lg {
+    width: 96px;
+    height: 96px;
+    margin-top: -56px;
+    position: relative;
+    z-index: 2;
+    object-fit: contain;
+    background-color: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: var(--b2b-radius-card);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    padding: 6px;
+    flex-shrink: 0;
+}
+
+.b2b_company_tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.b2b_tab_btn {
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--b2b-muted);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: var(--b2b-radius-btn);
+    cursor: pointer;
+
+    &:hover {
+        color: var(--b2b-accent);
+        background-color: rgba(184, 30, 32, 0.06);
+    }
+
+    &.active {
+        color: #ffffff;
+        background-color: var(--b2b-accent);
+    }
+}
+
+.b2b_company_2col {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 991.98px) {
+    .b2b_company_cards_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .b2b_company_2col,
+    .b2b_company_header_flex {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .b2b_company_avatar_lg {
+        margin-top: -48px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .b2b_company_cards_grid {
+        grid-template-columns: 1fr;
+    }
+}
