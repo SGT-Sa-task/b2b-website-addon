@@ -3,6 +3,8 @@ from urllib.parse import quote_plus
 from odoo import fields, http
 from odoo.http import request
 
+from .sell_controller import format_product_price_range
+
 
 class B2BHomepageController(http.Controller):
     """Public JSON endpoints powering modular B2B Homepage snippets."""
@@ -78,12 +80,13 @@ class B2BHomepageController(http.Controller):
             "price": product.list_price,
             "price_min": product.b2b_price_min or 0.0,
             "price_max": product.b2b_price_max or 0.0,
-            "currency_symbol": currency.symbol or "",
+            "price_display": format_product_price_range(product, request.website),
+            "currency_symbol": currency.symbol or "₫",
         }
 
     @http.route(
         "/b2b/api/homepage/hero",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
     )
@@ -116,7 +119,7 @@ class B2BHomepageController(http.Controller):
 
     @http.route(
         "/b2b/api/homepage/categories",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
     )
@@ -133,25 +136,41 @@ class B2BHomepageController(http.Controller):
 
     @http.route(
         "/b2b/api/homepage/products",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
     )
     def get_products_data(self, limit=12):
-        """Return published B2B products for the showcase snippet."""
+        """Return featured hero products and published B2B showcase products."""
+        Product = request.env["product.template"].sudo()
         domain = self._get_sell_product_domain()
-        products = request.env["product.template"].sudo().search(
+        total_count = Product.search_count(domain)
+        featured = Product.search(
+            domain + [("b2b_is_featured_hero", "=", True)],
+            order="b2b_website_sequence asc, id desc",
+            limit=3,
+        )
+        if len(featured) < 3:
+            extra = Product.search(
+                domain + [("id", "not in", featured.ids)],
+                order="b2b_website_sequence asc, id desc",
+                limit=3 - len(featured),
+            )
+            featured |= extra
+        products = Product.search(
             domain,
             order="b2b_website_sequence asc, id desc",
             limit=int(limit),
         )
         return {
+            "total_count": total_count,
+            "featured_products": [self._serialize_product(p) for p in featured],
             "products": [self._serialize_product(p) for p in products],
         }
 
     @http.route(
         "/b2b/api/homepage/highlights",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
     )
@@ -171,7 +190,7 @@ class B2BHomepageController(http.Controller):
 
     @http.route(
         "/b2b/api/homepage/promotions",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
     )

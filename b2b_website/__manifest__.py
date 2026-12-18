@@ -49,6 +49,7 @@ Saigon Trade B2B Website (Odoo 19):
         "views/layout/homepage_default.xml",
         "data/b2b_homepage_seed.xml",
         "data/b2b_portal_seed.xml",
+        "data/b2b_demo_machinery_agri.xml",
     ],
     "assets": {
         "web.assets_frontend": [
@@ -75,6 +76,9 @@ Saigon Trade B2B Website (Odoo 19):
         "website.website_builder_assets": [
             "b2b_website/static/src/xml/b2b_snippet_options.xml",
             "b2b_website/static/src/js/builder/b2b_snippet_options.js",
+        ],
+        "website.assets_inside_builder_iframe": [
+            "b2b_website/static/src/js/snippets/b2b_snippets.edit.js",
         ],
     },
     "installable": True,

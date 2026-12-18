@@ -1,14 +1,15 @@
-/** @odoo-module **/
+import { registry } from "@web/core/registry";
+import { Interaction } from "@web/public/interaction";
 
-import publicWidget from "@web/public/widget";
+export class B2BCompanyDetail extends Interaction {
+    static selector = ".b2b_company_detail_wrap";
+    dynamicContent = {
+        ".js_b2b_company_tab": {
+            "t-on-click": this.onSwitchTab,
+        },
+    };
 
-publicWidget.registry.B2BCompanyDetail = publicWidget.Widget.extend({
-    selector: ".b2b_company_detail_wrap",
-    events: {
-        "click .js_b2b_company_tab": "_onSwitchTab",
-    },
-
-    _onSwitchTab(ev) {
+    onSwitchTab(ev) {
         const targetTab = ev.currentTarget.dataset.tab;
         if (!targetTab) {
             return;
@@ -24,5 +25,9 @@ publicWidget.registry.B2BCompanyDetail = publicWidget.Widget.extend({
                 panel.dataset.tabPanel !== targetTab
             );
         });
-    },
-});
+    }
+}
+
+registry
+    .category("public.interactions")
+    .add("b2b_website.company_detail", B2BCompanyDetail);

@@ -9,7 +9,7 @@ class B2BPortalActionsController(http.Controller):
 
     @http.route(
         "/b2b/api/inquiry/submit",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
     )
@@ -116,7 +116,7 @@ class B2BPortalActionsController(http.Controller):
 
     @http.route(
         "/b2b/api/buy-request/<int:req_id>/offer",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
     )
@@ -182,7 +182,7 @@ class B2BPortalActionsController(http.Controller):
 
     @http.route(
         "/b2b/api/company/<int:partner_id>/phone",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
     )
@@ -199,7 +199,7 @@ class B2BPortalActionsController(http.Controller):
 
     @http.route(
         "/b2b/api/company/<int:partner_id>/follow",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
     )

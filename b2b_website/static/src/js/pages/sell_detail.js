@@ -1,18 +1,25 @@
-/** @odoo-module **/
-
 import { rpc } from "@web/core/network/rpc";
-import publicWidget from "@web/public/widget";
+import { registry } from "@web/core/registry";
+import { Interaction } from "@web/public/interaction";
 
-publicWidget.registry.B2BSellDetail = publicWidget.Widget.extend({
-    selector: ".b2b_sell_detail_wrap",
-    events: {
-        "click .js_b2b_thumb_btn": "_onSelectThumb",
-        "click .js_b2b_share_btn": "_onShareProduct",
-        "click .js_b2b_follow_btn": "_onToggleFollow",
-        "click .js_b2b_reveal_phone_btn": "_onRevealPhone",
-    },
+export class B2BSellDetail extends Interaction {
+    static selector = ".b2b_sell_detail_wrap";
+    dynamicContent = {
+        ".js_b2b_thumb_btn": {
+            "t-on-click": this.onSelectThumb,
+        },
+        ".js_b2b_share_btn": {
+            "t-on-click": this.onShareProduct,
+        },
+        ".js_b2b_follow_btn": {
+            "t-on-click": this.onToggleFollow,
+        },
+        ".js_b2b_reveal_phone_btn": {
+            "t-on-click": this.onRevealPhone,
+        },
+    };
 
-    _onSelectThumb(ev) {
+    onSelectThumb(ev) {
         const btn = ev.currentTarget;
         const src = btn.dataset.imgSrc;
         const mainImg = this.el.querySelector(".js_b2b_gallery_main_img");
@@ -22,9 +29,9 @@ publicWidget.registry.B2BSellDetail = publicWidget.Widget.extend({
         this.el.querySelectorAll(".js_b2b_thumb_btn").forEach((el) => {
             el.classList.toggle("active", el === btn);
         });
-    },
+    }
 
-    async _onShareProduct() {
+    async onShareProduct() {
         const url = window.location.href;
         if (navigator.share) {
             try {
@@ -41,9 +48,9 @@ publicWidget.registry.B2BSellDetail = publicWidget.Widget.extend({
                 btn.textContent = "Đã sao chép link";
             }
         }
-    },
+    }
 
-    async _onToggleFollow(ev) {
+    async onToggleFollow(ev) {
         const btn = ev.currentTarget;
         const partnerId = Number(btn.dataset.partnerId);
         if (!partnerId) {
@@ -53,26 +60,30 @@ publicWidget.registry.B2BSellDetail = publicWidget.Widget.extend({
         const alreadyFollowed = Boolean(window.localStorage.getItem(storageKey));
         const action = alreadyFollowed ? "unfollow" : "follow";
         try {
-            const res = await rpc(`/b2b/api/company/${partnerId}/follow`, { action });
-            if (res && typeof res.follower_count === "number") {
-                const countEl = btn.querySelector(".js_b2b_follower_count");
-                if (countEl) {
-                    countEl.textContent = String(res.follower_count);
+            const res = await this.waitFor(
+                rpc(`/b2b/api/company/${partnerId}/follow`, { action })
+            );
+            this.protectSyncAfterAsync(() => {
+                if (res && typeof res.follower_count === "number") {
+                    const countEl = btn.querySelector(".js_b2b_follower_count");
+                    if (countEl) {
+                        countEl.textContent = String(res.follower_count);
+                    }
+                    if (action === "follow") {
+                        window.localStorage.setItem(storageKey, "1");
+                        btn.classList.add("active");
+                    } else {
+                        window.localStorage.removeItem(storageKey);
+                        btn.classList.remove("active");
+                    }
                 }
-                if (action === "follow") {
-                    window.localStorage.setItem(storageKey, "1");
-                    btn.classList.add("active");
-                } else {
-                    window.localStorage.removeItem(storageKey);
-                    btn.classList.remove("active");
-                }
-            }
+            })();
         } catch {
-            // Keep UI stable if offline
+            // Keep UI stable
         }
-    },
+    }
 
-    async _onRevealPhone(ev) {
+    async onRevealPhone(ev) {
         const btn = ev.currentTarget;
         const partnerId = Number(btn.dataset.partnerId);
         const resultEl = this.el.querySelector(".js_b2b_phone_result");
@@ -80,14 +91,24 @@ publicWidget.registry.B2BSellDetail = publicWidget.Widget.extend({
             return;
         }
         try {
-            const res = await rpc(`/b2b/api/company/${partnerId}/phone`, {});
-            if (res && res.phone) {
-                resultEl.textContent = `SĐT liên hệ: ${res.phone}`;
-            } else {
-                resultEl.textContent = "Vui lòng gửi form báo giá để kết nối.";
-            }
+            const res = await this.waitFor(
+                rpc(`/b2b/api/company/${partnerId}/phone`, {})
+            );
+            this.protectSyncAfterAsync(() => {
+                if (res && res.phone) {
+                    resultEl.textContent = `SĐT liên hệ: ${res.phone}`;
+                } else {
+                    resultEl.textContent = "Vui lòng gửi form báo giá để kết nối.";
+                }
+            })();
         } catch {
-            resultEl.textContent = "Không thể tải số điện thoại lúc này.";
+            this.protectSyncAfterAsync(() => {
+                resultEl.textContent = "Không thể tải số điện thoại lúc này.";
+            })();
         }
-    },
-});
+    }
+}
+
+registry
+    .category("public.interactions")
+    .add("b2b_website.sell_detail", B2BSellDetail);

@@ -72,6 +72,7 @@
     <!-- Promotion Banners -->
     <record id="b2b_promo_market_entry" model="b2b.promo.banner">
         <field name="name">Ưu đãi kết nối nhà phân phối Q4</field>
+        <field name="badge_label">Ưu đãi quý IV/2026</field>
         <field name="subtitle">Tiết kiệm đến 75% chi phí thâm nhập thị trường</field>
         <field name="image" type="base64" file="b2b_website/static/src/img/imagery/about-port-ship.webp" />
         <field name="target_url">/san-pham-can-ban</field>
@@ -79,6 +80,7 @@
     </record>
     <record id="b2b_promo_logistics" model="b2b.promo.banner">
         <field name="name">Hỗ trợ Logistics &amp; Kho bãi toàn quốc</field>
+        <field name="badge_label">Gói kết nối đại lý</field>
         <field name="subtitle">Ưu đãi cước vận chuyển cho đơn hàng B2B đầu tiên</field>
         <field name="image" type="base64" file="b2b_website/static/src/img/imagery/hero-container-ship.webp" />
         <field name="target_url">/san-pham-can-ban</field>
@@ -86,6 +88,7 @@
     </record>
     <record id="b2b_promo_wholesale" model="b2b.promo.banner">
         <field name="name">Tuần lễ nguồn hàng giá sỉ trực tiếp</field>
+        <field name="badge_label">Hội chợ giao thương</field>
         <field name="subtitle">Kết nối trực tiếp nhà sản xuất chuẩn xuất khẩu</field>
         <field name="image" type="base64" file="b2b_website/static/src/img/imagery/news-featured.webp" />
         <field name="target_url">/san-pham-can-ban</field>
@@ -101,6 +104,8 @@
         <field name="is_published" eval="True" />
         <field name="b2b_is_sell_listing" eval="True" />
         <field name="b2b_primary_category_id" ref="b2b_cat_machinery" />
+        <field name="b2b_is_featured_hero" eval="True" />
+        <field name="b2b_hero_tagline">Van công nghiệp Inox 316L chịu áp suất 16 bar cho dây chuyền nhà máy.</field>
         <field name="b2b_highlight_group">trending</field>
         <field name="b2b_moq">50 chiếc</field>
         <field name="b2b_unit_label">/Chiếc</field>
@@ -117,6 +122,8 @@
         <field name="is_published" eval="True" />
         <field name="b2b_is_sell_listing" eval="True" />
         <field name="b2b_primary_category_id" ref="b2b_cat_packaging" />
+        <field name="b2b_is_featured_hero" eval="True" />
+        <field name="b2b_hero_tagline">Vận hành tự động tốc độ cao, tối ưu chi phí đóng gói cho khu công nghiệp.</field>
         <field name="b2b_highlight_group">best_offer</field>
         <field name="b2b_discount_percent">22</field>
         <field name="b2b_moq">1 máy</field>

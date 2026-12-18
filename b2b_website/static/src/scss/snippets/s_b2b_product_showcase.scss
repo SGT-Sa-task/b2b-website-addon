@@ -3,6 +3,86 @@
 .s_b2b_product_showcase {
     background-color: var(--b2b-surface);
 
+    .b2b_featured_hero_grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .b2b_featured_hero_card {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--b2b-bg);
+        border: 1px solid var(--b2b-border);
+        border-radius: var(--b2b-radius-card);
+        box-shadow: var(--b2b-shadow-card);
+        overflow: hidden;
+        text-decoration: none;
+        color: var(--b2b-fg);
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: var(--b2b-accent);
+            box-shadow: var(--b2b-shadow-hover);
+            text-decoration: none;
+        }
+    }
+
+    .b2b_featured_hero_media {
+        aspect-ratio: 16 / 9;
+        background-color: #f4f5f7;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .b2b_featured_hero_body {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 8px;
+    }
+
+    .b2b_featured_hero_title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--b2b-navy);
+        line-height: 1.35;
+    }
+
+    .b2b_featured_hero_desc {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--b2b-muted);
+        line-height: 1.5;
+    }
+
+    .b2b_featured_hero_cta {
+        margin-top: auto;
+        align-self: flex-start;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--b2b-accent);
+        letter-spacing: 0.4px;
+    }
+
+    .b2b_showcase_sub_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 8px;
+        margin-bottom: 16px;
+    }
+
     /* Default: Style 1 - 6-column vertical spec cards */
     .b2b_product_grid {
         display: grid;
@@ -205,6 +285,12 @@
         &.b2b_showcase_style_2 .b2b_product_grid {
             grid-template-columns: repeat(2, 1fr);
         }
+    }
+}
+
+@media (max-width: 991.98px) {
+    .s_b2b_product_showcase .b2b_featured_hero_grid {
+        grid-template-columns: 1fr;
     }
 }
 

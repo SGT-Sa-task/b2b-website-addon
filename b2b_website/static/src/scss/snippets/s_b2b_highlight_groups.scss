@@ -40,6 +40,16 @@
         color: var(--b2b-muted);
     }
 
+    .b2b_hl_banner_strip {
+        padding: 8px 12px;
+        margin-bottom: 14px;
+        border-radius: var(--b2b-radius-btn);
+        background: linear-gradient(90deg, var(--b2b-navy) 0%, #2a5679 100%);
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 600;
+    }
+
     .b2b_hl_items {
         display: grid;
         grid-template-columns: repeat(3, 1fr);

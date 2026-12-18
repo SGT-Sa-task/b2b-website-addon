@@ -141,8 +141,10 @@ class TestB2BHomepage(HttpCase):
         """Verify public product and highlight APIs never leak unpublished items."""
         products = self._call_json("/b2b/api/homepage/products", {"limit": 50})
         names = [p["name"] for p in products.get("products", [])]
+        featured_names = [p["name"] for p in products.get("featured_products", [])]
         self.assertIn(self.trending_prod.name, names)
         self.assertNotIn(self.draft_prod.name, names)
+        self.assertNotIn(self.draft_prod.name, featured_names)
 
         highlights = self._call_json("/b2b/api/homepage/highlights", {"per_group": 20})
         groups = highlights.get("groups", {})

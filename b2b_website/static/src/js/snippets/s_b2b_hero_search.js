@@ -1,24 +1,62 @@
-/** @odoo-module **/
-
 import { rpc } from "@web/core/network/rpc";
-import publicWidget from "@web/public/widget";
+import { registry } from "@web/core/registry";
+import { Interaction } from "@web/public/interaction";
 
-publicWidget.registry.B2BHeroSearch = publicWidget.Widget.extend({
-    selector: ".s_b2b_hero_search",
+export class B2BHeroSearch extends Interaction {
+    static selector = ".s_b2b_hero_search";
+    dynamicContent = {
+        ".js_b2b_toggle_adv_filter": {
+            "t-on-click": this.onToggleAdvancedFilter,
+        },
+    };
 
-    async start() {
-        await this._super(...arguments);
+    setup() {
+        this.categories = [];
+        this.keywords = [];
+    }
+
+    async willStart() {
         try {
             const data = await rpc("/b2b/api/homepage/hero", {
                 limit_categories: 9,
                 limit_keywords: 6,
             });
-            this._renderCategories(data.categories || []);
-            this._renderKeywords(data.keywords || []);
+            this.categories = data.categories || [];
+            this.keywords = data.keywords || [];
         } catch {
-            this._renderEmpty();
+            this.categories = [];
+            this.keywords = [];
         }
-    },
+    }
+
+    start() {
+        this._renderCategories(this.categories);
+        this._populateAdvCategories(this.categories);
+        this._renderKeywords(this.keywords);
+    }
+
+    onToggleAdvancedFilter() {
+        const panel = this.el.querySelector(".js_b2b_adv_panel");
+        if (panel) {
+            panel.classList.toggle("d-none");
+        }
+    }
+
+    _populateAdvCategories(categories) {
+        const select = this.el.querySelector(".js_b2b_adv_cat");
+        if (!select) {
+            return;
+        }
+        while (select.options.length > 1) {
+            select.remove(1);
+        }
+        for (const cat of categories) {
+            const opt = document.createElement("option");
+            opt.value = String(cat.id);
+            opt.textContent = cat.name;
+            select.appendChild(opt);
+        }
+    }
 
     _renderCategories(categories) {
         const listEl = this.el.querySelector(".b2b_hero_cat_list");
@@ -56,7 +94,7 @@ publicWidget.registry.B2BHeroSearch = publicWidget.Widget.extend({
             li.appendChild(link);
             listEl.appendChild(li);
         }
-    },
+    }
 
     _renderKeywords(keywords) {
         const container = this.el.querySelector(".b2b_hero_keywords");
@@ -70,12 +108,9 @@ publicWidget.registry.B2BHeroSearch = publicWidget.Widget.extend({
             link.textContent = kw.name;
             container.appendChild(link);
         }
-    },
+    }
+}
 
-    _renderEmpty() {
-        const listEl = this.el.querySelector(".b2b_hero_cat_list");
-        if (listEl) {
-            listEl.replaceChildren();
-        }
-    },
-});
+registry
+    .category("public.interactions")
+    .add("b2b_website.hero_search", B2BHeroSearch);

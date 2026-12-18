@@ -1,20 +1,26 @@
-/** @odoo-module **/
-
 import { rpc } from "@web/core/network/rpc";
-import publicWidget from "@web/public/widget";
+import { registry } from "@web/core/registry";
+import { Interaction } from "@web/public/interaction";
 
-publicWidget.registry.B2BCategoryGrid = publicWidget.Widget.extend({
-    selector: ".s_b2b_category_grid",
+export class B2BCategoryGrid extends Interaction {
+    static selector = ".s_b2b_category_grid";
 
-    async start() {
-        await this._super(...arguments);
+    setup() {
+        this.categories = [];
+    }
+
+    async willStart() {
         try {
             const data = await rpc("/b2b/api/homepage/categories", { limit: 15 });
-            this._renderGrid(data.categories || []);
+            this.categories = data.categories || [];
         } catch {
-            this._renderGrid([]);
+            this.categories = [];
         }
-    },
+    }
+
+    start() {
+        this._renderGrid(this.categories);
+    }
 
     _renderGrid(categories) {
         const gridEl = this.el.querySelector(".b2b_category_grid");
@@ -66,5 +72,9 @@ publicWidget.registry.B2BCategoryGrid = publicWidget.Widget.extend({
 
         moreCard.append(moreIconWrap, moreLabel);
         gridEl.appendChild(moreCard);
-    },
-});
+    }
+}
+
+registry
+    .category("public.interactions")
+    .add("b2b_website.category_grid", B2BCategoryGrid);

@@ -1,11 +1,17 @@
 /* Saigon Trade B2B Website - Header & Footer Layout */
 
-.b2b_site_header {
+header.b2b_site_header {
     background-color: var(--b2b-accent);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     font-family: var(--b2b-font-sans);
 
-    > *:not(.b2b_header_bar) {
+    &.o_header_is_scrolled,
+    &.o_header_affixed,
+    &.o_transitioning.o_header_affixed {
+        background-color: var(--b2b-accent) !important;
+    }
+
+    >*:not(.b2b_header_bar) {
         display: none !important;
     }
 
@@ -102,7 +108,7 @@
     border-top: 1px solid var(--b2b-border);
     font-family: var(--b2b-font-sans);
 
-    > *:not(.b2b_footer_wrap) {
+    >*:not(.b2b_footer_wrap) {
         display: none !important;
     }
 

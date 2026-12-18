@@ -1,27 +1,31 @@
-/** @odoo-module **/
-
 import { rpc } from "@web/core/network/rpc";
-import publicWidget from "@web/public/widget";
+import { registry } from "@web/core/registry";
+import { Interaction } from "@web/public/interaction";
 
 const ITEMS_PER_PAGE = 3;
 
-publicWidget.registry.B2BHighlightGroups = publicWidget.Widget.extend({
-    selector: ".s_b2b_highlight_groups",
+export class B2BHighlightGroups extends Interaction {
+    static selector = ".s_b2b_highlight_groups";
 
-    async start() {
-        await this._super(...arguments);
+    setup() {
         this.groupsData = {};
+    }
+
+    async willStart() {
         try {
             const data = await rpc("/b2b/api/homepage/highlights", { per_group: 9 });
             this.groupsData = data.groups || {};
         } catch {
             this.groupsData = {};
         }
+    }
+
+    start() {
         for (const colEl of this.el.querySelectorAll(".b2b_highlight_col")) {
             const groupKey = colEl.dataset.group;
             this._renderGroupPage(colEl, groupKey, 0);
         }
-    },
+    }
 
     _renderGroupPage(colEl, groupKey, pageIndex) {
         const items = this.groupsData[groupKey] || [];
@@ -65,7 +69,7 @@ publicWidget.registry.B2BHighlightGroups = publicWidget.Widget.extend({
                 dotsEl.appendChild(dot);
             }
         }
-    },
+    }
 
     _buildMiniCard(prod, groupKey) {
         const card = document.createElement("a");
@@ -96,25 +100,26 @@ publicWidget.registry.B2BHighlightGroups = publicWidget.Widget.extend({
         if (groupKey === "new_arrival" && prod.supplier_name) {
             const meta = document.createElement("div");
             meta.className = "b2b_hl_mini_meta b2b_clamp_1";
-            meta.textContent = `NCC: ${prod.supplier_name}`;
+            meta.textContent = prod.supplier_name;
             card.appendChild(meta);
         } else {
             const price = document.createElement("div");
             price.className = "b2b_hl_mini_price b2b_clamp_1";
-            price.textContent =
-                prod.price > 0
-                    ? `${prod.currency_symbol} ${prod.price.toLocaleString()}`
-                    : "Liên hệ báo giá";
+            price.textContent = prod.price_display || "Liên hệ báo giá";
             card.appendChild(price);
 
-            if (prod.unit_label) {
-                const unit = document.createElement("div");
-                unit.className = "b2b_hl_mini_meta b2b_clamp_1";
-                unit.textContent = prod.unit_label;
-                card.appendChild(unit);
+            if (prod.moq) {
+                const moqEl = document.createElement("div");
+                moqEl.className = "b2b_hl_mini_meta b2b_clamp_1";
+                moqEl.textContent = `MOQ: ${prod.moq}`;
+                card.appendChild(moqEl);
             }
         }
 
         return card;
-    },
-});
+    }
+}
+
+registry
+    .category("public.interactions")
+    .add("b2b_website.highlight_groups", B2BHighlightGroups);

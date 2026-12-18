@@ -1,17 +1,18 @@
-/** @odoo-module **/
-
 import { rpc } from "@web/core/network/rpc";
-import publicWidget from "@web/public/widget";
+import { registry } from "@web/core/registry";
+import { Interaction } from "@web/public/interaction";
 
-publicWidget.registry.B2BInquiryForm = publicWidget.Widget.extend({
-    selector: ".js_b2b_inquiry_form",
-    events: {
-        submit: "_onSubmitInquiry",
-    },
+export class B2BInquiryForm extends Interaction {
+    static selector = ".js_b2b_inquiry_form";
+    dynamicContent = {
+        _root: {
+            "t-on-submit": this.onSubmitInquiry,
+        },
+    };
 
-    async _onSubmitInquiry(ev) {
+    async onSubmitInquiry(ev) {
         ev.preventDefault();
-        const form = ev.currentTarget;
+        const form = this.el;
         const feedback = form.querySelector(".js_b2b_form_feedback");
         const submitBtn = form.querySelector("button[type='submit']");
         const fd = new FormData(form);
@@ -39,26 +40,34 @@ publicWidget.registry.B2BInquiryForm = publicWidget.Widget.extend({
             submitBtn.disabled = true;
         }
         try {
-            const res = await rpc("/b2b/api/inquiry/submit", payload);
-            if (feedback) {
-                feedback.className = `js_b2b_form_feedback mt-2 alert ${
-                    res && res.ok ? "alert-success" : "alert-danger"
-                }`;
-                feedback.textContent =
-                    (res && res.message) || "Không thể gửi yêu cầu lúc này.";
-            }
-            if (res && res.ok) {
-                form.reset();
-            }
+            const res = await this.waitFor(rpc("/b2b/api/inquiry/submit", payload));
+            this.protectSyncAfterAsync(() => {
+                if (feedback) {
+                    feedback.className = `js_b2b_form_feedback mt-2 alert ${
+                        res && res.ok ? "alert-success" : "alert-danger"
+                    }`;
+                    feedback.textContent =
+                        (res && res.message) || "Không thể gửi yêu cầu lúc này.";
+                }
+                if (res && res.ok) {
+                    form.reset();
+                }
+            })();
         } catch {
-            if (feedback) {
-                feedback.className = "js_b2b_form_feedback mt-2 alert alert-danger";
-                feedback.textContent = "Có lỗi kết nối khi gửi yêu cầu.";
-            }
+            this.protectSyncAfterAsync(() => {
+                if (feedback) {
+                    feedback.className = "js_b2b_form_feedback mt-2 alert alert-danger";
+                    feedback.textContent = "Có lỗi kết nối khi gửi yêu cầu.";
+                }
+            })();
         } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;
             }
         }
-    },
-});
+    }
+}
+
+registry
+    .category("public.interactions")
+    .add("b2b_website.inquiry_form", B2BInquiryForm);
