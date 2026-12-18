@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Sample Verified B2B Companies -->
+    <record id="b2b_company_saigon_plastic" model="res.partner">
+        <field name="name">Công ty CP Nhựa Công Nghiệp Sài Gòn</field>
+        <field name="is_company" eval="True" />
+        <field name="company_type">company</field>
+        <field name="is_b2b_company" eval="True" />
+        <field name="b2b_is_published" eval="True" />
+        <field name="b2b_verified" eval="True" />
+        <field name="b2b_member_code">SGT-0312847591</field>
+        <field name="vat">0312847591</field>
+        <field name="phone">0939 632 525</field>
+        <field name="email">kinhdoanh@saigonplastic-ind.vn</field>
+        <field name="website">https://saigonplastic-ind.vn</field>
+        <field name="street">Lô B12, KCN Hiệp Phước, Nhà Bè</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="country_id" ref="base.vn" />
+        <field name="b2b_slogan">Nhà sản xuất hàng đầu ống nhựa HDPE PE100, phụ kiện hàn nhiệt và giải pháp hạ tầng cấp thoát nước công nghiệp.</field>
+        <field name="b2b_industry">Sản xuất &amp; Phân phối Nhựa kỹ thuật</field>
+        <field name="b2b_founded_year">2014</field>
+        <field name="b2b_joined_year">2020</field>
+        <field name="b2b_company_size">201_500</field>
+        <field name="b2b_response_rate">100</field>
+        <field name="b2b_follower_count">128</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/logos/icon-192.webp" />
+        <field name="b2b_cover_image" type="base64" file="b2b_website/static/src/img/imagery/hero-container-ship.webp" />
+        <field name="b2b_factory_image" type="base64" file="b2b_website/static/src/img/imagery/about-port-ship.webp" />
+        <field name="b2b_factory_capacity_html"><![CDATA[
+            <p>Sở hữu 6 dây chuyền đùn ống công suất lớn tại KCN Hiệp Phước với tổng diện tích kho bãi 18.000m², đáp ứng giao hàng nhanh trong vòng 24–48 giờ cho các dự án hạ tầng và khu công nghiệp trên toàn quốc.</p>
+        ]]></field>
+    </record>
+
+    <record id="b2b_company_an_phu_cnc" model="res.partner">
+        <field name="name">Công ty TNHH Cơ khí Chế tạo An Phú</field>
+        <field name="is_company" eval="True" />
+        <field name="company_type">company</field>
+        <field name="is_b2b_company" eval="True" />
+        <field name="b2b_is_published" eval="True" />
+        <field name="b2b_verified" eval="True" />
+        <field name="b2b_member_code">SGT-0315409821</field>
+        <field name="vat">0315409821</field>
+        <field name="phone">0908 776 543</field>
+        <field name="email">purchasing@anphucnc.vn</field>
+        <field name="street">KCN Tân Tạo, Bình Tân</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="country_id" ref="base.vn" />
+        <field name="b2b_slogan">Gia công cơ khí chính xác CNC, trục truyền động và linh kiện công nghiệp theo bản vẽ kỹ thuật.</field>
+        <field name="b2b_industry">Gia công cơ khí CNC</field>
+        <field name="b2b_founded_year">2018</field>
+        <field name="b2b_joined_year">2022</field>
+        <field name="b2b_company_size">51_200</field>
+        <field name="b2b_response_rate">98</field>
+        <field name="b2b_follower_count">64</field>
+    </record>
+
+    <!-- Featured Sell Product matching Stitch Screen 2 -->
+    <record id="b2b_prod_hdpe_pe100" model="product.template">
+        <field name="name">Ống nhựa HDPE PE100 chịu áp lực cao — Đường kính DN63 đến DN630</field>
+        <field name="default_code">HDPE-PE100-DN630</field>
+        <field name="list_price">200000</field>
+        <field name="b2b_price_min">200000</field>
+        <field name="b2b_price_max">1000000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_is_featured_hero" eval="True" />
+        <field name="b2b_hero_tagline">Đạt chuẩn TCVN 7305, độ bền trên 50 năm cho hạ tầng cấp thoát nước khu công nghiệp.</field>
+        <field name="b2b_highlight_group">trending</field>
+        <field name="b2b_moq">500 Mét</field>
+        <field name="b2b_unit_label">/Mét</field>
+        <field name="b2b_quote_unit_options">Mét, Cây (6m), Tấn</field>
+        <field name="b2b_spec_summary">HDPE PE100, DN63-DN630, PN10-PN16, TCVN 7305</field>
+        <field name="b2b_company_id" ref="b2b_company_saigon_plastic" />
+        <field name="b2b_primary_category_id" ref="b2b_cat_chemicals" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_chemicals')), (4, ref('b2b_cat_construction'))]" />
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/about-left.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Ống nhựa HDPE PE100 được sản xuất trên dây chuyền đùn tự động nhập khẩu từ Đức, đảm bảo độ đồng đều thành ống, khả năng chịu va đập cơ học cao và kháng hóa chất ăn mòn vượt trội trong môi trường đất phèn, đất mặn tại Việt Nam.</p>
+            <p>Độ bền tuổi thọ thiết kế lên tới 50 năm dưới điều kiện vận hành tiêu chuẩn. Hỗ trợ đầy đủ chứng chỉ xuất xưởng (CO/CQ), hóa đơn VAT và vận chuyển tận chân công trình.</p>
+        ]]></field>
+    </record>
+
+    <record id="b2b_spec_hdpe_material" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_prod_hdpe_pe100" />
+        <field name="name">Chất liệu</field>
+        <field name="value">Hạt nhựa nguyên sinh HDPE PE100 (Borouge / Sabic)</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_hdpe_cert" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_prod_hdpe_pe100" />
+        <field name="name">Chứng nhận</field>
+        <field name="value">ISO 9001:2015, TCVN 7305-2:2008, ISO 4427</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_hdpe_size" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_prod_hdpe_pe100" />
+        <field name="name">Kích thước &amp; Áp suất</field>
+        <field name="value">DN63 – DN630 | PN8, PN10, PN12.5, PN16</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="b2b_spec_hdpe_capacity" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_prod_hdpe_pe100" />
+        <field name="name">Công suất cung ứng</field>
+        <field name="value">15.000 mét / tháng • Giao hàng toàn quốc</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- Sample Buy Request matching Stitch Screen 3 -->
+    <record id="b2b_buy_req_compressor" model="b2b.buy.request">
+        <field name="name">Cần mua / Tìm nhà cung cấp 10 bộ Máy nén khí trục vít biến tần 30HP cho nhà xưởng mở rộng</field>
+        <field name="category_id" ref="b2b_cat_machinery" />
+        <field name="buyer_partner_id" ref="b2b_company_an_phu_cnc" />
+        <field name="quantity_needed">10</field>
+        <field name="unit_label">Bộ</field>
+        <field name="trade_scope">nationwide</field>
+        <field name="delivery_location">KCN Hiệp Phước, TP.HCM</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/about-right.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Công ty TNHH Cơ khí Chế tạo An Phú đang triển khai mở rộng phân xưởng gia công CNC giai đoạn 2 tại Khu công nghiệp Hiệp Phước, Nhà Bè, TP. Hồ Chí Minh và có nhu cầu tìm kiếm nhà cung cấp uy tín cho lô 10 bộ máy nén khí trục vít tích hợp biến tần công suất 30HP (22kW).</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Thiết bị mới 100%, đồng bộ kèm bình chứa khí, máy sấy khí tác nhân lạnh và bộ lọc đường ống.</li>
+                <li>Có đầy đủ chứng từ xuất xứ (CO), chứng nhận chất lượng (CQ) và kiểm định an toàn bình chịu áp lực.</li>
+                <li>Hỗ trợ khảo sát mặt bằng, lắp đặt hoàn chỉnh, chạy thử nghiệm thu tại nhà máy.</li>
+                <li>Bảo hành tối thiểu 24 tháng, thời gian phản hồi bảo trì trong vòng 24 giờ tại TP.HCM.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <!-- Sample Company Content & Promotion -->
+    <record id="b2b_content_hdpe_catalog" model="b2b.company.content">
+        <field name="partner_id" ref="b2b_company_saigon_plastic" />
+        <field name="content_type">catalog</field>
+        <field name="name">Catalogue Kỹ thuật Ống nhựa HDPE PE100 &amp; Phụ kiện 2026</field>
+        <field name="summary">Thông số đường kính DN20–DN1200, bảng áp suất PN và hướng dẫn hàn nhiệt đối đầu.</field>
+        <field name="cover_image" type="base64" file="b2b_website/static/src/img/imagery/about-left.webp" />
+    </record>
+    <record id="b2b_content_hdpe_news" model="b2b.company.content">
+        <field name="partner_id" ref="b2b_company_saigon_plastic" />
+        <field name="content_type">news</field>
+        <field name="name">Khánh thành dây chuyền đùn ống HDPE đường kính lớn tại KCN Hiệp Phước</field>
+        <field name="summary">Nâng tổng công suất cung ứng cho các dự án khu công nghiệp phía Nam thêm 40%.</field>
+        <field name="body_html"><![CDATA[
+            <p>Dây chuyền đùn ống thế hệ mới nhập khẩu từ Đức giúp rút ngắn thời gian sản xuất và giao hàng xuống còn 24–48 giờ cho các dự án hạ tầng trọng điểm.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_promo_saigon_plastic" model="b2b.promo.banner">
+        <field name="name">Chiết khấu 12% cho đơn hàng dự án KCN từ 2.000m ống HDPE</field>
+        <field name="subtitle">Hỗ trợ vận chuyển miễn phí khu vực TP.HCM, Long An, Bình Dương</field>
+        <field name="badge_label">Ưu đãi nhà máy</field>
+        <field name="partner_id" ref="b2b_company_saigon_plastic" />
+        <field name="show_on_homepage" eval="False" />
+        <field name="image" type="base64" file="b2b_website/static/src/img/imagery/news-featured.webp" />
+        <field name="target_url">/san-pham-can-ban</field>
+    </record>
+
+</odoo>

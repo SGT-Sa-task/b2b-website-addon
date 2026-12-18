@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="b2b_search_keyword_list_view" model="ir.ui.view">
+        <field name="name">b2b.search.keyword.list</field>
+        <field name="model">b2b.search.keyword</field>
+        <field name="arch" type="xml">
+            <list string="Search Suggestions" editable="bottom">
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="target_url" placeholder="/san-pham-can-ban?search=..." />
+                <field name="active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+    <record id="b2b_search_keyword_form_view" model="ir.ui.view">
+        <field name="name">b2b.search.keyword.form</field>
+        <field name="model">b2b.search.keyword</field>
+        <field name="arch" type="xml">
+            <form string="Search Suggestion">
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="target_url" />
+                        <field name="sequence" />
+                        <field name="active" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_b2b_search_keywords" model="ir.actions.act_window">
+        <field name="name">Search Suggestions</field>
+        <field name="res_model">b2b.search.keyword</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

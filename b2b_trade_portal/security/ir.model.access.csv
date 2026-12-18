@@ -7,3 +7,5 @@ access_b2b_product_public_category_user,b2b.product.public.category.user,website
 access_b2b_product_public_category_manager,b2b.product.public.category.manager,website_sale.model_product_public_category,group_b2b_trade_manager,1,1,1,1
 access_b2b_product_tag_user,b2b.product.tag.user,product.model_product_tag,group_b2b_trade_user,1,0,0,0
 access_b2b_product_tag_manager,b2b.product.tag.manager,product.model_product_tag,group_b2b_trade_manager,1,1,1,1
+access_b2b_inquiry_user,b2b.inquiry.user,model_b2b_inquiry,group_b2b_trade_user,1,0,0,0
+access_b2b_inquiry_manager,b2b.inquiry.manager,model_b2b_inquiry,group_b2b_trade_manager,1,1,1,1

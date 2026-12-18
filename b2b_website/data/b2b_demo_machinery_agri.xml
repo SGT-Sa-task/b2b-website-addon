@@ -1,0 +1,799 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ===================================================================== -->
+    <!-- DEMO B2B COMPANIES (MACHINERY & AGRI-FOOD)                            -->
+    <!-- ===================================================================== -->
+    <record id="b2b_company_viet_machinery" model="res.partner">
+        <field name="name">Công ty CP Thiết bị Công nghiệp Việt Phát</field>
+        <field name="is_company" eval="True" />
+        <field name="company_type">company</field>
+        <field name="is_b2b_company" eval="True" />
+        <field name="b2b_is_published" eval="True" />
+        <field name="b2b_verified" eval="True" />
+        <field name="b2b_member_code">SGT-0314928104</field>
+        <field name="vat">0314928104</field>
+        <field name="phone">0903 812 468</field>
+        <field name="email">sales@vietphatmachinery.vn</field>
+        <field name="website">https://vietphatmachinery.vn</field>
+        <field name="street">Lô C8, KCN Vĩnh Lộc, Bình Chánh</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="country_id" ref="base.vn" />
+        <field name="b2b_slogan">Cung cấp máy phay CNC, máy cắt Laser Fiber và giải pháp dây chuyền tự động hóa nhà máy.</field>
+        <field name="b2b_industry">Máy móc &amp; Thiết bị công nghiệp</field>
+        <field name="b2b_founded_year">2015</field>
+        <field name="b2b_joined_year">2021</field>
+        <field name="b2b_company_size">51_200</field>
+        <field name="b2b_response_rate">99</field>
+        <field name="b2b_follower_count">92</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/logos/icon-192.webp" />
+        <field name="b2b_cover_image" type="base64" file="b2b_website/static/src/img/imagery/hero-container-ship.webp" />
+    </record>
+
+    <record id="b2b_company_dong_nam_power" model="res.partner">
+        <field name="name">Công ty TNHH Máy phát điện &amp; Tự động hóa Đông Nam</field>
+        <field name="is_company" eval="True" />
+        <field name="company_type">company</field>
+        <field name="is_b2b_company" eval="True" />
+        <field name="b2b_is_published" eval="True" />
+        <field name="b2b_verified" eval="True" />
+        <field name="b2b_member_code">SGT-3702819452</field>
+        <field name="vat">3702819452</field>
+        <field name="phone">0918 554 321</field>
+        <field name="email">info@dongnampower.vn</field>
+        <field name="website">https://dongnampower.vn</field>
+        <field name="street">Đường ĐT743, KCN Sóng Thần 2, Dĩ An</field>
+        <field name="city">Bình Dương</field>
+        <field name="country_id" ref="base.vn" />
+        <field name="b2b_slogan">Tổng kho máy phát điện Diesel công suất lớn, máy nén khí và thiết bị đóng gói công nghiệp.</field>
+        <field name="b2b_industry">Thiết bị năng lượng &amp; Đóng gói</field>
+        <field name="b2b_founded_year">2016</field>
+        <field name="b2b_joined_year">2022</field>
+        <field name="b2b_company_size">51_200</field>
+        <field name="b2b_response_rate">97</field>
+        <field name="b2b_follower_count">75</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/logos/icon-192.webp" />
+        <field name="b2b_cover_image" type="base64" file="b2b_website/static/src/img/imagery/about-port-ship.webp" />
+    </record>
+
+    <record id="b2b_company_mekong_agro" model="res.partner">
+        <field name="name">Công ty CP Xuất nhập khẩu Nông sản Mekong Agro</field>
+        <field name="is_company" eval="True" />
+        <field name="company_type">company</field>
+        <field name="is_b2b_company" eval="True" />
+        <field name="b2b_is_published" eval="True" />
+        <field name="b2b_verified" eval="True" />
+        <field name="b2b_member_code">SGT-1801592837</field>
+        <field name="vat">1801592837</field>
+        <field name="phone">0939 112 789</field>
+        <field name="email">export@mekongagro.vn</field>
+        <field name="website">https://mekongagro.vn</field>
+        <field name="street">Lô 24, KCN Trà Nóc 1, Bình Thủy</field>
+        <field name="city">Cần Thơ</field>
+        <field name="country_id" ref="base.vn" />
+        <field name="b2b_slogan">Nhà xuất khẩu gạo ST25 hữu cơ, cà phê Robusta và nông sản chế biến đạt chuẩn HACCP, EU, USDA.</field>
+        <field name="b2b_industry">Nông sản &amp; Thực phẩm xuất khẩu</field>
+        <field name="b2b_founded_year">2013</field>
+        <field name="b2b_joined_year">2020</field>
+        <field name="b2b_company_size">201_500</field>
+        <field name="b2b_response_rate">100</field>
+        <field name="b2b_follower_count">156</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/logos/icon-192.webp" />
+        <field name="b2b_cover_image" type="base64" file="b2b_website/static/src/img/imagery/about-port-ship.webp" />
+    </record>
+
+    <record id="b2b_company_hoang_gia_cashew" model="res.partner">
+        <field name="name">Công ty TNHH Chế biến Thực phẩm &amp; Hạt điều Hoàng Gia</field>
+        <field name="is_company" eval="True" />
+        <field name="company_type">company</field>
+        <field name="is_b2b_company" eval="True" />
+        <field name="b2b_is_published" eval="True" />
+        <field name="b2b_verified" eval="True" />
+        <field name="b2b_member_code">SGT-3801274659</field>
+        <field name="vat">3801274659</field>
+        <field name="phone">0907 345 890</field>
+        <field name="email">trade@hoanggiacashew.vn</field>
+        <field name="website">https://hoanggiacashew.vn</field>
+        <field name="street">QL14, KCN Đồng Xoài II</field>
+        <field name="city">Bình Phước</field>
+        <field name="country_id" ref="base.vn" />
+        <field name="b2b_slogan">Chế biến hạt điều nhân trắng AFI, hồ tiêu sạch và trái cây sấy dẻo xuất khẩu trực tiếp.</field>
+        <field name="b2b_industry">Chế biến hạt &amp; Gia vị xuất khẩu</field>
+        <field name="b2b_founded_year">2017</field>
+        <field name="b2b_joined_year">2021</field>
+        <field name="b2b_company_size">51_200</field>
+        <field name="b2b_response_rate">98</field>
+        <field name="b2b_follower_count">114</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/logos/icon-192.webp" />
+        <field name="b2b_cover_image" type="base64" file="b2b_website/static/src/img/imagery/news-featured.webp" />
+    </record>
+
+    <!-- ===================================================================== -->
+    <!-- 5 SELL LISTINGS: MÁY MÓC & THIẾT BỊ (b2b_cat_machinery)               -->
+    <!-- ===================================================================== -->
+    <record id="b2b_demo_sell_cnc_v850" model="product.template">
+        <field name="name">Máy phay CNC trung tâm đứng V-850 BT40 (Hệ điều khiển Fanuc)</field>
+        <field name="default_code">CNC-V850-BT40</field>
+        <field name="list_price">850000000</field>
+        <field name="b2b_price_min">850000000</field>
+        <field name="b2b_price_max">950000000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">trending</field>
+        <field name="b2b_moq">1 Máy</field>
+        <field name="b2b_unit_label">/Máy</field>
+        <field name="b2b_quote_unit_options">Máy, Bộ</field>
+        <field name="b2b_spec_summary">Trục chính BT40 10.000 rpm, Fanuc 0i-MF, Bàn 1000x500mm</field>
+        <field name="b2b_company_id" ref="b2b_company_viet_machinery" />
+        <field name="b2b_supplier_name">Thiết bị Công nghiệp Việt Phát</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_machinery" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_machinery')), (4, ref('b2b_cat_construction'))]" />
+        <field name="b2b_trade_scope">nationwide</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/about-right.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Máy phay CNC đứng V-850 sử dụng khung đúc gang Meehanite độ cứng vững cao, phù hợp gia công khuôn mẫu và chi tiết cơ khí chính xác tại các xưởng công nghiệp.</p>
+            <p>Bao gồm vận chuyển, lắp đặt, căn chỉnh laser kiểm tra độ chính xác và đào tạo vận hành 5 ngày tại xưởng khách hàng.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_cnc_v850_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_cnc_v850" />
+        <field name="name">Hành trình X / Y / Z</field>
+        <field name="value">850 x 500 x 500 mm</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_cnc_v850_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_cnc_v850" />
+        <field name="name">Hệ điều khiển &amp; Trục chính</field>
+        <field name="value">Fanuc 0i-MF Plus • BT40 • 10.000 vòng/phút</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_cnc_v850_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_cnc_v850" />
+        <field name="name">Bảo hành &amp; Chứng từ</field>
+        <field name="value">24 tháng chính hãng • Đầy đủ CO/CQ</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="b2b_demo_sell_laser_3kw" model="product.template">
+        <field name="name">Máy cắt Laser Fiber kim loại tấm 3kW khổ 1500x3000mm</field>
+        <field name="default_code">LF-3015-3KW</field>
+        <field name="list_price">580000000</field>
+        <field name="b2b_price_min">580000000</field>
+        <field name="b2b_price_max">720000000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">new_arrival</field>
+        <field name="b2b_moq">1 Máy</field>
+        <field name="b2b_unit_label">/Máy</field>
+        <field name="b2b_quote_unit_options">Máy, Hệ thống</field>
+        <field name="b2b_spec_summary">Nguồn Raycus/IPG 3kW, Auto Focus, Cắt thép đến 20mm</field>
+        <field name="b2b_company_id" ref="b2b_company_viet_machinery" />
+        <field name="b2b_supplier_name">Thiết bị Công nghiệp Việt Phát</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_machinery" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_machinery'))]" />
+        <field name="b2b_trade_scope">nationwide</field>
+        <field name="b2b_has_video" eval="True" />
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/about-left.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Máy cắt Laser Fiber 3kW trang bị đầu cắt lấy nét tự động, thanh trượt HIWIN Đài Loan và động cơ AC Servo công suất cao cho đường cắt sắc nét, ít ba via.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_laser_3kw_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_laser_3kw" />
+        <field name="name">Công suất nguồn Laser</field>
+        <field name="value">3000W (Raycus / IPG tùy chọn)</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_laser_3kw_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_laser_3kw" />
+        <field name="name">Kích thước bàn cắt</field>
+        <field name="value">1500 x 3000 mm • Độ lặp lại ±0.02mm</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_laser_3kw_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_laser_3kw" />
+        <field name="name">Khả năng cắt vật liệu</field>
+        <field name="value">Thép carbon 20mm, Inox 10mm, Nhôm 8mm</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="b2b_demo_sell_packaging_10head" model="product.template">
+        <field name="name">Máy đóng gói cân định lượng 10 đầu cân tự động Inox 304</field>
+        <field name="default_code">PKG-MW10-304</field>
+        <field name="list_price">165000000</field>
+        <field name="b2b_price_min">150000000</field>
+        <field name="b2b_price_max">220000000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">best_offer</field>
+        <field name="b2b_discount_percent">15</field>
+        <field name="b2b_moq">1 Bộ</field>
+        <field name="b2b_unit_label">/Bộ</field>
+        <field name="b2b_quote_unit_options">Bộ, Dây chuyền</field>
+        <field name="b2b_spec_summary">45-60 gói/phút, Inox 304 chuẩn GMP, Sai số ±0.5g</field>
+        <field name="b2b_company_id" ref="b2b_company_dong_nam_power" />
+        <field name="b2b_supplier_name">Đông Nam Automation</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_machinery" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_machinery')), (4, ref('b2b_cat_packaging'))]" />
+        <field name="b2b_trade_scope">export</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/about-port-ship.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Hệ thống cân định lượng 10 đầu kết hợp máy tạo túi đứng tự động, chuyên dùng đóng gói hạt điều, cà phê, ngũ cốc, snack và nông sản khô đạt chuẩn an toàn thực phẩm GMP/HACCP.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_pack_10head_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_packaging_10head" />
+        <field name="name">Năng suất đóng gói</field>
+        <field name="value">45 – 60 túi/phút (100g – 1000g)</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_pack_10head_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_packaging_10head" />
+        <field name="name">Chất liệu tiếp xúc</field>
+        <field name="value">Inox 304 nguyên khối chuẩn thực phẩm</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_pack_10head_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_packaging_10head" />
+        <field name="name">Nguồn điện &amp; Điều khiển</field>
+        <field name="value">220V/380V - 50Hz • PLC Siemens + Màn hình HMI</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="b2b_demo_sell_gen_150kva" model="product.template">
+        <field name="name">Máy phát điện công nghiệp Diesel 150kVA vỏ cách âm + Tủ ATS</field>
+        <field name="default_code">GEN-150KVA-SL</field>
+        <field name="list_price">295000000</field>
+        <field name="b2b_price_min">280000000</field>
+        <field name="b2b_price_max">345000000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">trending</field>
+        <field name="b2b_moq">1 Tổ máy</field>
+        <field name="b2b_unit_label">/Tổ máy</field>
+        <field name="b2b_quote_unit_options">Tổ máy, Bộ kèm ATS</field>
+        <field name="b2b_spec_summary">150kVA 3 pha, Vỏ chống ồn 72dBA, Kèm tủ ATS</field>
+        <field name="b2b_company_id" ref="b2b_company_dong_nam_power" />
+        <field name="b2b_supplier_name">Đông Nam Automation</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_machinery" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_machinery')), (4, ref('b2b_cat_electronics'))]" />
+        <field name="b2b_trade_scope">nationwide</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/hero-container-ship.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Tổ máy phát điện dự phòng công suất 150kVA đồng bộ vỏ cách âm tiêu chuẩn công nghiệp, làm mát bằng két nước tuần hoàn, đáp ứng vận hành liên tục cho nhà xưởng sản xuất và kho lạnh.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_gen_150_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_gen_150kva" />
+        <field name="name">Công suất liên tục / Dự phòng</field>
+        <field name="value">135 kVA / 150 kVA (3 pha 380V/220V - 50Hz)</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_gen_150_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_gen_150kva" />
+        <field name="name">Độ ồn cách âm</field>
+        <field name="value">≤ 72 dBA tại khoảng cách 7m</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_gen_150_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_gen_150kva" />
+        <field name="name">Dịch vụ đi kèm</field>
+        <field name="value">Tủ ATS chuyển nguồn tự động, lắp đặt tận nơi</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="b2b_demo_sell_vacuum_pack" model="product.template">
+        <field name="name">Máy hút chân không công nghiệp 2 buồng DZQ-600/2S</field>
+        <field name="default_code">VAC-DZQ600-2S</field>
+        <field name="list_price">38500000</field>
+        <field name="b2b_price_min">35000000</field>
+        <field name="b2b_price_max">45000000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">best_offer</field>
+        <field name="b2b_discount_percent">12</field>
+        <field name="b2b_moq">2 Máy</field>
+        <field name="b2b_unit_label">/Máy</field>
+        <field name="b2b_quote_unit_options">Máy, Lô 5 máy</field>
+        <field name="b2b_spec_summary">2 buồng hút luân phiên, Bơm 40m³/h, 380V</field>
+        <field name="b2b_company_id" ref="b2b_company_viet_machinery" />
+        <field name="b2b_supplier_name">Thiết bị Công nghiệp Việt Phát</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_machinery" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_machinery')), (4, ref('b2b_cat_packaging'))]" />
+        <field name="b2b_trade_scope">regional</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/news-featured.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Máy hút chân không 2 buồng DZQ-600/2S giúp đóng gói bảo quản nông sản, hạt điều, thủy hải sản và thực phẩm chế biến với chu kỳ hút nhanh 15–25 giây/lần.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_vac_600_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_vacuum_pack" />
+        <field name="name">Chiều dài thanh hàn</field>
+        <field name="value">600 mm x 2 thanh mỗi buồng</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_vac_600_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_vacuum_pack" />
+        <field name="name">Công suất bơm chân không</field>
+        <field name="value">40 m³/giờ • Điện áp 380V / 3 pha</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_vac_600_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_vacuum_pack" />
+        <field name="name">Chất liệu thân máy</field>
+        <field name="value">Inox 304 dày chống gỉ, bánh xe chịu lực</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- ===================================================================== -->
+    <!-- 5 SELL LISTINGS: NÔNG SẢN & THỰC PHẨM (b2b_cat_agriculture)         -->
+    <!-- ===================================================================== -->
+    <record id="b2b_demo_sell_cashew_ww320" model="product.template">
+        <field name="name">Hạt điều nhân trắng xuất khẩu WW320 chuẩn AFI (Thùng 22.68kg)</field>
+        <field name="default_code">CSW-WW320-AFI</field>
+        <field name="list_price">168000000</field>
+        <field name="b2b_price_min">160000000</field>
+        <field name="b2b_price_max">180000000</field>
+        <field name="b2b_price_note">FOB Cảng TP.HCM, chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">trending</field>
+        <field name="b2b_moq">5 Tấn</field>
+        <field name="b2b_unit_label">/Tấn</field>
+        <field name="b2b_quote_unit_options">Tấn, Container 20ft, Thùng 22.68kg</field>
+        <field name="b2b_spec_summary">WW320 (300-320 hạt/lb), Độ ẩm ≤5%, Chuẩn AFI</field>
+        <field name="b2b_company_id" ref="b2b_company_hoang_gia_cashew" />
+        <field name="b2b_supplier_name">Hạt điều Hoàng Gia</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_agriculture" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_agriculture'))]" />
+        <field name="b2b_trade_scope">export</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/about-left.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Nhân hạt điều trắng Bình Phước phân loại WW320 theo tiêu chuẩn Hiệp hội Chế biến Hạt điều Mỹ (AFI), đóng gói hút chân không thổi khí CO2 trong thùng thiếc 22.68kg (50 lbs).</p>
+            <p>Cung cấp đầy đủ chứng nhận HACCP, ISO 22000, Halal và chứng thư giám định SGS/Vinacontrol trước khi xuất tàu.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_cashew_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_cashew_ww320" />
+        <field name="name">Cỡ hạt &amp; Tiêu chuẩn</field>
+        <field name="value">WW320 (300 – 320 hạt/pound) • AFI Standard</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_cashew_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_cashew_ww320" />
+        <field name="name">Độ ẩm &amp; Tỷ lệ vỡ</field>
+        <field name="value">Độ ẩm ≤ 5.0% • Hạt vỡ ≤ 5.0%</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_cashew_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_cashew_ww320" />
+        <field name="name">Quy cách đóng gói</field>
+        <field name="value">Túi hút chân không CO2 / Thùng thiếc 22.68 kg</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="b2b_demo_sell_robusta_s18" model="product.template">
+        <field name="name">Cà phê nhân sống Robusta Screen 18 chế biến ướt (Bao đay 60kg)</field>
+        <field name="default_code">COF-ROB-S18</field>
+        <field name="list_price">118000000</field>
+        <field name="b2b_price_min">115000000</field>
+        <field name="b2b_price_max">125000000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">trending</field>
+        <field name="b2b_moq">10 Tấn</field>
+        <field name="b2b_unit_label">/Tấn</field>
+        <field name="b2b_quote_unit_options">Tấn, Bao đay 60kg, Container 20ft</field>
+        <field name="b2b_spec_summary">Sàng 18 (7.1mm), Độ ẩm ≤12.5%, Đen vỡ ≤2%</field>
+        <field name="b2b_company_id" ref="b2b_company_mekong_agro" />
+        <field name="b2b_supplier_name">Mekong Agro Export</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_agriculture" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_agriculture'))]" />
+        <field name="b2b_trade_scope">export</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/about-right.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Cà phê nhân sống Robusta Tây Nguyên sàng 18 chế biến ướt, hương vị đậm đà, phù hợp cho nhà máy rang xay công nghiệp, sản xuất cà phê hòa tan và xuất khẩu.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_robusta_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_robusta_s18" />
+        <field name="name">Cỡ hạt (Screen)</field>
+        <field name="value">Screen 18 (lỗ sàng 7.1mm ≥ 90%)</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_robusta_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_robusta_s18" />
+        <field name="name">Độ ẩm &amp; Tạp chất</field>
+        <field name="value">Độ ẩm ≤ 12.5% • Tạp chất ≤ 0.5% • Đen vỡ ≤ 2%</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_robusta_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_robusta_s18" />
+        <field name="name">Đóng gói xuất khẩu</field>
+        <field name="value">Bao đay 60kg lót túi chống ẩm GrainPro / Jumbo 1 tấn</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="b2b_demo_sell_pepper_550" model="product.template">
+        <field name="name">Hồ tiêu đen FAQ 550 g/l sạch xuất khẩu (Bao PP 50kg)</field>
+        <field name="default_code">PEP-BLK-550</field>
+        <field name="list_price">148000000</field>
+        <field name="b2b_price_min">145000000</field>
+        <field name="b2b_price_max">158000000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">new_arrival</field>
+        <field name="b2b_moq">3 Tấn</field>
+        <field name="b2b_unit_label">/Tấn</field>
+        <field name="b2b_quote_unit_options">Tấn, Bao 50kg, Bao 25kg</field>
+        <field name="b2b_spec_summary">Dung trọng 550 g/l, Độ ẩm ≤13%, Tạp chất ≤0.2%</field>
+        <field name="b2b_company_id" ref="b2b_company_hoang_gia_cashew" />
+        <field name="b2b_supplier_name">Hạt điều Hoàng Gia</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_agriculture" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_agriculture'))]" />
+        <field name="b2b_trade_scope">export</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/news-featured.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Hồ tiêu đen FAQ 550 g/l thu hoạch từ vùng nguyên liệu Bình Phước – Đắk Nông, đã qua sàng lọc tạp chất và kiểm soát dư lượng thuốc bảo vệ thực vật theo chuẩn xuất khẩu.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_pepper_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_pepper_550" />
+        <field name="name">Trọng lượng thể tích</field>
+        <field name="value">Tối thiểu 550 g/l (Clean FAQ)</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_pepper_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_pepper_550" />
+        <field name="name">Độ ẩm &amp; Tạp chất</field>
+        <field name="value">Độ ẩm ≤ 13.0% • Tạp chất ≤ 0.2%</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_pepper_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_pepper_550" />
+        <field name="name">Quy cách bao bì</field>
+        <field name="value">Bao PP/PE sạch 25kg hoặc 50kg net weight</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="b2b_demo_sell_st25_organic" model="product.template">
+        <field name="name">Gạo thơm ST25 hữu cơ lúa - tôm chuẩn EU/USDA (Bao 25kg / OEM)</field>
+        <field name="default_code">ST25-ORG-25</field>
+        <field name="list_price">825000</field>
+        <field name="b2b_price_min">780000</field>
+        <field name="b2b_price_max">900000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">best_offer</field>
+        <field name="b2b_discount_percent">10</field>
+        <field name="b2b_moq">10 Tấn</field>
+        <field name="b2b_unit_label">/Bao 25kg</field>
+        <field name="b2b_quote_unit_options">Bao 25kg, Tấn, Container 20ft</field>
+        <field name="b2b_spec_summary">Chiều dài hạt 7.3mm, Tấm ≤5%, Chứng nhận Organic</field>
+        <field name="b2b_company_id" ref="b2b_company_mekong_agro" />
+        <field name="b2b_supplier_name">Mekong Agro Export</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_agriculture" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_agriculture'))]" />
+        <field name="b2b_trade_scope">export</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/about-port-ship.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Gạo ST25 canh tác luân canh lúa – tôm tại Đồng bằng sông Cửu Long, hạt dài 7.2–7.4mm, cơm dẻo thơm lá dứa tự nhiên, hỗ trợ đóng gói nhãn riêng (OEM/Private Label) cho đối tác xuất khẩu.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_st25_org_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_st25_organic" />
+        <field name="name">Kích thước hạt &amp; Tỷ lệ tấm</field>
+        <field name="value">Dài hạt 7.2 – 7.4 mm • Hạt tấm ≤ 5.0%</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_st25_org_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_st25_organic" />
+        <field name="name">Độ ẩm &amp; Tạp chất</field>
+        <field name="value">Độ ẩm ≤ 14.0% • Tạp chất ≤ 0.1%</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_st25_org_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_st25_organic" />
+        <field name="name">Chứng nhận chất lượng</field>
+        <field name="value">HACCP, ISO 22000, GlobalGAP, EU/USDA Organic</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="b2b_demo_sell_mango_dried" model="product.template">
+        <field name="name">Xoài sấy dẻo không đường xuất khẩu HACCP (Thùng 10kg)</field>
+        <field name="default_code">MNG-DRIED-10</field>
+        <field name="list_price">1950000</field>
+        <field name="b2b_price_min">1850000</field>
+        <field name="b2b_price_max">2150000</field>
+        <field name="b2b_price_note">chưa VAT</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_highlight_group">new_arrival</field>
+        <field name="b2b_moq">500 Kg</field>
+        <field name="b2b_unit_label">/Thùng 10kg</field>
+        <field name="b2b_quote_unit_options">Thùng 10kg, Tấn</field>
+        <field name="b2b_spec_summary">100% Xoài Keo, Sấy lạnh giữ màu, Độ ẩm 16-18%</field>
+        <field name="b2b_company_id" ref="b2b_company_mekong_agro" />
+        <field name="b2b_supplier_name">Mekong Agro Export</field>
+        <field name="b2b_primary_category_id" ref="b2b_cat_agriculture" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_agriculture'))]" />
+        <field name="b2b_trade_scope">nationwide</field>
+        <field name="image_1920" type="base64" file="b2b_website/static/src/img/imagery/hero-container-ship.webp" />
+        <field name="b2b_description_html"><![CDATA[
+            <p>Xoài sấy dẻo công nghệ sấy lạnh bơm nhiệt giữ nguyên hương vị tự nhiên và màu vàng tươi, không chất bảo quản, phù hợp phân phối siêu thị, chuỗi F&amp;B và xuất khẩu.</p>
+        ]]></field>
+    </record>
+    <record id="b2b_spec_mango_1" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_mango_dried" />
+        <field name="name">Thành phần &amp; Độ ẩm</field>
+        <field name="value">100% Xoài tươi chọn lọc • Độ ẩm 16 – 18%</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_spec_mango_2" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_mango_dried" />
+        <field name="name">Hạn sử dụng</field>
+        <field name="value">12 tháng ở nhiệt độ thường / kho mát</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_spec_mango_3" model="b2b.product.spec">
+        <field name="product_tmpl_id" ref="b2b_demo_sell_mango_dried" />
+        <field name="name">Đóng gói</field>
+        <field name="value">Túi PE hút chân không 1kg x 10 túi / Thùng carton 10kg</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- ===================================================================== -->
+    <!-- 5 BUY REQUESTS (RFQ): MÁY MÓC & THIẾT BỊ (b2b_cat_machinery)          -->
+    <!-- ===================================================================== -->
+    <record id="b2b_demo_buy_cnc_lathe" model="b2b.buy.request">
+        <field name="name">Cần mua 03 Máy tiện CNC băng nghiêng trục chính A2-6 gia công thép hợp kim</field>
+        <field name="category_id" ref="b2b_cat_machinery" />
+        <field name="buyer_partner_id" ref="b2b_company_an_phu_cnc" />
+        <field name="quantity_needed">3</field>
+        <field name="unit_label">Máy</field>
+        <field name="trade_scope">nationwide</field>
+        <field name="delivery_location">KCN VSIP II, Bình Dương</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/about-right.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Doanh nghiệp cần đầu tư 03 máy tiện CNC băng nghiêng 45 độ phục vụ gia công hàng loạt trục thép hợp kim đường kính đến 280mm cho đơn hàng xuất khẩu quý I–II/2027.</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Hệ điều khiển Fanuc hoặc Mitsubishi mới 100%, mâm cặp thủy lực 8 inch.</li>
+                <li>Có sẵn băng tải phoi và bộ cấp phôi thanh tự động (tùy chọn).</li>
+                <li>Lắp đặt, căn chỉnh độ đồng tâm và đào tạo vận hành tại KCN VSIP II.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <record id="b2b_demo_buy_laser_6kw" model="b2b.buy.request">
+        <field name="name">Tìm nhà cung cấp 02 Máy cắt Laser Fiber công suất 6kW khổ 2000x4000mm</field>
+        <field name="category_id" ref="b2b_cat_machinery" />
+        <field name="buyer_partner_id" ref="b2b_company_an_phu_cnc" />
+        <field name="quantity_needed">2</field>
+        <field name="unit_label">Máy</field>
+        <field name="trade_scope">nationwide</field>
+        <field name="delivery_location">KCN Long Thành, Đồng Nai</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/about-left.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Mở rộng phân xưởng kết cấu thép tấm dày, cần tìm nhà cung cấp uy tín báo giá 02 máy cắt Laser Fiber 6kW bàn chuyển đổi kép (Double Pallet).</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Nguồn Laser IPG hoặc Raycus 6000W, đầu cắt Raytools/Precitec tự động lấy nét.</li>
+                <li>Kèm máy làm lạnh Chiller công suất phù hợp và hệ thống hút bụi công nghiệp.</li>
+                <li>Bảo hành nguồn cắt tối thiểu 24 tháng, hỗ trợ kỹ thuật trong vòng 24 giờ.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <record id="b2b_demo_buy_pack_powder" model="b2b.buy.request">
+        <field name="name">Cần mua 04 Dây chuyền đóng gói bột gia vị &amp; cà phê hòa tan tự động</field>
+        <field name="category_id" ref="b2b_cat_machinery" />
+        <field name="buyer_partner_id" ref="b2b_company_mekong_agro" />
+        <field name="quantity_needed">4</field>
+        <field name="unit_label">Dây chuyền</field>
+        <field name="trade_scope">nationwide</field>
+        <field name="delivery_location">KCN Tân Bình, TP.HCM</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/about-port-ship.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Nhà máy chế biến thực phẩm tại TP.HCM cần đầu tư 04 dây chuyền định lượng trục vít và đóng gói stick/túi đứng cho sản phẩm cà phê hòa tan và bột gia vị.</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Toàn bộ phần tiếp xúc nguyên liệu làm bằng Inox 304/316L đạt chuẩn HACCP.</li>
+                <li>Tốc độ đóng gói tối thiểu 50 gói/phút, tích hợp máy in date truyền nhiệt.</li>
+                <li>Cung cấp hồ sơ nghiệm thu IQ/OQ và chứng từ CO/CQ linh kiện.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <record id="b2b_demo_buy_gen_500kva" model="b2b.buy.request">
+        <field name="name">Cần đầu tư 02 Tổ máy phát điện công nghiệp 500kVA dự phòng kho lạnh</field>
+        <field name="category_id" ref="b2b_cat_machinery" />
+        <field name="buyer_partner_id" ref="b2b_company_mekong_agro" />
+        <field name="quantity_needed">2</field>
+        <field name="unit_label">Tổ máy</field>
+        <field name="trade_scope">regional</field>
+        <field name="delivery_location">KCN Trà Nóc, Cần Thơ</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/hero-container-ship.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Cần lắp đặt 02 tổ máy phát điện Diesel 500kVA chạy song song đồng bộ cho hệ thống kho lạnh bảo quản nông sản xuất khẩu tại Cần Thơ.</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Động cơ Cummins, Perkins hoặc Mitsubishi mới 100%, đầu phát Stamford.</li>
+                <li>Vỏ cách âm đồng bộ, bao gồm tủ hòa đồng bộ + ATS và bồn dầu dự phòng.</li>
+                <li>Thi công lắp đặt trọn gói, thử tải 100% công suất tại công trình.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <record id="b2b_demo_buy_forklift_3t" model="b2b.buy.request">
+        <field name="name">Tìm nguồn cung 05 Xe nâng điện ngồi lái 3 tấn pin Lithium nâng cao 4.5m</field>
+        <field name="category_id" ref="b2b_cat_machinery" />
+        <field name="buyer_partner_id" ref="b2b_company_saigon_plastic" />
+        <field name="quantity_needed">5</field>
+        <field name="unit_label">Chiếc</field>
+        <field name="trade_scope">nationwide</field>
+        <field name="delivery_location">KCN Sóng Thần 1, Bình Dương</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/news-featured.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Cần mua 05 xe nâng điện ngồi lái tải trọng 3.0 tấn sử dụng pin Lithium sạc nhanh để phục vụ xếp dỡ pallet trong kho kín không khí thải.</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Khung nâng 3 tầng chui container, chiều cao nâng tối đa 4.5m, có dịch giá (Side Shift).</li>
+                <li>Pin Lithium dung lượng ≥ 80V/280Ah kèm bộ sạc nhanh chính hãng.</li>
+                <li>Bảo hành pin tối thiểu 5 năm hoặc 4.000 giờ vận hành.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <!-- ===================================================================== -->
+    <!-- 5 BUY REQUESTS (RFQ): NÔNG SẢN & THỰC PHẨM (b2b_cat_agriculture)      -->
+    <!-- ===================================================================== -->
+    <record id="b2b_demo_buy_st25_200t" model="b2b.buy.request">
+        <field name="name">Cần thu mua 200 tấn Gạo ST25 chuẩn xuất khẩu độ ẩm dưới 14% đóng bao 25kg</field>
+        <field name="category_id" ref="b2b_cat_agriculture" />
+        <field name="buyer_partner_id" ref="b2b_company_mekong_agro" />
+        <field name="quantity_needed">200</field>
+        <field name="unit_label">Tấn</field>
+        <field name="trade_scope">international</field>
+        <field name="delivery_location">Cảng Cát Lái, TP.HCM</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/about-port-ship.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Tìm nhà máy xay xát và vùng nguyên liệu cung ứng ổn định 200 tấn gạo ST25 vụ mới phục vụ đóng container xuất khẩu sang thị trường Singapore và Úc.</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Độ ẩm ≤ 14.0%, tỷ lệ tấm ≤ 5%, hạt bạc bụng ≤ 2%, không pha trộn giống khác.</li>
+                <li>Có chứng nhận HACCP/ISO 22000 và hỗ trợ kiểm dịch thực vật xuất khẩu.</li>
+                <li>Giao hàng theo tiến độ 4 container/tuần tại Cảng Cát Lái.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <record id="b2b_demo_buy_cashew_ww240" model="b2b.buy.request">
+        <field name="name">Tìm nhà cung cấp 30 tấn Hạt điều nhân trắng WW240/WW320 đạt chuẩn HACCP</field>
+        <field name="category_id" ref="b2b_cat_agriculture" />
+        <field name="buyer_partner_id" ref="b2b_company_hoang_gia_cashew" />
+        <field name="quantity_needed">30</field>
+        <field name="unit_label">Tấn</field>
+        <field name="trade_scope">international</field>
+        <field name="delivery_location">KCN Đồng Xoài, Bình Phước</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/about-left.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Cần hợp tác dài hạn với các xưởng chế biến hạt điều nhân trắng cỡ WW240 và WW320 để gia công rang tẩm và xuất khẩu theo đơn hàng đối tác Nhật Bản.</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Hạt trắng sáng đồng đều chuẩn AFI, độ ẩm ≤ 5.0%, không sâu mọt hay mùi lạ.</li>
+                <li>Đóng thùng thiếc 22.68kg hoặc túi hút chân không 11.34kg theo yêu cầu.</li>
+                <li>Cung cấp mẫu thử 2kg trước khi ký hợp đồng nguyên tắc.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <record id="b2b_demo_buy_robusta_50t" model="b2b.buy.request">
+        <field name="name">Cần mua 50 tấn Cà phê nhân Robusta S18 &amp; S16 độ ẩm tối đa 12.5%</field>
+        <field name="category_id" ref="b2b_cat_agriculture" />
+        <field name="buyer_partner_id" ref="b2b_company_mekong_agro" />
+        <field name="quantity_needed">50</field>
+        <field name="unit_label">Tấn</field>
+        <field name="trade_scope">nationwide</field>
+        <field name="delivery_location">KCN Biên Hòa 2, Đồng Nai</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/about-right.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Nhà máy rang xay cà phê hòa tan tại Đồng Nai cần thu mua 50 tấn cà phê nhân sống Robusta Đắk Lắk / Lâm Đồng giao nhận hàng tháng.</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Cỡ hạt Screen 18 hoặc Screen 16, độ ẩm ≤ 12.5%, hạt đen vỡ tối đa 2%.</li>
+                <li>Không mốc, không dư lượng Ochratoxin A vượt ngưỡng xuất khẩu.</li>
+                <li>Đóng bao đay 60kg hoặc bao Jumbo 1 tấn, thanh toán chuyển khoản theo lô giao.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <record id="b2b_demo_buy_pepper_white" model="b2b.buy.request">
+        <field name="name">Tìm nguồn cung 15 tấn Hồ tiêu trắng Double Washed 630 g/l xuất khẩu EU</field>
+        <field name="category_id" ref="b2b_cat_agriculture" />
+        <field name="buyer_partner_id" ref="b2b_company_hoang_gia_cashew" />
+        <field name="quantity_needed">15</field>
+        <field name="unit_label">Tấn</field>
+        <field name="trade_scope">international</field>
+        <field name="delivery_location">Cảng Cái Mép, Bà Rịa - Vũng Tàu</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/news-featured.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Cần mua 15 tấn hồ tiêu trắng rửa 2 lần (Double Washed) tiệt trùng hơi nước (Steam Sterilized) đáp ứng tiêu chuẩn dư lượng thuốc BVTV của EU.</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Dung trọng ≥ 630 g/l, độ ẩm ≤ 13%, tạp chất ≤ 0.1%.</li>
+                <li>Có kết quả test vi sinh &amp; MRL từ phòng lab đạt chuẩn ISO 17025 (Eurofins/SGS).</li>
+                <li>Đóng bao kraft 25kg lót PE, giao hàng FOB Cái Mép hoặc TP.HCM.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+    <record id="b2b_demo_buy_coconut_milk" model="b2b.buy.request">
+        <field name="name">Cần mua 40 tấn Nước cốt dừa đóng phuy vô trùng (Aseptic Drum 200kg) cho F&amp;B</field>
+        <field name="category_id" ref="b2b_cat_agriculture" />
+        <field name="buyer_partner_id" ref="b2b_company_mekong_agro" />
+        <field name="quantity_needed">40</field>
+        <field name="unit_label">Tấn</field>
+        <field name="trade_scope">nationwide</field>
+        <field name="delivery_location">KCN Mỹ Tho, Tiền Giang</field>
+        <field name="state">open</field>
+        <field name="is_published" eval="True" />
+        <field name="image_main" type="base64" file="b2b_website/static/src/img/imagery/hero-container-ship.webp" />
+        <field name="description_html"><![CDATA[
+            <p>Tìm nhà máy chế biến dừa tại Bến Tre / Tiền Giang cung ứng nước cốt dừa nguyên chất 22–24% hàm lượng béo đóng phuy vô trùng phục vụ dây chuyền đồ uống đóng lon.</p>
+        ]]></field>
+        <field name="requirements_html"><![CDATA[
+            <ul>
+                <li>Hàm lượng béo 22–24%, pH 5.8–6.3, không chất bảo quản, không tẩy trắng.</li>
+                <li>Đóng túi Aseptic trong phuy thép 200kg, chứng nhận ISO 22000 / BRC / Halal.</li>
+                <li>Hỗ trợ giao hàng định kỳ 20 tấn/tháng về kho nhà máy tại Tiền Giang.</li>
+            </ul>
+        ]]></field>
+    </record>
+
+</odoo>

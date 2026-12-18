@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="s_b2b_hero_search" name="B2B Hero &amp; Search">
+        <section class="s_b2b_hero_search pt-4 pb-4" data-name="B2B Hero &amp; Search">
+            <div class="b2b_container">
+                <div class="b2b_hero_grid">
+                    <!-- Left Category Sidebar -->
+                    <aside class="b2b_hero_sidebar">
+                        <div class="b2b_sidebar_header">
+                            <span class="b2b_sidebar_title">Danh mục</span>
+                            <a href="/san-pham-can-ban" class="b2b_see_all_link">
+                                Xem tất cả <i class="fa fa-angle-right" />
+                            </a>
+                        </div>
+                        <ul class="b2b_hero_cat_list o_not_editable">
+                            <li class="b2b_loading_placeholder">Đang tải danh mục...</li>
+                        </ul>
+                    </aside>
+
+                    <!-- Right Hero Banner & Search -->
+                    <div class="b2b_hero_banner">
+                        <div class="b2b_hero_scrim" />
+                        <div class="b2b_hero_content">
+                            <div class="b2b_hero_eyebrow">SaigonTrade.vn • Giao thương B2B Việt Nam</div>
+                            <h1 class="b2b_hero_title">
+                                Nền tảng giao thương B2B hàng đầu tại Việt Nam
+                            </h1>
+
+                            <form action="/san-pham-can-ban" method="get" class="b2b_hero_search_wrap">
+                                <div class="b2b_hero_search_form">
+                                    <span class="b2b_hero_search_icon">
+                                        <i class="fa fa-search" />
+                                    </span>
+                                    <input type="search"
+                                        name="search"
+                                        class="b2b_hero_search_input"
+                                        placeholder="Tìm kiếm sản phẩm, danh mục hoặc nhà cung cấp..."
+                                        aria-label="Tìm kiếm sản phẩm, danh mục hoặc nhà cung cấp" />
+                                    <button type="button"
+                                        class="b2b_hero_adv_btn js_b2b_toggle_adv_filter">
+                                        <i class="fa fa-sliders" />
+                                        <span class="d-none d-md-inline">Bộ lọc nâng cao</span>
+                                        <i class="fa fa-angle-down" />
+                                    </button>
+                                    <button type="submit" class="b2b_hero_search_btn">
+                                        Tìm kiếm
+                                    </button>
+                                </div>
+                                <div class="b2b_hero_adv_panel d-none js_b2b_adv_panel o_not_editable">
+                                    <select name="category" class="form-select b2b_adv_select js_b2b_adv_cat">
+                                        <option value="">Tất cả ngành hàng</option>
+                                    </select>
+                                    <select name="scope" class="form-select b2b_adv_select">
+                                        <option value="">Mọi phạm vi cung ứng</option>
+                                        <option value="nationwide">Toàn quốc</option>
+                                        <option value="regional">Khu vực</option>
+                                        <option value="export">Xuất khẩu</option>
+                                    </select>
+                                </div>
+                            </form>
+
+                            <div class="b2b_hero_suggestions">
+                                <span class="b2b_suggestions_label">
+                                    <i class="fa fa-fire me-1" />Gợi ý tìm kiếm:
+                                </span>
+                                <div class="b2b_hero_keywords o_not_editable" />
+                            </div>
+                        </div>
+
+                        <!-- Bottom Quick Actions matching Stitch Screen 1 -->
+                        <div class="b2b_hero_quickbar">
+                            <a href="/san-pham-can-ban" class="b2b_quick_item">
+                                <i class="fa fa-shopping-cart" />
+                                <span>Mua sỉ ngay</span>
+                            </a>
+                            <a href="/doanh-nghiep" class="b2b_quick_item">
+                                <i class="fa fa-handshake-o" />
+                                <span>Kết nối nhà cung cấp</span>
+                            </a>
+                            <a href="/san-pham-can-mua" class="b2b_quick_item">
+                                <i class="fa fa-globe" />
+                                <span>Tìm đối tác tại Việt Nam</span>
+                            </a>
+                            <a href="/#b2b_footer" class="b2b_quick_item">
+                                <i class="fa fa-map-marker" />
+                                <span>Chi nhánh gần nhất</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

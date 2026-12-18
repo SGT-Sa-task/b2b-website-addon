@@ -1,0 +1,15 @@
+from . import (
+    b2b_buy_offer,
+    b2b_buy_request,
+    b2b_buy_request_image,
+    b2b_category,
+    b2b_company_content,
+    b2b_inquiry,
+    b2b_product_image,
+    b2b_product_spec,
+    b2b_promo_banner,
+    b2b_search_keyword,
+    product_template,
+    res_partner,
+    res_users,
+)

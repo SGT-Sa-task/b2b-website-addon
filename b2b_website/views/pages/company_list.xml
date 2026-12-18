@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="b2b_company_list_page" name="B2B Company Directory">
+        <t t-call="website.layout">
+            <div class="b2b_page_shell">
+                <div class="b2b_container">
+                    <nav class="b2b_breadcrumb" aria-label="Breadcrumb">
+                        <a href="/">Trang chủ</a>
+                        <i class="fa fa-angle-right" />
+                        <span>Doanh nghiệp</span>
+                    </nav>
+
+                    <div class="b2b_card_box p-4 mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div>
+                                <h1 class="h3 fw-bold mb-1">Danh bạ doanh nghiệp B2B</h1>
+                                <p class="text-muted small mb-0">
+                                    Kết nối với <strong><t t-out="total_count" /></strong> nhà sản
+                                    xuất và nhà phân phối uy tín
+                                </p>
+                            </div>
+                            <form action="/doanh-nghiep" method="get"
+                                class="d-flex flex-wrap align-items-center gap-2">
+                                <input type="search" name="search" t-att-value="search"
+                                    class="form-control b2b_input"
+                                    style="min-width: 240px;"
+                                    placeholder="Tìm tên công ty, ngành nghề, tỉnh thành..." />
+                                <label class="form-check-label small d-flex align-items-center gap-1 px-2">
+                                    <input type="checkbox" name="verified" value="1"
+                                        class="form-check-input"
+                                        t-att-checked="'checked' if verified == '1' else None" />
+                                    <span>Đã xác thực</span>
+                                </label>
+                                <button type="submit" class="b2b_btn_primary">
+                                    <i class="fa fa-search" />Tìm
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <t t-if="companies">
+                        <div class="b2b_company_cards_grid">
+                            <t t-foreach="companies" t-as="comp">
+                                <a t-att-href="comp.b2b_website_url or ('/doanh-nghiep/%s' % comp.id)"
+                                    class="b2b_company_dir_card b2b_card_box p-4">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <img t-att-src="('/web/image/res.partner/%s/image_128' % comp.id) if comp.image_128 else '/b2b_website/static/src/img/logos/icon-192.webp'"
+                                            t-att-alt="comp.name"
+                                            class="b2b_sidebar_company_logo" />
+                                        <div>
+                                            <h2 class="h6 fw-bold mb-1 b2b_clamp_2">
+                                                <t t-out="comp.name" />
+                                            </h2>
+                                            <t t-if="comp.b2b_verified">
+                                                <span class="b2b_badge_verified">
+                                                    <i class="fa fa-check-circle" />Doanh nghiệp đã xác thực
+                                                </span>
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <p class="small text-muted mb-3 b2b_clamp_2">
+                                        <t t-out="comp.b2b_slogan or comp.b2b_industry or 'Đối tác giao thương Saigon Trade B2B'" />
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center small text-muted pt-2 border-top">
+                                        <span>
+                                            <i class="fa fa-map-marker me-1" />
+                                            <t t-out="comp.city or 'Việt Nam'" />
+                                        </span>
+                                        <strong style="color: var(--b2b-navy);">
+                                            <t t-out="comp.b2b_product_count" /> sản phẩm
+                                        </strong>
+                                    </div>
+                                </a>
+                            </t>
+                        </div>
+                        <div class="mt-4 d-flex justify-content-center">
+                            <t t-call="website.pager" />
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="b2b_card_box p-5 text-center">
+                            <p class="mb-2 fw-semibold">Không tìm thấy doanh nghiệp phù hợp.</p>
+                            <a href="/doanh-nghiep" class="b2b_btn_outline">Xem tất cả doanh nghiệp</a>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,134 @@
+/* Snippet: s_b2b_promo_carousel (Agoda horizontal promo track + Brand Kit) */
+
+.s_b2b_promo_carousel {
+    background-color: var(--b2b-bg);
+
+    .b2b_promo_wrapper {
+        position: relative;
+    }
+
+    .b2b_promo_track {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        padding: 4px 2px 10px;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .b2b_promo_card {
+        flex: 0 0 calc((100% - 32px) / 3);
+        min-width: 280px;
+        border-radius: var(--b2b-radius-card);
+        overflow: hidden;
+        border: 1px solid var(--b2b-border);
+        background-color: var(--b2b-bg);
+        box-shadow: var(--b2b-shadow-card);
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--b2b-shadow-hover);
+            text-decoration: none;
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    .b2b_promo_caption {
+        padding: 14px 16px;
+        background-color: var(--b2b-bg);
+        border-top: 1px solid var(--b2b-border);
+
+        .b2b_promo_badge {
+            display: inline-block;
+            margin-bottom: 6px;
+            padding: 2px 8px;
+            border-radius: var(--b2b-radius-btn);
+            background-color: rgba(184, 30, 32, 0.1);
+            color: var(--b2b-accent);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .b2b_promo_title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--b2b-fg);
+            margin-bottom: 4px;
+        }
+
+        .b2b_promo_sub {
+            font-size: 13px;
+            color: var(--b2b-muted);
+            margin-bottom: 8px;
+        }
+
+        .b2b_promo_action {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--b2b-navy);
+        }
+    }
+
+    .b2b_promo_nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 3;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid var(--b2b-border);
+        background-color: #ffffff;
+        color: var(--b2b-navy);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover {
+            background-color: var(--b2b-accent);
+            border-color: var(--b2b-accent);
+            color: #ffffff;
+        }
+    }
+
+    .b2b_promo_prev {
+        left: -14px;
+    }
+
+    .b2b_promo_next {
+        right: -14px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .s_b2b_promo_carousel .b2b_promo_card {
+        flex: 0 0 calc((100% - 16px) / 2);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .s_b2b_promo_carousel {
+        .b2b_promo_card {
+            flex: 0 0 88%;
+        }
+
+        .b2b_promo_nav {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Homepage B2B Public Categories -->
+    <record id="b2b_cat_machinery" model="b2b.category">
+        <field name="name">Máy móc &amp; Thiết bị</field>
+        <field name="b2b_show_on_home" eval="True" />
+        <field name="b2b_icon_class">fa-cogs</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_cat_agriculture" model="b2b.category">
+        <field name="name">Nông sản &amp; Thực phẩm</field>
+        <field name="b2b_show_on_home" eval="True" />
+        <field name="b2b_icon_class">fa-leaf</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_cat_electronics" model="b2b.category">
+        <field name="name">Điện &amp; Điện tử</field>
+        <field name="b2b_show_on_home" eval="True" />
+        <field name="b2b_icon_class">fa-bolt</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="b2b_cat_chemicals" model="b2b.category">
+        <field name="name">Hóa chất &amp; Vật liệu</field>
+        <field name="b2b_show_on_home" eval="True" />
+        <field name="b2b_icon_class">fa-flask</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="b2b_cat_packaging" model="b2b.category">
+        <field name="name">Bao bì &amp; Đóng gói</field>
+        <field name="b2b_show_on_home" eval="True" />
+        <field name="b2b_icon_class">fa-cubes</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="b2b_cat_logistics" model="b2b.category">
+        <field name="name">Vận tải &amp; Logistics</field>
+        <field name="b2b_show_on_home" eval="True" />
+        <field name="b2b_icon_class">fa-ship</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="b2b_cat_construction" model="b2b.category">
+        <field name="name">Xây dựng &amp; Cơ khí</field>
+        <field name="b2b_show_on_home" eval="True" />
+        <field name="b2b_icon_class">fa-wrench</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="b2b_cat_apparel" model="b2b.category">
+        <field name="name">Dệt may &amp; Phụ liệu</field>
+        <field name="b2b_show_on_home" eval="True" />
+        <field name="b2b_icon_class">fa-tags</field>
+        <field name="sequence">80</field>
+    </record>
+
+    <!-- Search Suggestion Keywords -->
+    <record id="b2b_kw_packaging" model="b2b.search.keyword">
+        <field name="name">Bao bì công nghiệp</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_kw_rice" model="b2b.search.keyword">
+        <field name="name">Nông sản xuất khẩu</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_kw_valve" model="b2b.search.keyword">
+        <field name="name">Van công nghiệp</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="b2b_kw_logistics" model="b2b.search.keyword">
+        <field name="name">Vận tải container</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- Promotion Banners -->
+    <record id="b2b_promo_market_entry" model="b2b.promo.banner">
+        <field name="name">Ưu đãi kết nối nhà phân phối Q4</field>
+        <field name="badge_label">Ưu đãi quý IV/2026</field>
+        <field name="subtitle">Tiết kiệm đến 75% chi phí thâm nhập thị trường</field>
+        <field name="image" type="base64" file="b2b_website/static/src/img/imagery/about-port-ship.webp" />
+        <field name="target_url">/san-pham-can-ban</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="b2b_promo_logistics" model="b2b.promo.banner">
+        <field name="name">Hỗ trợ Logistics &amp; Kho bãi toàn quốc</field>
+        <field name="badge_label">Gói kết nối đại lý</field>
+        <field name="subtitle">Ưu đãi cước vận chuyển cho đơn hàng B2B đầu tiên</field>
+        <field name="image" type="base64" file="b2b_website/static/src/img/imagery/hero-container-ship.webp" />
+        <field name="target_url">/san-pham-can-ban</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="b2b_promo_wholesale" model="b2b.promo.banner">
+        <field name="name">Tuần lễ nguồn hàng giá sỉ trực tiếp</field>
+        <field name="badge_label">Hội chợ giao thương</field>
+        <field name="subtitle">Kết nối trực tiếp nhà sản xuất chuẩn xuất khẩu</field>
+        <field name="image" type="base64" file="b2b_website/static/src/img/imagery/news-featured.webp" />
+        <field name="target_url">/san-pham-can-ban</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Sample B2B Products across Highlight Groups -->
+    <record id="b2b_prod_valve" model="product.template">
+        <field name="name">Van giảm áp khí công nghiệp UltraVent 25</field>
+        <field name="default_code">UV-25-ES</field>
+        <field name="list_price">2450000</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_primary_category_id" ref="b2b_cat_machinery" />
+        <field name="b2b_is_featured_hero" eval="True" />
+        <field name="b2b_hero_tagline">Van công nghiệp Inox 316L chịu áp suất 16 bar cho dây chuyền nhà máy.</field>
+        <field name="b2b_highlight_group">trending</field>
+        <field name="b2b_moq">50 chiếc</field>
+        <field name="b2b_unit_label">/Chiếc</field>
+        <field name="b2b_spec_summary">Inox 316L, Áp suất 16 bar, Chuẩn ISO 9001</field>
+        <field name="b2b_supplier_name">Saigon Industrial Supply</field>
+        <field name="b2b_has_video" eval="True" />
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_machinery'))]" />
+    </record>
+    <record id="b2b_prod_sealer" model="product.template">
+        <field name="name">Máy dán thùng carton tự động T-602</field>
+        <field name="default_code">T-602-SERIES</field>
+        <field name="list_price">18900000</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_primary_category_id" ref="b2b_cat_packaging" />
+        <field name="b2b_is_featured_hero" eval="True" />
+        <field name="b2b_hero_tagline">Vận hành tự động tốc độ cao, tối ưu chi phí đóng gói cho khu công nghiệp.</field>
+        <field name="b2b_highlight_group">best_offer</field>
+        <field name="b2b_discount_percent">22</field>
+        <field name="b2b_moq">1 máy</field>
+        <field name="b2b_unit_label">/Bộ</field>
+        <field name="b2b_spec_summary">Tự động hoàn toàn, 220V/50Hz, Bảo hành 24 tháng</field>
+        <field name="b2b_supplier_name">VinaPack Tech</field>
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_packaging'))]" />
+    </record>
+    <record id="b2b_prod_rice" model="product.template">
+        <field name="name">Gạo ST25 xuất khẩu bao 25kg</field>
+        <field name="default_code">ST25-EXP-25</field>
+        <field name="list_price">680000</field>
+        <field name="sale_ok" eval="True" />
+        <field name="is_published" eval="True" />
+        <field name="b2b_is_sell_listing" eval="True" />
+        <field name="b2b_primary_category_id" ref="b2b_cat_agriculture" />
+        <field name="b2b_highlight_group">new_arrival</field>
+        <field name="b2b_moq">5 tấn</field>
+        <field name="b2b_unit_label">/Bao 25kg</field>
+        <field name="b2b_spec_summary">Độ ẩm &lt;14%, Tấm &lt;3%, Chứng nhận HACCP</field>
+        <field name="b2b_supplier_name">Mekong Agro Export</field>
+        <field name="b2b_category_ids" eval="[(4, ref('b2b_cat_agriculture'))]" />
+    </record>
+
+</odoo>

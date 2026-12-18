@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="b2b_company_content_list_view" model="ir.ui.view">
+        <field name="name">b2b.company.content.list</field>
+        <field name="model">b2b.company.content</field>
+        <field name="arch" type="xml">
+            <list string="Company Catalogs, Videos &amp; News">
+                <field name="sequence" widget="handle" />
+                <field name="partner_id" />
+                <field name="content_type" />
+                <field name="name" />
+                <field name="published_date" />
+                <field name="active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+    <record id="b2b_company_content_form_view" model="ir.ui.view">
+        <field name="name">b2b.company.content.form</field>
+        <field name="model">b2b.company.content</field>
+        <field name="arch" type="xml">
+            <form string="Company Content">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" />
+                            <field name="content_type" />
+                            <field name="name" />
+                            <field name="published_date" />
+                            <field name="sequence" />
+                            <field name="active" />
+                        </group>
+                        <group>
+                            <field name="cover_image" widget="image" />
+                            <field name="attachment_file" filename="attachment_filename"
+                                invisible="content_type != 'catalog'" />
+                            <field name="attachment_filename" invisible="1" />
+                            <field name="video_url" invisible="content_type != 'video'"
+                                placeholder="https://www.youtube.com/watch?v=..." />
+                        </group>
+                    </group>
+                    <group string="Summary">
+                        <field name="summary" nolabel="1" />
+                    </group>
+                    <group string="Article Body" invisible="content_type != 'news'">
+                        <field name="body_html" nolabel="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_b2b_company_contents" model="ir.actions.act_window">
+        <field name="name">Company Content (Catalog / Video / News)</field>
+        <field name="res_model">b2b.company.content</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

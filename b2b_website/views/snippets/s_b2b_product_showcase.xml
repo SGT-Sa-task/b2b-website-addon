@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="s_b2b_product_showcase" name="B2B Product Showcase">
+        <section id="b2b_products" class="s_b2b_product_showcase py-5"
+            data-name="B2B Product Showcase" data-limit="12">
+            <div class="b2b_container">
+                <div class="b2b_section_header">
+                    <h2 class="b2b_section_title">Sản phẩm tiêu biểu</h2>
+                    <a href="/san-pham-can-ban" class="b2b_see_all_link">
+                        Xem tất cả <i class="fa fa-angle-right" />
+                    </a>
+                </div>
+
+                <!-- 3 Large Featured Hero Product Cards matching Stitch Screen 1 -->
+                <div class="b2b_featured_hero_grid o_not_editable mb-4" />
+
+                <!-- Newest Catalog Header + Style 1 / Style 2 Grid -->
+                <div class="b2b_showcase_sub_header">
+                    <h3 class="h5 fw-bold mb-0">Danh mục sản phẩm mới cập nhật</h3>
+                    <a href="/san-pham-can-ban" class="b2b_see_all_link js_b2b_products_total">
+                        Xem tất cả sản phẩm <i class="fa fa-angle-right" />
+                    </a>
+                </div>
+                <div class="b2b_product_grid o_not_editable">
+                    <div class="small text-muted">Đang tải danh sách sản phẩm...</div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

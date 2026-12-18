@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="seq_b2b_buy_request" model="ir.sequence">
+        <field name="name">B2B Buy Request (RFQ)</field>
+        <field name="code">b2b.buy.request</field>
+        <field name="prefix">RFQ-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False" />
+    </record>
+
+    <record id="seq_b2b_buy_offer" model="ir.sequence">
+        <field name="name">B2B Supplier Offer</field>
+        <field name="code">b2b.buy.offer</field>
+        <field name="prefix">OFR-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False" />
+    </record>
+
+    <record id="seq_b2b_inquiry" model="ir.sequence">
+        <field name="name">B2B Inquiry</field>
+        <field name="code">b2b.inquiry</field>
+        <field name="prefix">INQ-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False" />
+    </record>
+
+</odoo>

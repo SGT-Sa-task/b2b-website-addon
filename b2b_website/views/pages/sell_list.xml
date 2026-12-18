@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="b2b_sell_list_page" name="B2B Sell Products List">
+        <t t-call="website.layout">
+            <div class="b2b_page_shell">
+                <div class="b2b_container">
+                    <nav class="b2b_breadcrumb" aria-label="Breadcrumb">
+                        <a href="/">Trang chủ</a>
+                        <i class="fa fa-angle-right" />
+                        <a href="/san-pham-can-ban">Sản phẩm cần bán</a>
+                        <t t-if="selected_category">
+                            <i class="fa fa-angle-right" />
+                            <span><t t-out="selected_category.name" /></span>
+                        </t>
+                    </nav>
+
+                    <div class="b2b_list_header b2b_card_box p-4 mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div>
+                                <h1 class="h3 fw-bold mb-1">Sản phẩm cần bán B2B</h1>
+                                <p class="text-muted small mb-0">
+                                    Tìm thấy <strong><t t-out="total_count" /></strong> sản phẩm từ
+                                    các nhà cung cấp &amp; nhà máy tại Việt Nam
+                                </p>
+                            </div>
+                            <form action="/san-pham-can-ban" method="get"
+                                class="d-flex flex-wrap gap-2">
+                                <t t-if="selected_category">
+                                    <input type="hidden" name="category"
+                                        t-att-value="selected_category.id" />
+                                </t>
+                                <t t-if="scope">
+                                    <input type="hidden" name="scope" t-att-value="scope" />
+                                </t>
+                                <t t-if="group">
+                                    <input type="hidden" name="group" t-att-value="group" />
+                                </t>
+                                <input type="search" name="search" t-att-value="search"
+                                    class="form-control b2b_input"
+                                    style="min-width: 260px;"
+                                    placeholder="Tìm sản phẩm, mã hàng, thông số..." />
+                                <select name="sort" class="form-select b2b_input"
+                                    style="width: auto;">
+                                    <option value="newest" t-att-selected="'selected' if sort == 'newest' else None">Mới nhất</option>
+                                    <option value="price_asc" t-att-selected="'selected' if sort == 'price_asc' else None">Giá tăng dần</option>
+                                    <option value="price_desc" t-att-selected="'selected' if sort == 'price_desc' else None">Giá giảm dần</option>
+                                </select>
+                                <button type="submit" class="b2b_btn_primary">
+                                    <i class="fa fa-search" />Lọc
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="b2b_sell_list_layout">
+                        <aside class="b2b_filter_sidebar b2b_card_box p-3">
+                            <div class="fw-bold mb-2">Danh mục ngành hàng</div>
+                            <ul class="b2b_filter_cat_list mb-4">
+                                <li>
+                                    <a t-attf-href="/san-pham-can-ban?search={{ search or '' }}"
+                                        t-attf-class="{{ 'active' if not selected_category else '' }}">
+                                        Tất cả danh mục
+                                    </a>
+                                </li>
+                                <t t-foreach="categories" t-as="cat">
+                                    <li>
+                                        <a t-attf-href="/san-pham-can-ban?category={{ cat.id }}&amp;search={{ search or '' }}"
+                                            t-attf-class="{{ 'active' if selected_category and selected_category.id == cat.id else '' }}">
+                                            <i t-attf-class="fa {{ cat.b2b_icon_class or 'fa-cube' }} me-2" />
+                                            <t t-out="cat.name" />
+                                        </a>
+                                    </li>
+                                </t>
+                            </ul>
+
+                            <div class="fw-bold mb-2">Phạm vi cung ứng</div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a t-attf-href="/san-pham-can-ban?category={{ selected_category.id if selected_category else '' }}&amp;search={{ search or '' }}"
+                                    t-attf-class="b2b_chip {{ 'active' if not scope else '' }}">Tất cả</a>
+                                <a t-attf-href="/san-pham-can-ban?scope=nationwide&amp;category={{ selected_category.id if selected_category else '' }}&amp;search={{ search or '' }}"
+                                    t-attf-class="b2b_chip {{ 'active' if scope == 'nationwide' else '' }}">Toàn quốc</a>
+                                <a t-attf-href="/san-pham-can-ban?scope=export&amp;category={{ selected_category.id if selected_category else '' }}&amp;search={{ search or '' }}"
+                                    t-attf-class="b2b_chip {{ 'active' if scope == 'export' else '' }}">Xuất khẩu</a>
+                            </div>
+                        </aside>
+
+                        <div>
+                            <t t-if="products">
+                                <div class="b2b_sell_cards_grid">
+                                    <t t-foreach="products" t-as="prod">
+                                        <a t-att-href="prod.website_url or ('/san-pham-can-ban/%s' % prod.id)"
+                                            class="b2b_sell_card b2b_card_box">
+                                            <div class="b2b_sell_card_img">
+                                                <img t-att-src="('/web/image/product.template/%s/image_512' % prod.id) if prod.image_128 else '/b2b_website/static/src/img/imagery/about-port-ship.webp'"
+                                                    t-att-alt="prod.name" loading="lazy" />
+                                                <t t-if="prod.b2b_discount_percent">
+                                                    <span class="b2b_sell_discount_tag">
+                                                        -<t t-out="prod.b2b_discount_percent" />%
+                                                    </span>
+                                                </t>
+                                            </div>
+                                            <div class="b2b_sell_card_body">
+                                                <div class="small text-muted mb-1 b2b_clamp_1">
+                                                    <t t-out="prod._get_b2b_supplier_display_name() or 'Saigon Trade Partner'" />
+                                                </div>
+                                                <h2 class="b2b_sell_card_title b2b_clamp_2">
+                                                    <t t-out="prod.name" />
+                                                </h2>
+                                                <div class="b2b_sell_card_price">
+                                                    <t t-out="format_price_range(prod)" />
+                                                </div>
+                                                <div class="small text-muted mt-1">
+                                                    <t t-if="prod.b2b_moq">
+                                                        MOQ: <strong><t t-out="prod.b2b_moq" /></strong>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </t>
+                                </div>
+                                <div class="mt-4 d-flex justify-content-center">
+                                    <t t-call="website.pager" />
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="b2b_card_box p-5 text-center">
+                                    <i class="fa fa-inbox fa-2x text-muted mb-2" />
+                                    <p class="mb-2 fw-semibold">
+                                        Chưa tìm thấy sản phẩm phù hợp với bộ lọc hiện tại.
+                                    </p>
+                                    <a href="/san-pham-can-ban" class="b2b_btn_outline">
+                                        Xem tất cả sản phẩm cần bán
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

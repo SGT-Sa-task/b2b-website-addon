@@ -1,0 +1,94 @@
+/* Snippet: s_b2b_category_grid (ExportersIndia 8x2 layout + Brand Kit) */
+
+.s_b2b_category_grid {
+    background-color: var(--b2b-bg);
+
+    .b2b_category_grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 14px;
+    }
+
+    .b2b_cat_card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 18px 10px;
+        min-height: 126px;
+        background-color: var(--b2b-bg);
+        border: 1px solid var(--b2b-border);
+        border-radius: var(--b2b-radius-card);
+        color: var(--b2b-fg);
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: var(--b2b-accent);
+            box-shadow: var(--b2b-shadow-hover);
+            color: var(--b2b-accent);
+            text-decoration: none;
+        }
+    }
+
+    .b2b_cat_icon_wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--b2b-radius-btn);
+        background-color: var(--b2b-surface);
+        color: var(--b2b-navy);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-bottom: 10px;
+
+        img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+    }
+
+    .b2b_cat_name {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    .b2b_cat_card_more {
+        background-color: rgba(184, 30, 32, 0.05);
+        border: 1px dashed var(--b2b-accent);
+        color: var(--b2b-accent);
+
+        .b2b_cat_icon_wrap {
+            background-color: var(--b2b-accent);
+            color: #ffffff;
+            border-radius: 50%;
+        }
+
+        &:hover {
+            background-color: var(--b2b-accent);
+            color: #ffffff;
+
+            .b2b_cat_icon_wrap {
+                background-color: #ffffff;
+                color: var(--b2b-accent);
+            }
+        }
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .s_b2b_category_grid .b2b_category_grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .s_b2b_category_grid .b2b_category_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

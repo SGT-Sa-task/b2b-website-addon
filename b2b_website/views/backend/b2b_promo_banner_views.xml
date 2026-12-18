@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="b2b_promo_banner_list_view" model="ir.ui.view">
+        <field name="name">b2b.promo.banner.list</field>
+        <field name="model">b2b.promo.banner</field>
+        <field name="arch" type="xml">
+            <list string="Promotion Banners">
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="badge_label" optional="show" />
+                <field name="partner_id" optional="show" />
+                <field name="show_on_homepage" widget="boolean_toggle" />
+                <field name="target_url" optional="hide" />
+                <field name="date_start" optional="show" />
+                <field name="date_end" optional="show" />
+                <field name="active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+    <record id="b2b_promo_banner_form_view" model="ir.ui.view">
+        <field name="name">b2b.promo.banner.form</field>
+        <field name="model">b2b.promo.banner</field>
+        <field name="arch" type="xml">
+            <form string="Promotion Banner">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="subtitle" />
+                            <field name="badge_label" placeholder="e.g. Ưu đãi quý IV/2026" />
+                            <field name="target_url" />
+                            <field name="partner_id" />
+                            <field name="show_on_homepage" />
+                            <field name="sequence" />
+                            <field name="active" />
+                        </group>
+                        <group>
+                            <field name="date_start" />
+                            <field name="date_end" />
+                            <field name="image" widget="image" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_b2b_promo_banners" model="ir.actions.act_window">
+        <field name="name">Promotion Banners</field>
+        <field name="res_model">b2b.promo.banner</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

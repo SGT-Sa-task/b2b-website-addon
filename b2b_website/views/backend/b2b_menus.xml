@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_b2b_website_root"
+        name="B2B Portal"
+        parent="website.menu_website_configuration"
+        sequence="50" />
+
+    <menuitem id="menu_b2b_sell_products"
+        name="Sell Products"
+        parent="menu_b2b_website_root"
+        action="action_b2b_sell_products"
+        sequence="10" />
+
+    <menuitem id="menu_b2b_buy_requests"
+        name="Buy Requests (RFQ)"
+        parent="menu_b2b_website_root"
+        action="action_b2b_buy_requests"
+        sequence="20" />
+
+    <menuitem id="menu_b2b_companies"
+        name="B2B Companies"
+        parent="menu_b2b_website_root"
+        action="action_b2b_companies"
+        sequence="30" />
+
+    <menuitem id="menu_b2b_company_contents"
+        name="Company Content"
+        parent="menu_b2b_website_root"
+        action="action_b2b_company_contents"
+        sequence="35" />
+
+    <menuitem id="menu_b2b_inquiries"
+        name="Inquiries &amp; Quotes"
+        parent="menu_b2b_website_root"
+        action="action_b2b_inquiries"
+        sequence="40" />
+
+    <menuitem id="menu_b2b_buy_offers"
+        name="Supplier Offers"
+        parent="menu_b2b_website_root"
+        action="action_b2b_buy_offers"
+        sequence="45" />
+
+    <menuitem id="menu_b2b_categories"
+        name="B2B Categories"
+        parent="menu_b2b_website_root"
+        action="action_b2b_categories"
+        sequence="50" />
+
+    <menuitem id="menu_b2b_promo_banners"
+        name="Promotion Banners"
+        parent="menu_b2b_website_root"
+        action="action_b2b_promo_banners"
+        sequence="60" />
+
+    <menuitem id="menu_b2b_search_keywords"
+        name="Search Suggestions"
+        parent="menu_b2b_website_root"
+        action="action_b2b_search_keywords"
+        sequence="70" />
+
+</odoo>

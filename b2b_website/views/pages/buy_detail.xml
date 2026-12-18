@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="b2b_buy_detail_page" name="B2B Buy Request Detail">
+        <t t-call="website.layout">
+            <div class="b2b_page_shell b2b_buy_detail_wrap"
+                t-att-data-buy-request-id="buy_request.id">
+                <div class="b2b_container">
+                    <!-- Breadcrumb -->
+                    <nav class="b2b_breadcrumb" aria-label="Breadcrumb">
+                        <a href="/">Trang chủ</a>
+                        <i class="fa fa-angle-right" />
+                        <a href="/san-pham-can-mua">Sản phẩm cần mua</a>
+                        <t t-if="buy_request.category_id">
+                            <i class="fa fa-angle-right" />
+                            <a t-attf-href="/san-pham-can-mua?category={{ buy_request.category_id.id }}">
+                                <t t-out="buy_request.category_id.name" />
+                            </a>
+                        </t>
+                        <i class="fa fa-angle-right" />
+                        <span><t t-out="buy_request.name" /></span>
+                    </nav>
+
+                    <div class="b2b_detail_3col">
+                        <!-- Left: Reference Images -->
+                        <aside class="b2b_card_box p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-semibold text-muted">
+                                    <t t-out="buy_request.code" />
+                                </span>
+                                <button type="button"
+                                    class="b2b_btn_outline btn-sm js_b2b_share_btn"
+                                    aria-label="Chia sẻ yêu cầu mua hàng">
+                                    <i class="fa fa-share-alt" />Chia sẻ
+                                </button>
+                            </div>
+                            <t t-set="main_img"
+                                t-value="('/web/image/b2b.buy.request/%s/image_main' % buy_request.id) if buy_request.image_main else '/b2b_website/static/src/img/imagery/about-port-ship.webp'" />
+                            <div class="b2b_gallery_main_stage">
+                                <img t-att-src="main_img"
+                                    t-att-alt="buy_request.name"
+                                    class="js_b2b_gallery_main_img" />
+                            </div>
+                            <div class="b2b_gallery_thumbs mt-3">
+                                <button type="button"
+                                    class="b2b_thumb_btn active js_b2b_thumb_btn"
+                                    t-att-data-img-src="main_img">
+                                    <img t-att-src="main_img" t-att-alt="buy_request.name" />
+                                </button>
+                                <t t-foreach="gallery_images" t-as="gimg">
+                                    <t t-set="gsrc"
+                                        t-value="'/web/image/b2b.buy.request.image/%s/image_1920' % gimg.id" />
+                                    <button type="button"
+                                        class="b2b_thumb_btn js_b2b_thumb_btn"
+                                        t-att-data-img-src="gsrc">
+                                        <img t-att-src="gsrc"
+                                            t-att-alt="gimg.name or buy_request.name" />
+                                    </button>
+                                </t>
+                            </div>
+                        </aside>
+
+                        <!-- Center: RFQ Details & Requirements -->
+                        <section>
+                            <div class="b2b_card_box p-4 mb-4">
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                    <span class="b2b_badge_buy">Cần mua</span>
+                                    <span class="b2b_badge_sell">
+                                        <t t-if="buy_request.trade_scope == 'international'">Quốc tế</t>
+                                        <t t-elif="buy_request.trade_scope == 'regional'">Khu vực</t>
+                                        <t t-else="">Toàn quốc</t>
+                                    </span>
+                                    <span t-attf-class="{{ 'b2b_badge_valid' if is_accepting else 'b2b_badge_expired' }}">
+                                        <t t-if="is_accepting">Còn hiệu lực</t>
+                                        <t t-else="">Đã đóng / Hết hạn</t>
+                                    </span>
+                                </div>
+
+                                <h1 class="h3 fw-bold mb-3">
+                                    <t t-out="buy_request.name" />
+                                </h1>
+
+                                <div class="b2b_meta_kv_grid">
+                                    <div class="b2b_meta_kv_item">
+                                        <span class="text-muted small">Trạng thái yêu cầu</span>
+                                        <strong t-attf-style="color: {{ '#146c43' if is_accepting else '#842029' }};">
+                                            <t t-if="is_accepting">Đang tiếp nhận chào giá</t>
+                                            <t t-else="">Ngừng nhận chào giá</t>
+                                        </strong>
+                                    </div>
+                                    <div class="b2b_meta_kv_item">
+                                        <span class="text-muted small">Ngày đăng / Hết hạn</span>
+                                        <strong>
+                                            <t t-out="buy_request.date_published.strftime('%d/%m/%Y') if buy_request.date_published else '—'" />
+                                            <t t-if="buy_request.date_expiry">
+                                                - <t t-out="buy_request.date_expiry.strftime('%d/%m/%Y')" />
+                                            </t>
+                                        </strong>
+                                    </div>
+                                    <div class="b2b_meta_kv_item">
+                                        <span class="text-muted small">Khu vực giao nhận</span>
+                                        <strong><t t-out="buy_request.delivery_location or 'Toàn quốc'" /></strong>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 p-3 rounded border bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div>
+                                        <span class="small text-muted">Số lượng cần mua:</span>
+                                        <strong class="ms-2 fs-5" style="color: var(--b2b-accent);">
+                                            <t t-out="int(buy_request.quantity_needed) if float(buy_request.quantity_needed).is_integer() else buy_request.quantity_needed" />
+                                            <t t-out="buy_request.unit_label" />
+                                        </strong>
+                                    </div>
+                                    <span class="small text-muted">
+                                        Đã nhận: <strong><t t-out="buy_request.offer_count" /></strong> chào giá
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="b2b_card_box p-4 mb-4">
+                                <h2 class="h5 fw-bold mb-3">Mô tả sản phẩm cần mua</h2>
+                                <div class="b2b_rich_html" t-out="buy_request.description_html" />
+                            </div>
+
+                            <div class="b2b_card_box p-4">
+                                <h3 class="h5 fw-bold mb-3">Yêu cầu chi tiết đối với nhà cung cấp</h3>
+                                <div class="b2b_rich_html" t-out="buy_request.requirements_html" />
+                            </div>
+                        </section>
+
+                        <!-- Right: Buyer Company Sidebar + Send Offer CTA -->
+                        <aside>
+                            <div class="b2b_card_box p-4">
+                                <t t-if="buyer">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <img t-att-src="('/web/image/res.partner/%s/image_128' % buyer.id) if buyer.image_128 else '/b2b_website/static/src/img/logos/icon-192.webp'"
+                                            t-att-alt="buyer.name"
+                                            class="b2b_sidebar_company_logo" />
+                                        <div>
+                                            <a t-att-href="buyer.b2b_website_url or ('/doanh-nghiep/%s' % buyer.id)"
+                                                class="text-decoration-none">
+                                                <h2 class="h6 fw-bold mb-1" style="color: var(--b2b-fg);">
+                                                    <t t-out="buyer.name" />
+                                                </h2>
+                                            </a>
+                                            <t t-if="buyer.b2b_verified">
+                                                <span class="b2b_badge_verified">
+                                                    <i class="fa fa-check-circle" />Đã xác thực
+                                                </span>
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <ul class="list-unstyled small text-muted mb-3 d-grid gap-2">
+                                        <t t-if="buyer.country_id or buyer.city">
+                                            <li>
+                                                <strong class="text-dark">Quốc gia:</strong>
+                                                <t t-out="buyer.country_id.name or 'Việt Nam'" />
+                                                <t t-if="buyer.city"> (<t t-out="buyer.city" />)</t>
+                                            </li>
+                                        </t>
+                                        <t t-if="buyer.b2b_founded_year">
+                                            <li>
+                                                <strong class="text-dark">Năm thành lập:</strong>
+                                                <t t-out="buyer.b2b_founded_year" />
+                                                <t t-if="buyer.b2b_sgt_tenure_years">
+                                                    (<t t-out="buyer.b2b_sgt_tenure_years" /> năm SGT)
+                                                </t>
+                                            </li>
+                                        </t>
+                                        <t t-if="buyer.b2b_industry">
+                                            <li>
+                                                <strong class="text-dark">Ngành nghề:</strong>
+                                                <t t-out="buyer.b2b_industry" />
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </t>
+
+                                <div class="d-grid gap-2">
+                                    <t t-if="is_accepting">
+                                        <button type="button"
+                                            class="b2b_btn_primary w-100"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#b2bBuyOfferModal">
+                                            <i class="fa fa-paper-plane" />Gửi chào giá ngay
+                                        </button>
+                                    </t>
+                                    <t t-else="">
+                                        <button type="button"
+                                            class="btn btn-secondary w-100"
+                                            disabled="disabled">
+                                            Yêu cầu đã đóng / Hết hạn
+                                        </button>
+                                    </t>
+                                    <a href="tel:+84939632525" class="b2b_btn_outline w-100">
+                                        <i class="fa fa-phone" />Gọi 0939 632 525
+                                    </a>
+                                    <t t-if="buyer">
+                                        <a t-att-href="(buyer.b2b_website_url or ('/doanh-nghiep/%s' % buyer.id)) + '#yeu-cau-bao-gia'"
+                                            class="b2b_btn_navy w-100">
+                                            Liên hệ doanh nghiệp
+                                        </a>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <t t-call="b2b_website.b2b_consultant_box" />
+                        </aside>
+                    </div>
+                </div>
+
+                <!-- Supplier Offer Modal -->
+                <div class="modal fade" id="b2bBuyOfferModal" tabindex="-1"
+                    aria-labelledby="b2bBuyOfferModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content b2b_modal_content">
+                            <div class="modal-header b2b_modal_header">
+                                <div>
+                                    <h5 class="modal-title fw-bold" id="b2bBuyOfferModalLabel">
+                                        Gửi chào giá cho yêu cầu <t t-out="buy_request.code" />
+                                    </h5>
+                                    <div class="small opacity-75">
+                                        <t t-out="buy_request.name" />
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-close btn-close-white"
+                                    data-bs-dismiss="modal" aria-label="Đóng" />
+                            </div>
+                            <form class="js_b2b_buy_offer_form"
+                                t-att-data-buy-request-id="buy_request.id">
+                                <div class="modal-body p-4">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">
+                                                Tên công ty nhà cung cấp <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="text" name="supplier_company_name"
+                                                required="required" class="form-control b2b_input"
+                                                placeholder="VD: Công ty TNHH Thiết bị ABC" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">
+                                                Người liên hệ <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="text" name="contact_name"
+                                                required="required" class="form-control b2b_input"
+                                                placeholder="Họ và tên" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">
+                                                Email doanh nghiệp <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="email" name="contact_email"
+                                                required="required" class="form-control b2b_input"
+                                                placeholder="sales@congty.vn" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">
+                                                Số điện thoại
+                                            </label>
+                                            <input type="tel" name="contact_phone"
+                                                class="form-control b2b_input"
+                                                placeholder="09xx xxx xxx" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">
+                                                Đơn giá / Tổng giá dự kiến
+                                            </label>
+                                            <input type="text" name="quoted_price"
+                                                class="form-control b2b_input"
+                                                placeholder="VD: 68.000.000₫ / bộ" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">
+                                                Tiến độ giao hàng dự kiến
+                                            </label>
+                                            <input type="text" name="delivery_lead_time"
+                                                class="form-control b2b_input"
+                                                placeholder="VD: 7-10 ngày tại KCN Hiệp Phước" />
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label small fw-semibold">
+                                                Nội dung chào giá &amp; năng lực đáp ứng <span class="text-danger">*</span>
+                                            </label>
+                                            <textarea name="proposal_message" rows="3"
+                                                required="required" class="form-control b2b_input"
+                                                placeholder="Nêu rõ xuất xứ thiết bị, CO/CQ, bảo hành và điều khoản thanh toán..." />
+                                        </div>
+                                    </div>
+                                    <div class="js_b2b_form_feedback mt-3" />
+                                </div>
+                                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                                    <button type="button" class="btn btn-light"
+                                        data-bs-dismiss="modal">Đóng</button>
+                                    <button type="submit" class="b2b_btn_primary">
+                                        <i class="fa fa-paper-plane" />Xác nhận gửi chào giá
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

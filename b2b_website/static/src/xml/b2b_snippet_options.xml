@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="b2b_website.B2BHeroSearchOption">
+        <BuilderRow label.translate="Sidebar ngành hàng">
+            <BuilderSelect>
+                <BuilderSelectItem classAction="''">Hiện Sidebar</BuilderSelectItem>
+                <BuilderSelectItem classAction="'b2b_hide_sidebar'">Ẩn Sidebar</BuilderSelectItem>
+            </BuilderSelect>
+        </BuilderRow>
+        <BuilderRow label.translate="Từ khóa gợi ý">
+            <BuilderSelect>
+                <BuilderSelectItem classAction="''">Hiện gợi ý</BuilderSelectItem>
+                <BuilderSelectItem classAction="'b2b_hide_keywords'">Ẩn gợi ý</BuilderSelectItem>
+            </BuilderSelect>
+        </BuilderRow>
+    </t>
+
+    <t t-name="b2b_website.B2BProductShowcaseOption">
+        <BuilderRow label.translate="Kiểu hiển thị sản phẩm">
+            <BuilderSelect>
+                <BuilderSelectItem classAction="''">Kiểu 1: Lưới thẻ dọc (6 cột)</BuilderSelectItem>
+                <BuilderSelectItem classAction="'b2b_showcase_style_2'">Kiểu 2: Danh sách ngang (3 cột)</BuilderSelectItem>
+            </BuilderSelect>
+        </BuilderRow>
+    </t>
+
+</templates>

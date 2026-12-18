@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="b2b_category_list_view" model="ir.ui.view">
+        <field name="name">b2b.category.list</field>
+        <field name="model">b2b.category</field>
+        <field name="arch" type="xml">
+            <list string="B2B Categories">
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="parent_id" optional="show" />
+                <field name="b2b_icon_class" optional="show" />
+                <field name="b2b_show_on_home" widget="boolean_toggle" />
+                <field name="website_id" optional="hide" />
+                <field name="active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+    <record id="b2b_category_form_view" model="ir.ui.view">
+        <field name="name">b2b.category.form</field>
+        <field name="model">b2b.category</field>
+        <field name="arch" type="xml">
+            <form string="B2B Category">
+                <sheet>
+                    <group>
+                        <group string="Category Info">
+                            <field name="name" />
+                            <field name="parent_id" />
+                            <field name="sequence" />
+                            <field name="website_id" />
+                            <field name="active" />
+                        </group>
+                        <group string="B2B Homepage Display">
+                            <field name="b2b_show_on_home" />
+                            <field name="b2b_icon_class" placeholder="fa-cogs" />
+                            <field name="b2b_icon_image" widget="image" class="oe_avatar" />
+                            <field name="website_url" readonly="1" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_b2b_categories" model="ir.actions.act_window">
+        <field name="name">B2B Categories</field>
+        <field name="res_model">b2b.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

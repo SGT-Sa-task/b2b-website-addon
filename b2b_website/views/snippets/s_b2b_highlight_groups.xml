@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="s_b2b_highlight_groups" name="B2B Highlight Groups">
+        <section id="b2b_highlights" class="s_b2b_highlight_groups py-5"
+            data-name="B2B Highlight Groups">
+            <div class="b2b_container">
+                <div class="b2b_highlight_columns o_not_editable">
+                    <div class="b2b_highlight_col" data-group="trending">
+                        <div class="b2b_hl_header">
+                            <div>
+                                <h3 class="b2b_hl_title">TOP TRENDING</h3>
+                                <div class="b2b_hl_sub">Sản phẩm xu hướng trên thị trường</div>
+                            </div>
+                            <a href="/san-pham-can-ban?group=trending" class="b2b_see_all_link">Xem tất cả</a>
+                        </div>
+                        <div class="b2b_hl_banner_strip">Nguồn cung công nghiệp chủ lực 2026</div>
+                        <div class="b2b_hl_items" />
+                        <div class="b2b_hl_dots" />
+                    </div>
+
+                    <div class="b2b_highlight_col" data-group="best_offer">
+                        <div class="b2b_hl_header">
+                            <div>
+                                <h3 class="b2b_hl_title">GIÁ TỐT NHẤT</h3>
+                                <div class="b2b_hl_sub">Ưu đãi giá sỉ tốt nhất cho doanh nghiệp</div>
+                            </div>
+                            <a href="/san-pham-can-ban?group=best_offer" class="b2b_see_all_link">Xem tất cả</a>
+                        </div>
+                        <div class="b2b_hl_banner_strip">Chiết khấu trực tiếp từ nhà máy</div>
+                        <div class="b2b_hl_items" />
+                        <div class="b2b_hl_dots" />
+                    </div>
+
+                    <div class="b2b_highlight_col" data-group="new_arrival">
+                        <div class="b2b_hl_header">
+                            <div>
+                                <h3 class="b2b_hl_title">SẢN PHẨM MỚI</h3>
+                                <div class="b2b_hl_sub">Cập nhật mới nhất cho chuỗi cung ứng</div>
+                            </div>
+                            <a href="/san-pham-can-ban?group=new_arrival" class="b2b_see_all_link">Xem tất cả</a>
+                        </div>
+                        <div class="b2b_hl_banner_strip">Nhà cung cấp mới gia nhập tuần này</div>
+                        <div class="b2b_hl_items" />
+                        <div class="b2b_hl_dots" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

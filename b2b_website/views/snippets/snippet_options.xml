@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Register B2B Snippets in Odoo 19 Website Builder Palette -->
+    <template id="b2b_snippets_register" inherit_id="website.snippets"
+        name="B2B Website Snippets Register">
+        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
+            <t t-snippet="b2b_website.s_b2b_hero_search"
+                string="B2B Hero &amp; Search"
+                t-thumbnail="/b2b_website/static/src/img/logos/icon-192.webp" />
+            <t t-snippet="b2b_website.s_b2b_category_grid"
+                string="B2B Category Grid"
+                t-thumbnail="/b2b_website/static/src/img/logos/icon-192.webp" />
+            <t t-snippet="b2b_website.s_b2b_product_showcase"
+                string="B2B Product Showcase"
+                t-thumbnail="/b2b_website/static/src/img/logos/icon-192.webp" />
+            <t t-snippet="b2b_website.s_b2b_highlight_groups"
+                string="B2B Highlight Groups"
+                t-thumbnail="/b2b_website/static/src/img/logos/icon-192.webp" />
+            <t t-snippet="b2b_website.s_b2b_promo_carousel"
+                string="B2B Promo Carousel"
+                t-thumbnail="/b2b_website/static/src/img/logos/icon-192.webp" />
+        </xpath>
+    </template>
+
+</odoo>

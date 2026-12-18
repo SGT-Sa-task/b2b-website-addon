@@ -10,7 +10,7 @@
             'default_is_company': True,
             'default_company_type': 'company',
             'list_view_ref': 'b2b_trade_portal.b2b_partner_list_view',
-        }</field>
+            }</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Tạo hồ sơ doanh nghiệp B2B mới
@@ -29,7 +29,7 @@
         <field name="context">{
             'default_trade_type': 'sell',
             'list_view_ref': 'b2b_trade_portal.b2b_product_template_list_view',
-        }</field>
+            }</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Tạo tin giao dịch B2B mới
@@ -49,7 +49,7 @@
             'default_trade_type': 'sell',
             'default_is_storable': True,
             'list_view_ref': 'b2b_trade_portal.b2b_product_template_list_view',
-        }</field>
+            }</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Tạo tin Cần bán mới
@@ -68,7 +68,7 @@
         <field name="context">{
             'default_trade_type': 'buy',
             'list_view_ref': 'b2b_trade_portal.b2b_product_template_list_view',
-        }</field>
+            }</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Tạo tin Cần mua mới
@@ -87,7 +87,7 @@
         <field name="context">{
             'default_trade_type': 'transport',
             'list_view_ref': 'b2b_trade_portal.b2b_product_template_list_view',
-        }</field>
+            }</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Tạo tin Vận tải mới
@@ -99,61 +99,67 @@
     </record>
 
     <menuitem id="menu_b2b_trade_root"
-              name="Sàn B2B"
-              web_icon="b2b_trade_portal,static/description/icon.png"
-              groups="group_b2b_trade_user"
-              sequence="55"/>
+        name="Sàn B2B"
+        web_icon="b2b_trade_portal,static/description/icon.png"
+        groups="group_b2b_trade_user"
+        sequence="55" />
 
     <menuitem id="menu_b2b_companies"
-              name="Doanh nghiệp B2B"
-              parent="menu_b2b_trade_root"
-              action="action_b2b_companies"
-              sequence="10"/>
+        name="Doanh nghiệp B2B"
+        parent="menu_b2b_trade_root"
+        action="action_b2b_companies"
+        sequence="10" />
 
     <menuitem id="menu_b2b_posts"
-              name="Tin giao dịch B2B"
-              parent="menu_b2b_trade_root"
-              sequence="20"/>
+        name="Tin giao dịch B2B"
+        parent="menu_b2b_trade_root"
+        sequence="20" />
 
     <menuitem id="menu_b2b_posts_all"
-              name="Tất cả tin B2B"
-              parent="menu_b2b_posts"
-              action="action_b2b_products_all"
-              sequence="10"/>
+        name="Tất cả tin B2B"
+        parent="menu_b2b_posts"
+        action="action_b2b_products_all"
+        sequence="10" />
 
     <menuitem id="menu_b2b_posts_sell"
-              name="Tin Cần bán"
-              parent="menu_b2b_posts"
-              action="action_b2b_products_sell"
-              sequence="20"/>
+        name="Tin Cần bán"
+        parent="menu_b2b_posts"
+        action="action_b2b_products_sell"
+        sequence="20" />
 
     <menuitem id="menu_b2b_posts_buy"
-              name="Tin Cần mua"
-              parent="menu_b2b_posts"
-              action="action_b2b_products_buy"
-              sequence="30"/>
+        name="Tin Cần mua"
+        parent="menu_b2b_posts"
+        action="action_b2b_products_buy"
+        sequence="30" />
 
     <menuitem id="menu_b2b_posts_transport"
-              name="Tin Vận tải"
-              parent="menu_b2b_posts"
-              action="action_b2b_products_transport"
-              sequence="40"/>
+        name="Tin Vận tải"
+        parent="menu_b2b_posts"
+        action="action_b2b_products_transport"
+        sequence="40" />
+
+    <menuitem id="menu_b2b_inquiries"
+        name="Yêu cầu báo giá (RFQ)"
+        parent="menu_b2b_trade_root"
+        action="action_b2b_inquiries"
+        sequence="30" />
 
     <menuitem id="menu_b2b_config"
-              name="Cấu hình B2B"
-              parent="menu_b2b_trade_root"
-              groups="group_b2b_trade_manager"
-              sequence="90"/>
+        name="Cấu hình B2B"
+        parent="menu_b2b_trade_root"
+        groups="group_b2b_trade_manager"
+        sequence="90" />
 
     <menuitem id="menu_b2b_public_categories"
-              name="Danh mục B2B"
-              parent="menu_b2b_config"
-              action="website_sale.product_public_category_action"
-              sequence="10"/>
+        name="Danh mục B2B"
+        parent="menu_b2b_config"
+        action="website_sale.product_public_category_action"
+        sequence="10" />
 
     <menuitem id="menu_b2b_product_tags"
-              name="Thẻ lọc nhanh"
-              parent="menu_b2b_config"
-              action="product.product_tag_action"
-              sequence="20"/>
+        name="Thẻ lọc nhanh"
+        parent="menu_b2b_config"
+        action="product.product_tag_action"
+        sequence="20" />
 </odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="s_b2b_promo_carousel" name="B2B Promotion Carousel">
+        <section id="b2b_promotions" class="s_b2b_promo_carousel py-5"
+            data-name="B2B Promotion Carousel">
+            <div class="b2b_container">
+                <div class="b2b_section_header">
+                    <h2 class="b2b_section_title">Chương trình ưu đãi &amp; khuyến mãi</h2>
+                    <a href="/#b2b_promotions" class="b2b_see_all_link">
+                        Xem tất cả <i class="fa fa-angle-right" />
+                    </a>
+                </div>
+                <div class="b2b_promo_wrapper o_not_editable">
+                    <button type="button"
+                        class="b2b_promo_nav b2b_promo_prev"
+                        aria-label="Khuyến mãi trước">
+                        <i class="fa fa-angle-left" />
+                    </button>
+                    <div class="b2b_promo_track">
+                        <div class="small text-muted p-3">Đang tải chương trình ưu đãi...</div>
+                    </div>
+                    <button type="button"
+                        class="b2b_promo_nav b2b_promo_next"
+                        aria-label="Khuyến mãi tiếp theo">
+                        <i class="fa fa-angle-right" />
+                    </button>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

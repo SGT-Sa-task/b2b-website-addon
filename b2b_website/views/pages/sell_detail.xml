@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="b2b_sell_detail_page" name="B2B Sell Product Detail">
+        <t t-call="website.layout">
+            <div class="b2b_page_shell b2b_sell_detail_wrap"
+                t-att-data-product-id="product.id"
+                t-att-data-company-id="company.id if company else ''">
+                <div class="b2b_container">
+                    <!-- Breadcrumb -->
+                    <nav class="b2b_breadcrumb" aria-label="Breadcrumb">
+                        <a href="/">Trang chủ</a>
+                        <i class="fa fa-angle-right" />
+                        <a href="/san-pham-can-ban">Sản phẩm cần bán</a>
+                        <t t-if="product.b2b_primary_category_id">
+                            <i class="fa fa-angle-right" />
+                            <a t-attf-href="/san-pham-can-ban?category={{ product.b2b_primary_category_id.id }}">
+                                <t t-out="product.b2b_primary_category_id.name" />
+                            </a>
+                        </t>
+                        <i class="fa fa-angle-right" />
+                        <span><t t-out="product.name" /></span>
+                    </nav>
+
+                    <div class="b2b_detail_3col">
+                        <!-- Left: Product Image Gallery -->
+                        <aside class="b2b_card_box p-3 b2b_gallery_panel">
+                            <div class="d-flex justify-content-end mb-2">
+                                <button type="button"
+                                    class="b2b_btn_outline btn-sm js_b2b_share_btn"
+                                    aria-label="Chia sẻ sản phẩm">
+                                    <i class="fa fa-share-alt" />Chia sẻ
+                                </button>
+                            </div>
+                            <t t-set="main_img"
+                                t-value="('/web/image/product.template/%s/image_1920' % product.id) if product.image_128 else '/b2b_website/static/src/img/imagery/about-port-ship.webp'" />
+                            <div class="b2b_gallery_main_stage">
+                                <img t-att-src="main_img"
+                                    t-att-alt="product.name"
+                                    class="js_b2b_gallery_main_img" />
+                            </div>
+                            <div class="b2b_gallery_thumbs mt-3">
+                                <button type="button"
+                                    class="b2b_thumb_btn active js_b2b_thumb_btn"
+                                    t-att-data-img-src="main_img">
+                                    <img t-att-src="main_img" t-att-alt="product.name" />
+                                </button>
+                                <t t-foreach="gallery_images" t-as="gimg">
+                                    <t t-set="gsrc"
+                                        t-value="'/web/image/b2b.product.image/%s/image_1920' % gimg.id" />
+                                    <button type="button"
+                                        class="b2b_thumb_btn js_b2b_thumb_btn"
+                                        t-att-data-img-src="gsrc">
+                                        <img t-att-src="gsrc"
+                                            t-att-alt="gimg.name or product.name" />
+                                    </button>
+                                </t>
+                            </div>
+                        </aside>
+
+                        <!-- Center: Price, Specs & Description -->
+                        <section class="b2b_sell_center">
+                            <div class="b2b_card_box p-4 mb-4">
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                    <span class="b2b_badge_sell">Cần bán</span>
+                                    <span class="b2b_badge_buy">
+                                        <t t-if="product.b2b_trade_scope == 'export'">Xuất khẩu</t>
+                                        <t t-elif="product.b2b_trade_scope == 'regional'">Khu vực</t>
+                                        <t t-else="">Toàn quốc</t>
+                                    </span>
+                                    <span t-attf-class="{{ 'b2b_badge_valid' if is_valid else 'b2b_badge_expired' }}">
+                                        <t t-if="is_valid">Còn hiệu lực</t>
+                                        <t t-else="">Hết hạn</t>
+                                    </span>
+                                </div>
+
+                                <h1 class="h3 fw-bold mb-3">
+                                    <t t-out="product.name" />
+                                </h1>
+
+                                <div class="b2b_price_highlight_box p-3 mb-3">
+                                    <div class="small text-muted mb-1">
+                                        Khoảng giá tham khảo
+                                        <t t-if="product.b2b_price_note">
+                                            (<t t-out="product.b2b_price_note" />)
+                                        </t>
+                                    </div>
+                                    <div class="b2b_price_range_val mb-2">
+                                        <t t-out="format_price_range(product)" />
+                                    </div>
+                                    <a href="#bao-gia-nhanh" class="b2b_btn_primary">
+                                        <i class="fa fa-file-text-o" />Nhận báo giá theo khối lượng
+                                    </a>
+                                </div>
+
+                                <div class="b2b_meta_kv_grid">
+                                    <div class="b2b_meta_kv_item">
+                                        <span class="text-muted small">Số lượng tối thiểu (MOQ)</span>
+                                        <strong><t t-out="product.b2b_moq or 'Thỏa thuận'" /></strong>
+                                    </div>
+                                    <div class="b2b_meta_kv_item">
+                                        <span class="text-muted small">Nhà cung cấp</span>
+                                        <t t-if="company">
+                                            <a t-att-href="company.b2b_website_url or ('/doanh-nghiep/%s' % company.id)"
+                                                class="fw-bold text-decoration-none"
+                                                style="color: var(--b2b-navy);">
+                                                <t t-out="company.name" />
+                                            </a>
+                                        </t>
+                                        <t t-else="">
+                                            <strong><t t-out="product._get_b2b_supplier_display_name() or 'Saigon Trade'" /></strong>
+                                        </t>
+                                    </div>
+                                    <div class="b2b_meta_kv_item">
+                                        <span class="text-muted small">Ngày đăng / Hết hạn</span>
+                                        <strong>
+                                            <t t-out="product.b2b_date_published.strftime('%d/%m/%Y') if product.b2b_date_published else 'Đang cập nhật'" />
+                                            <t t-if="product.b2b_date_expiry">
+                                                - <t t-out="product.b2b_date_expiry.strftime('%d/%m/%Y')" />
+                                            </t>
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Technical Specs Table -->
+                            <div class="b2b_card_box p-4 mb-4">
+                                <h2 class="h5 fw-bold mb-3">Bảng thông số</h2>
+                                <t t-if="specs">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered b2b_spec_table mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 34%;">Thông số kỹ thuật</th>
+                                                    <th>Giá trị tiêu chuẩn</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="specs" t-as="spec">
+                                                    <tr>
+                                                        <td class="fw-semibold"><t t-out="spec.name" /></td>
+                                                        <td><t t-out="spec.value" /></td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <p class="text-muted small mb-0">
+                                        <t t-out="product.b2b_spec_summary or 'Liên hệ nhà cung cấp để nhận datasheet chi tiết.'" />
+                                    </p>
+                                </t>
+                            </div>
+
+                            <!-- Product Description -->
+                            <div class="b2b_card_box p-4">
+                                <h2 class="h5 fw-bold mb-3">Mô tả sản phẩm</h2>
+                                <t t-if="product.b2b_description_html">
+                                    <div class="b2b_rich_html" t-out="product.b2b_description_html" />
+                                </t>
+                                <t t-else="">
+                                    <p class="text-muted mb-0">
+                                        <t t-out="product.description_sale or 'Sản phẩm B2B đạt tiêu chuẩn công nghiệp. Liên hệ trực tiếp qua form bên phải để nhận báo giá theo số lượng.'" />
+                                    </p>
+                                </t>
+                            </div>
+                        </section>
+
+                        <!-- Right: Supplier Card + Quick Quote + Consultants -->
+                        <aside class="b2b_sell_sidebar">
+                            <t t-if="company">
+                                <div class="b2b_card_box p-4 mb-3">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <img t-att-src="('/web/image/res.partner/%s/image_128' % company.id) if company.image_128 else '/b2b_website/static/src/img/logos/icon-192.webp'"
+                                            t-att-alt="company.name"
+                                            class="b2b_sidebar_company_logo" />
+                                        <div>
+                                            <a t-att-href="company.b2b_website_url or ('/doanh-nghiep/%s' % company.id)"
+                                                class="text-decoration-none">
+                                                <h2 class="h6 fw-bold mb-1" style="color: var(--b2b-fg);">
+                                                    <t t-out="company.name" />
+                                                </h2>
+                                            </a>
+                                            <t t-if="company.b2b_verified">
+                                                <span class="b2b_badge_verified">
+                                                    <i class="fa fa-check-circle" />Đã xác thực
+                                                </span>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <ul class="list-unstyled small text-muted mb-3 d-grid gap-2">
+                                        <t t-if="company.country_id or company.city">
+                                            <li>
+                                                <strong class="text-dark">Quốc gia:</strong>
+                                                <t t-out="company.country_id.name or 'Việt Nam'" />
+                                                <t t-if="company.city"> (<t t-out="company.city" />)</t>
+                                            </li>
+                                        </t>
+                                        <t t-if="company.b2b_founded_year">
+                                            <li>
+                                                <strong class="text-dark">Năm thành lập:</strong>
+                                                <t t-out="company.b2b_founded_year" />
+                                                <t t-if="company.b2b_sgt_tenure_years">
+                                                    (<t t-out="company.b2b_sgt_tenure_years" /> năm SGT)
+                                                </t>
+                                            </li>
+                                        </t>
+                                        <t t-if="company.b2b_industry">
+                                            <li>
+                                                <strong class="text-dark">Ngành nghề:</strong>
+                                                <t t-out="company.b2b_industry" />
+                                            </li>
+                                        </t>
+                                        <li>
+                                            <strong class="text-dark">Tỷ lệ phản hồi:</strong>
+                                            <span class="text-success fw-bold">
+                                                <t t-out="int(company.b2b_response_rate)" />%
+                                            </span>
+                                        </li>
+                                    </ul>
+
+                                    <div class="d-grid gap-2" style="grid-template-columns: 1fr 1fr;">
+                                        <button type="button"
+                                            class="b2b_btn_outline js_b2b_follow_btn"
+                                            t-att-data-partner-id="company.id">
+                                            <i class="fa fa-plus" />
+                                            <span>Theo dõi (<span class="js_b2b_follower_count"><t t-out="company.b2b_follower_count" /></span>)</span>
+                                        </button>
+                                        <button type="button"
+                                            class="b2b_btn_navy js_b2b_reveal_phone_btn"
+                                            t-att-data-partner-id="company.id">
+                                            <i class="fa fa-phone" />Xem SĐT
+                                        </button>
+                                    </div>
+                                    <div class="js_b2b_phone_result small fw-bold mt-2 text-center"
+                                        style="color: var(--b2b-navy);" />
+                                </div>
+                            </t>
+
+                            <!-- Quick Quote Form -->
+                            <div id="bao-gia-nhanh" class="b2b_card_box p-4">
+                                <h3 class="h6 fw-bold mb-3">Nhận báo giá nhanh</h3>
+                                <form class="js_b2b_inquiry_form"
+                                    data-inquiry-type="product_rfq"
+                                    t-att-data-product-id="product.id"
+                                    t-att-data-partner-id="company.id if company else ''">
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-6">
+                                            <input type="number" name="quantity" min="1" step="any"
+                                                class="form-control b2b_input"
+                                                placeholder="Số lượng" />
+                                        </div>
+                                        <div class="col-6">
+                                            <select name="unit_label" class="form-select b2b_input"
+                                                aria-label="Đơn vị tính">
+                                                <t t-foreach="quote_units" t-as="u">
+                                                    <option t-att-value="u"><t t-out="u" /></option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <input type="text" name="contact_name" required="required"
+                                            class="form-control b2b_input"
+                                            placeholder="Họ và tên người liên hệ *" />
+                                    </div>
+                                    <div class="mb-2">
+                                        <input type="tel" name="phone"
+                                            class="form-control b2b_input"
+                                            placeholder="Số điện thoại *" />
+                                    </div>
+                                    <div class="mb-2">
+                                        <input type="email" name="email"
+                                            class="form-control b2b_input"
+                                            placeholder="Email doanh nghiệp" />
+                                    </div>
+                                    <div class="mb-3">
+                                        <textarea name="message" rows="2"
+                                            class="form-control b2b_input"
+                                            placeholder="Ghi chú quy cách / địa điểm giao hàng..." />
+                                    </div>
+                                    <div class="js_b2b_form_feedback mb-2" />
+                                    <button type="submit" class="b2b_btn_primary w-100 mb-2">
+                                        Nhận báo giá ngay
+                                    </button>
+                                </form>
+                                <div class="d-grid gap-2">
+                                    <a href="tel:+84939632525" class="b2b_btn_outline w-100">
+                                        <i class="fa fa-phone" />Gọi 0939 632 525
+                                    </a>
+                                </div>
+                            </div>
+
+                            <t t-call="b2b_website.b2b_consultant_box" />
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>
