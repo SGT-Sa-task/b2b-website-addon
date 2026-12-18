@@ -21,3 +21,9 @@ from odoo import _
 # Nên
 from odoo.tools.translate import _
 ```
+
+## Website Snippet Options trong Odoo 19
+
+- Template QWeb `website.snippet_options` (cùng các thẻ `<we-select>`, `<we-button>`) **đã bị loại bỏ** trong Odoo 19.
+- Không kế thừa `inherit_id="website.snippet_options"` (sẽ gây lỗi `ValueError: External ID not found in the system: website.snippet_options`).
+- Thay vào đó, tạo **OWL Option Component** (`BaseOptionComponent` + `Plugin` đăng ký vào `registry.category("website-plugins")`) và template OWL dùng `<BuilderRow>`, `<BuilderSelect>`, `<BuilderSelectItem classAction="...">`, rồi khai báo cả JS & XML vào bundle `"website.website_builder_assets"` trong `__manifest__.py`.

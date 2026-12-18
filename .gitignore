@@ -28,3 +28,6 @@ Thumbs.db
 # Archives & local worktrees
 *.zip
 .worktrees/
+
+# Tài liệu
+.agents/docs
