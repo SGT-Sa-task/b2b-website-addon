@@ -87,7 +87,7 @@
 ### 2026-12-18
 - Hoàn tất brainstorming với Stitch project `"Saigon Trade B2B Portal"` (4 màn hình) và chốt tài liệu thiết kế Data Models tại `.agents/docs/b2b-website-data-models-design.md`.
 - Khởi tạo `/build research b2b-portal` (`docs/b2b-portal/RESEARCH.md`), `/build implementation b2b-portal` (`docs/b2b-portal/IMPLEMENTATION.md`) và `/build progress b2b-portal` (`docs/b2b-portal/PROGRESS.md`).
-- Triển khai hoàn chỉnh Phase 1, Phase 2, Phase 3 và Phase 4 trên `b2b_website/`; toàn bộ kiểm tra tĩnh (Python AST, XML parse, manifest, CSV ACL, `isort`) đều pass. Còn bước chạy runtime test trên server Odoo 19 (`localhost:8071`).
+- Triển khai hoàn chỉnh Phase 1, Phase 2, Phase 3 và Phase 4 trên `b2b_website/`, đồng bộ toàn bộ Homepage 5 sections theo Stitch Screen 1 (`SGT - Trang chủ`: bộ lọc nâng cao, quickbar, 3 banner Sản phẩm tiêu biểu, banner phụ Highlight Groups, badge Khuyến mãi); toàn bộ kiểm tra tĩnh (Python AST, XML parse, manifest, CSV ACL, `isort`) đều pass. Còn bước chạy runtime test trên server Odoo 19 (`localhost:8071`).
 
 ---
 
@@ -112,4 +112,5 @@
 - Module `b2b_website` hoạt động độc lập hoàn toàn với `b2b_trade_portal` cũ.
 
 ## Lessons Learned
-(Will be updated as implementation progresses)
+- Odoo 19 đã loại bỏ `@web/public/widget` (`publicWidget`); dùng `Interaction` (`@web/public/interaction`) + `registry.category("public.interactions")` trong `web.assets_frontend` và `public.interactions.edit` trong `website.assets_inside_builder_iframe` để dữ liệu động tải cả ngoài public lẫn trong Website Editor.
+- `@http.route(..., type="jsonrpc")` là chuẩn Odoo 19 thay thế `type="json"`.
